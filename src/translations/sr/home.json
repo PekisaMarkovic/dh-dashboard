@@ -17,5 +17,29 @@
     "subtitle": "Kupci iz liste kupaca sa najvećim iznosom u neplaćenim predračunima, za sve vreme. Predračuni na kojima kupac nije izabran iz liste (bez kupca ili upisan ručno) ovde se ne računaju.",
     "amount": "Duguje",
     "empty": "Nijedan kupac iz liste kupaca nema neplaćen predračun. Neplaćeni predračuni bez izabranog kupca se ovde ne prikazuju."
+  },
+  "trend": {
+    "title": "Prodaja kroz vreme",
+    "subtitle": {
+      "day": "Izdato i plaćeno po danima.",
+      "week": "Izdato i plaćeno po nedeljama.",
+      "month": "Izdato i plaćeno po mesecima."
+    },
+    "previous": "Prethodni isti period: {{amount}}"
+  },
+  "topDrinks": {
+    "title": "Najprodavanija pića",
+    "subtitle": "10 pića koja su donela najviše novca u izabranom periodu (vraćeni predračuni se ne računaju).",
+    "quantity": "{{count}} kom",
+    "empty": "Nema prodatih pića u ovom periodu."
+  },
+  "lowStock": {
+    "title": "Pića pri kraju",
+    "subtitle": "Za nabavku: {{critical}}, upozorenje: {{warning}}. Prvo najpraznija.",
+    "quantity": "{{quantity}} / {{threshold}}",
+    "critical": "Nabaviti",
+    "warning": "Upozorenje",
+    "more": "Još {{count}} u listi pića",
+    "empty": "Sva pića su na stanju."
   }
 }

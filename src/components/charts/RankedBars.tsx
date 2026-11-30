@@ -1,6 +1,7 @@
 import Paragraph from '@/src/components/core/typography/Paragraph'
 
-type Row = { key: string | number; label: string; value: number }
+// hint: a short text under the name, e.g. the quantity
+type Row = { key: string | number; label: string; value: number; hint?: string }
 
 type Props = {
   rows: Row[]
@@ -21,9 +22,12 @@ const RankedBars = ({ rows, color, formatValue }: Props) => {
           </span>
           <div className="min-w-0 flex-1">
             <div className="flex items-baseline justify-between gap-4">
-              <span className="font-poppins truncate text-sm text-black" title={row.label}>
-                {row.label}
-              </span>
+              <div className="min-w-0">
+                <span className="font-poppins block truncate text-sm text-black" title={row.label}>
+                  {row.label}
+                </span>
+                {row.hint && <Paragraph text={row.hint} size="xs" color="grey" />}
+              </div>
               <Paragraph text={formatValue(row.value)} size="sm" color="black" weight="semibold" noWrap />
             </div>
             <div className="mt-1.5 h-2 overflow-hidden rounded-full bg-light-grey-alt/40">

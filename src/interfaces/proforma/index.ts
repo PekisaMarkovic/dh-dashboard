@@ -20,6 +20,35 @@ export interface IProformaStats {
   topDebtors: { customerId: number; name: string; amount: number }[]
 }
 
+// issued and paid per day (week or month for a long period), with VAT
+export interface ISalesTrend {
+  step: 'day' | 'week' | 'month'
+  points: { date: string; issued: number; paid: number }[]
+  issued: number
+  // the same number of days just before
+  previousIssued: number
+}
+
+export interface ITopDrink {
+  name: string
+  quantity: number
+  amount: number
+}
+
+export interface ILowStockDrink {
+  name: string
+  code: string
+  warehouseName: string
+  quantity: number
+  // the quantity it fell below
+  threshold: number
+}
+
+export interface ILowStock {
+  critical: ILowStockDrink[]
+  warning: ILowStockDrink[]
+}
+
 export interface IProforma {
   proformaId: number
   number: string

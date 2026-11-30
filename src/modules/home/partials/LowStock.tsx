@@ -1,0 +1,74 @@
+import { useTranslation } from 'react-i18next'
+import { useNavigate } from 'react-router-dom'
+import DataSection from '@/src/components/section/DataSection'
+import Badge from '@/src/components/core/indicators/Badge'
+import Paragraph from '@/src/components/core/typography/Paragraph'
+import MainButton from '@/src/components/core/buttons/MainButton'
+import TableSkeleton from '@/src/components/skeleton/TableSkeleton'
+import { useLowStockQuery } from '@/src/hooks/queries/use-statistics-queries'
+import { ILowStockDrink } from '@/src/interfaces/proforma'
+import { ROUTE_NAMES } from '@/src/constatns/routes'
+
+// more than this and the list gets long, the rest is in the drinks page
+const MAX_ROWS = 10
+
+type Row = ILowStockDrink & { level: 'critical' | 'warning' }
+
+// what has to be bought: the red ones first, the emptiest first
+const LowStock = () => {
+  const { t } = useTranslation(['home'])
+  const navigate = useNavigate()
+  const { data, isPending } = useLowStockQuery()
+  const rows: Row[] = [
+    ...(data?.critical ?? []).map((drink) => ({ ...drink, level: 'critical' as const })),
+    ...(data?.warning ?? []).map((drink) => ({ ...drink, level: 'warning' as const })),
+  ]
+
+  return (
+    <DataSection
+      title={t('home:lowStock.title')}
+      subtitle={t('home:lowStock.subtitle', { critical: data?.critical.length ?? 0, warning: data?.warning.length ?? 0 })}
+    >
+      {isPending ? (
+        <TableSkeleton columns={[2, 1]} rows={6} />
+      ) : rows.length ? (
+        <>
+          <ul className="flex flex-col divide-y divide-light-grey-alt/60">
+            {rows.slice(0, MAX_ROWS).map((drink) => (
+              <li key={`${drink.warehouseName}-${drink.code}-${drink.name}`} className="flex items-center justify-between gap-4 py-2.5">
+                <div className="min-w-0">
+                  <span className="font-poppins block truncate text-sm text-black" title={drink.name}>
+                    {drink.name}
+                  </span>
+                  <Paragraph text={drink.warehouseName} size="xs" color="grey" />
+                </div>
+                <div className="flex shrink-0 items-center gap-3">
+                  <Paragraph
+                    text={t('home:lowStock.quantity', { quantity: drink.quantity, threshold: drink.threshold })}
+                    size="sm"
+                    color="black"
+                    noWrap
+                  />
+                  <Badge text={t(`home:lowStock.${drink.level}`)} tone={drink.level === 'critical' ? 'red' : 'orange'} />
+                </div>
+              </li>
+            ))}
+          </ul>
+          {rows.length > MAX_ROWS && (
+            <MainButton
+              text={t('home:lowStock.more', { count: rows.length - MAX_ROWS })}
+              variant="alternative"
+              size="medium"
+              className="mt-4"
+              onClick={() => navigate(ROUTE_NAMES.drinks)}
+            />
+          )}
+        </>
+      ) : (
+        <Paragraph text={t('home:lowStock.empty')} size="sm" color="grey" />
+      )}
+    </DataSection>
+  )
+}
+
+export default LowStock

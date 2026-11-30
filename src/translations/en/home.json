@@ -17,5 +17,29 @@
     "subtitle": "Customers from the customer list with the largest amount in unpaid proformas, of all time. Proformas where the customer was not picked from the list (no customer or typed by hand) are not counted here.",
     "amount": "Owes",
     "empty": "No customer from the customer list has an unpaid proforma. Unpaid proformas without a picked customer are not shown here."
+  },
+  "trend": {
+    "title": "Sales over time",
+    "subtitle": {
+      "day": "Issued and paid per day.",
+      "week": "Issued and paid per week.",
+      "month": "Issued and paid per month."
+    },
+    "previous": "Same period before: {{amount}}"
+  },
+  "topDrinks": {
+    "title": "Best selling drinks",
+    "subtitle": "The 10 drinks that brought the most money in the chosen period (returned proformas are not counted).",
+    "quantity": "{{count}} pcs",
+    "empty": "No drinks were sold in this period."
+  },
+  "lowStock": {
+    "title": "Running low",
+    "subtitle": "To buy: {{critical}}, warning: {{warning}}. The emptiest first.",
+    "quantity": "{{quantity}} / {{threshold}}",
+    "critical": "Buy",
+    "warning": "Warning",
+    "more": "{{count}} more in the drinks list",
+    "empty": "Every drink is in stock."
   }
 }

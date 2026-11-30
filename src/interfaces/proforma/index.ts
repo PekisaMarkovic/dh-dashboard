@@ -10,7 +10,15 @@ export interface IProformaItem {
   lineTotal: number
 }
 
-export type ProformaStatus = 'active' | 'returned' | 'sold'
+export type ProformaStatus = 'active' | 'returned' | 'paid'
+
+// the amounts include VAT
+export interface IProformaStats {
+  issued: number
+  paid: number
+  unpaid: number
+  topDebtors: { name: string; amount: number }[]
+}
 
 export interface IProforma {
   proformaId: number
@@ -26,7 +34,7 @@ export interface IProforma {
   createdAt: string
   status: ProformaStatus
   returnedAt?: string | null
-  soldAt?: string | null
+  paidAt?: string | null
   createdByName?: string
   items?: IProformaItem[]
 }

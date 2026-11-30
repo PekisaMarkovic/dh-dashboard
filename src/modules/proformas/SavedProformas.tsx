@@ -31,7 +31,7 @@ const NO_PROFORMAS: IProforma[] = []
 const SavedProformas = () => {
   const { t } = useTranslation(['proforma', 'g'])
   const showError = useErrorToast()
-  const { returnProforma, sellProforma } = useProformaService()
+  const { returnProforma, payProforma } = useProformaService()
   const downloadProforma = useProformaDownload()
   const printProforma = useProformaPrint()
   const dispatch = useAppDispatch()
@@ -89,26 +89,26 @@ const SavedProformas = () => {
       }),
     )
 
-  const markSold = async (proforma: IProforma) => {
+  const markPaid = async (proforma: IProforma) => {
     try {
-      await sellProforma(proforma.proformaId)
-      customToast.success(t('proforma:soldToast', { number: proforma.number }))
+      await payProforma(proforma.proformaId)
+      customToast.success(t('proforma:paidToast', { number: proforma.number }))
     } catch (error) {
       showError(error)
     }
     await afterProformaChange()
   }
 
-  const handleSell = (proforma: IProforma) => () =>
+  const handlePay = (proforma: IProforma) => () =>
     dispatch(
       openModal({
         modal: ModalEnums.CONFIRM,
         data: {
-          title: t('proforma:sell.title'),
-          message: t('proforma:sell.message', { number: proforma.number }),
-          confirmText: t('proforma:sell.confirm'),
+          title: t('proforma:pay.title'),
+          message: t('proforma:pay.message', { number: proforma.number }),
+          confirmText: t('proforma:pay.confirm'),
           danger: false,
-          onConfirm: () => markSold(proforma),
+          onConfirm: () => markPaid(proforma),
         } satisfies ConfirmModalData,
       }),
     )
@@ -124,7 +124,7 @@ const SavedProformas = () => {
     ...(isAdmin && proforma.status === 'active'
       ? [
           { content: { type: 'button', text: t('proforma:edit.option'), onClick: handleEdit(proforma) } } satisfies CustomDropdown,
-          { content: { type: 'button', text: t('proforma:sell.option'), onClick: handleSell(proforma) }, textColor: 'blue' } satisfies CustomDropdown,
+          { content: { type: 'button', text: t('proforma:pay.option'), onClick: handlePay(proforma) }, textColor: 'blue' } satisfies CustomDropdown,
           { content: { type: 'button', text: t('proforma:return.option'), onClick: handleReturn(proforma) }, textColor: 'dark-orange' } satisfies CustomDropdown,
         ]
       : []),

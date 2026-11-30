@@ -1,5 +1,6 @@
 export const ROUTE_NAMES = {
   index: '/',
+  home: '/home',
   warehouses: '/warehouses',
   drinks: '/drinks',
   categories: '/categories',

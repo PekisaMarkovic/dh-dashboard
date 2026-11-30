@@ -2,6 +2,7 @@
   "navigation": {
     "leftSide": {
       "title": "navigation",
+      "home": "Home",
       "warehouses": "Warehouses",
       "purchaseImport": "Import goods",
       "drinks": "Drinks",
@@ -23,7 +24,8 @@
       "proformas": "Proforma",
       "purchase-import": "Import goods",
       "categories": "Categories",
-      "orders": "Orders"
+      "orders": "Orders",
+      "home": "Home"
     }
   },
   "welcome": "Welcome, {{name}}."

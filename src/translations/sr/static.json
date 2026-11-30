@@ -2,6 +2,7 @@
   "navigation": {
     "leftSide": {
       "title": "navigacija",
+      "home": "Početna",
       "warehouses": "Magacini",
       "purchaseImport": "Uvoz robe",
       "drinks": "Pića",
@@ -23,7 +24,8 @@
       "proformas": "Predračun",
       "purchase-import": "Uvoz robe",
       "categories": "Kategorije",
-      "orders": "Porudžbine"
+      "orders": "Porudžbine",
+      "home": "Početna"
     }
   },
   "welcome": "Dobrodošli, {{name}}."

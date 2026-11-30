@@ -7,8 +7,9 @@ import CompanyIcon from '@/src/icons/navigation/CompanyIcon'
 import ImportIcon from '@/src/icons/navigation/ImportIcon'
 import CustomerIcon from '@/src/icons/navigation/CustomerIcon'
 import WebsiteIcon from '@/src/icons/navigation/WebsiteIcon'
+import HomeIcon from '@/src/icons/navigation/HomeIcon'
 
-export type NavigationIconType = 'Warehouse' | 'Drink' | 'Category' | 'Order' | 'Customer' | 'Proforma' | 'Company' | 'Import' | 'Website'
+export type NavigationIconType = 'Warehouse' | 'Drink' | 'Category' | 'Order' | 'Customer' | 'Proforma' | 'Company' | 'Import' | 'Website' | 'Home'
 
 interface Props extends React.SVGProps<SVGSVGElement> {
   type: NavigationIconType
@@ -32,6 +33,8 @@ const NavigationIcons = ({ type, ...rest }: Props) => {
       return <ImportIcon {...rest} />
     case 'Company':
       return <CompanyIcon {...rest} />
+    case 'Home':
+      return <HomeIcon {...rest} />
     case 'Website':
       return <WebsiteIcon {...rest} />
 

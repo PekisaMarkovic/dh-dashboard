@@ -1,0 +1,19 @@
+{
+  "range": {
+    "from": "From",
+    "to": "To"
+  },
+  "money": {
+    "title": "Proformas",
+    "subtitle": "Issued, paid and still to be paid in the proformas made in the chosen period. Amounts include VAT.",
+    "issued": "Issued",
+    "paid": "Paid",
+    "unpaid": "To be paid"
+  },
+  "debtors": {
+    "title": "Top 5 debtors",
+    "subtitle": "Customers with the largest amount in unpaid proformas, of all time. Proformas without a customer name are not counted.",
+    "amount": "Owes",
+    "empty": "There are no unpaid proformas."
+  }
+}

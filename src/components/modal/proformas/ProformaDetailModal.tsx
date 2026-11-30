@@ -43,7 +43,7 @@ const ProformaDetailModal = () => {
     <div className="w-[720px] max-w-full">
       <Heading text={t('proforma:detail.title', { number: proforma.number })} variant="2" size="base" color="black" />
       <Paragraph
-        text={`${t('proforma:detail.warehouse')}: ${proforma.warehouseName} · ${proforma.customerName ? `${t('proforma:detail.customer')}: ${proforma.customerName} · ` : ''}${t('proforma:detail.date')}: ${formatDate(proforma.createdAt)} · ${t('proforma:saved.status')}: ${t(`proforma:status.${proforma.status}`)}${proforma.soldAt ? ` ${formatDate(proforma.soldAt)}` : ''}`}
+        text={`${t('proforma:detail.warehouse')}: ${proforma.warehouseName} · ${proforma.customerName ? `${t('proforma:detail.customer')}: ${proforma.customerName} · ` : ''}${t('proforma:detail.date')}: ${formatDate(proforma.createdAt)} · ${t('proforma:saved.status')}: ${t(`proforma:status.${proforma.status}`)}${proforma.paidAt ? ` ${formatDate(proforma.paidAt)}` : ''}`}
         size="sm"
         color="grey"
         className="mt-1"

@@ -6,7 +6,7 @@ export interface ICustomer {
   companyId: number
   createdAt: string
   updatedAt: string
-  // the sum of the active proformas and of the sold ones, with VAT (only in the list)
+  // the sum of the active proformas and of the paid ones, with VAT (only in the list)
   inProformas?: number
   paid?: number
 }

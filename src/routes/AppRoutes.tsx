@@ -13,6 +13,7 @@ import ProformasPage from '@/src/pages/proformas/ProformasPage'
 import OrdersPage from '@/src/pages/orders/OrdersPage'
 import CompanyPage from '@/src/pages/company/CompanyPage'
 import WebsitePage from '@/src/pages/website/WebsitePage'
+import HomePage from '@/src/pages/home/HomePage'
 import LogInPage from '@/src/pages/log-in/LogInPage'
 import NotFoundPage from '@/src/pages/not-found/NotFoundPage'
 import ProtectedRoute from './ProtectedRoute'
@@ -38,6 +39,15 @@ const AppRoutes = () => {
     {
       path: ROUTE_NAMES.firtTimeRegister,
       element: <FirstTimeRegisterPage />,
+    },
+
+    {
+      path: ROUTE_NAMES.home,
+      element: (
+        <ProtectedRoute allowedRoles={ALL_ROLES}>
+          <HomePage />
+        </ProtectedRoute>
+      ),
     },
 
     {

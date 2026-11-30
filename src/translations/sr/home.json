@@ -1,0 +1,19 @@
+{
+  "range": {
+    "from": "Od",
+    "to": "Do"
+  },
+  "money": {
+    "title": "Predračuni",
+    "subtitle": "Izdato, plaćeno i preostalo za plaćanje u predračunima napravljenim u izabranom periodu. Iznosi su sa PDV-om.",
+    "issued": "Izdato",
+    "paid": "Plaćeno",
+    "unpaid": "Za plaćanje"
+  },
+  "debtors": {
+    "title": "Top 5 dužnika",
+    "subtitle": "Kupci sa najvećim iznosom u neplaćenim predračunima, za sve vreme. Predračuni bez imena kupca se ne računaju.",
+    "amount": "Duguje",
+    "empty": "Nema neplaćenih predračuna."
+  }
+}

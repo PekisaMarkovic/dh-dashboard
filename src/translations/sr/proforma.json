@@ -69,14 +69,14 @@
   "status": {
     "active": "Izdat",
     "returned": "Vraćen",
-    "sold": "Prodat"
+    "paid": "Plaćen"
   },
-  "soldToast": "Predračun {{number}} je označen kao prodat.",
-  "sell": {
-    "option": "Prodato",
-    "title": "Prodaja",
-    "message": "Označiti predračun {{number}} kao prodat? Pića ostaju skinuta sa stanja, a predračun se više ne može menjati ni vratiti na stanje.",
-    "confirm": "Označi kao prodato"
+  "paidToast": "Predračun {{number}} je označen kao plaćen.",
+  "pay": {
+    "option": "Plaćeno",
+    "title": "Plaćanje",
+    "message": "Označiti predračun {{number}} kao plaćen? Pića ostaju skinuta sa stanja, a predračun se više ne može menjati ni vratiti na stanje.",
+    "confirm": "Označi kao plaćeno"
   },
   "returnedToast": "Predračun {{number}} je vraćen na stanje.",
   "return": {

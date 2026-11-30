@@ -9,7 +9,7 @@ import { formatMoney } from '@/src/utils/money'
 import Badge, { BadgeTone } from '@/src/components/core/indicators/Badge'
 import { ProformaStatus } from '@/src/interfaces/proforma'
 
-const STATUS_TONES: Record<ProformaStatus, BadgeTone> = { active: 'green', returned: 'orange', sold: 'blue' }
+const STATUS_TONES: Record<ProformaStatus, BadgeTone> = { active: 'green', returned: 'orange', paid: 'blue' }
 
 // the buyer takes all the free width, the other columns are narrow and on the right (the header uses the same)
 export const PROFORMA_COLUMNS = 'md:grid-cols-[minmax(0,1fr)_8rem_10rem_11rem_6rem]'

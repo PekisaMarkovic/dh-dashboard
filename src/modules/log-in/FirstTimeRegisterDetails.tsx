@@ -25,7 +25,7 @@ const FirstTimeRegisterDetails = () => {
 
       startSession(data)
       customToast.success(t('static:welcome', { name: `${tokenPayload.firstName} ${tokenPayload.lastName}` }))
-      navigate(ROUTE_NAMES.proformas)
+      navigate(ROUTE_NAMES.home)
     } catch (error) {
       showError(error)
     }

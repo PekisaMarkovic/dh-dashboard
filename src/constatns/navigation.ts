@@ -12,8 +12,9 @@ interface IMenuLink {
   requiresOrdering?: boolean
 }
 
-// most used first: proforma, drinks, customers, then the warehouses that are set up once
+// the home page first, then the most used: proforma, drinks, customers, then the warehouses that are set up once
 export const LEFT_SIDE_MENU_LINKS: IMenuLink[] = [
+  { text: 'home', icon: 'Home', link: ROUTE_NAMES.home },
   { text: 'proformas', icon: 'Proforma', link: ROUTE_NAMES.proformas },
   { text: 'orders', icon: 'Order', link: ROUTE_NAMES.orders, requiresOrdering: true },
   { text: 'drinks', icon: 'Drink', link: ROUTE_NAMES.drinks },

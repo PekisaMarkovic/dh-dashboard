@@ -26,6 +26,8 @@ import srProforma from './sr/proforma.json'
 import srOrders from './sr/orders.json'
 import srProfile from './sr/user/profile.json'
 import enWebsite from './en/website.json'
+import enHome from './en/home.json'
+import srHome from './sr/home.json'
 import srWebsite from './sr/website.json'
 import { getStoredLanguage } from '@/src/utils/language'
 import { setDateLanguage } from '@/src/utils/date'
@@ -45,6 +47,7 @@ export const resources = {
     order: enOrders,
     purchase: enPurchase,
     website: enWebsite,
+    home: enHome,
   },
   sr: {
     g: srGeneral,
@@ -60,6 +63,7 @@ export const resources = {
     order: srOrders,
     purchase: srPurchase,
     website: srWebsite,
+    home: srHome,
   },
 } as const
 

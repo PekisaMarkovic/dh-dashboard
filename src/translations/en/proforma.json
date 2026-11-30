@@ -69,14 +69,14 @@
   "status": {
     "active": "Issued",
     "returned": "Returned",
-    "sold": "Sold"
+    "paid": "Paid"
   },
-  "soldToast": "Proforma {{number}} was marked as sold.",
-  "sell": {
-    "option": "Sold",
-    "title": "Mark as sold",
-    "message": "Mark proforma {{number}} as sold? The drinks stay off the stock, and the proforma can no longer be changed or returned to stock.",
-    "confirm": "Mark as sold"
+  "paidToast": "Proforma {{number}} was marked as paid.",
+  "pay": {
+    "option": "Paid",
+    "title": "Mark as paid",
+    "message": "Mark proforma {{number}} as paid? The drinks stay off the stock, and the proforma can no longer be changed or returned to stock.",
+    "confirm": "Mark as paid"
   },
   "returnedToast": "Proforma {{number}} was returned to stock.",
   "return": {

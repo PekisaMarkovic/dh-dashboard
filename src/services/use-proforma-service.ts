@@ -63,9 +63,9 @@ export const useProformaService = () => {
       await api.post(ProformaApis.returnProforma(proformaId))
     }
 
-    // the drinks were sold, they stay off the stock
-    const sellProforma = async (proformaId: number) => {
-      await api.post(ProformaApis.sellProforma(proformaId))
+    // the buyer paid, the drinks stay off the stock
+    const payProforma = async (proformaId: number) => {
+      await api.post(ProformaApis.payProforma(proformaId))
     }
 
     const getProformaPdf = async (proformaId: number) => {
@@ -74,6 +74,6 @@ export const useProformaService = () => {
       return data
     }
 
-    return { getProformas, getProforma, createProforma, updateProforma, returnProforma, sellProforma, getProformaPdf }
+    return { getProformas, getProforma, createProforma, updateProforma, returnProforma, payProforma, getProformaPdf }
   }, [api])
 }

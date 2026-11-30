@@ -30,11 +30,11 @@
   "saved": {
     "title": "Proformas",
     "subtitle": "Click a proforma to see its items.",
-    "number": "Number",
+    "customer": "Customer",
     "date": "Date",
-    "warehouse": "Warehouse",
     "createdBy": "Created by",
     "total": "To pay (incl. VAT)",
+    "search": "Customer, number or warehouse..",
     "empty": "No proformas yet.",
     "status": "Status"
   },

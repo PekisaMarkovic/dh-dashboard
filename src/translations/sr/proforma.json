@@ -30,11 +30,11 @@
   "saved": {
     "title": "Predračuni",
     "subtitle": "Kliknite na predračun da vidite stavke.",
-    "number": "Broj",
+    "customer": "Kupac",
     "date": "Datum",
-    "warehouse": "Magacin",
     "createdBy": "Napravio",
     "total": "Za plaćanje (sa PDV)",
+    "search": "Kupac, broj ili magacin..",
     "empty": "Još nema predračuna.",
     "status": "Status"
   },

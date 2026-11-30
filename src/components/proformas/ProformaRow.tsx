@@ -17,15 +17,12 @@ const ProformaRow = ({ proforma, dropdownOptions, onClick }: Props) => {
   const { t } = useTranslation(['proforma'])
 
   return (
-    <DefaultTableRowContainer cols={7} onRowClick={onClick} dropdownOptions={dropdownOptions}>
-      <TableCell isTitle label={t('proforma:saved.number')} className="col-span-2 md:col-span-1">
-        <Paragraph text={proforma.number} size="sm" color="black" />
+    <DefaultTableRowContainer cols={6} onRowClick={onClick} dropdownOptions={dropdownOptions}>
+      <TableCell isTitle label={t('proforma:saved.customer')} className="col-span-2 md:col-span-1">
+        <Paragraph text={proforma.customerName || '-'} size="sm" color="black" />
       </TableCell>
       <TableCell label={t('proforma:saved.date')}>
         <Paragraph text={formatDate(proforma.createdAt)} size="sm" color="black" />
-      </TableCell>
-      <TableCell label={t('proforma:saved.warehouse')}>
-        <Paragraph text={proforma.warehouseName} size="sm" color="black" />
       </TableCell>
       <TableCell label={t('proforma:saved.createdBy')}>
         <Paragraph text={proforma.createdByName || ''} size="sm" color="black" />

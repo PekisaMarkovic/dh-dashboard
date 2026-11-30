@@ -1,3 +1,4 @@
+import { FormProvider, useForm, useWatch } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 import { useNavigate } from 'react-router-dom'
 import { ROUTE_NAMES } from '@/src/constatns/routes'
@@ -6,6 +7,8 @@ import { useErrorToast } from '@/src/hooks/use-error-toast'
 import Heading from '@/src/components/core/typography/Heading'
 import Paragraph from '@/src/components/core/typography/Paragraph'
 import MainButton from '@/src/components/core/buttons/MainButton'
+import InputText from '@/src/components/core/input/InputText'
+import { useDebouncedValue } from '@/src/hooks/use-debounced-value'
 import ListPagination from '@/src/components/core/paggination/ListPagination'
 import { usePageState } from '@/src/hooks/use-page-state'
 import TableSkeleton from '@/src/components/skeleton/TableSkeleton'
@@ -35,9 +38,12 @@ const SavedProformas = () => {
   const navigate = useNavigate()
   const { isAdmin } = useRoles()
   const { afterProformaChange } = useRefreshData()
-  const [page, setPage] = usePageState()
+  const searchForm = useForm()
+  // the buyer, the number or the warehouse; the api is asked after a pause in typing
+  const search = useDebouncedValue((useWatch({ control: searchForm.control, name: 'search' }) || '').trim())
+  const [page, setPage] = usePageState([search])
   // every page is cached: the page before stays visible while the next one loads
-  const { data, isPending } = useProformasQuery({ page })
+  const { data, isPending } = useProformasQuery({ page, search })
   const proformas = data?.items ?? NO_PROFORMAS
   const isLoad = !isPending
 
@@ -104,20 +110,24 @@ const SavedProformas = () => {
       title={t('proforma:saved.title')}
       subtitle={t('proforma:saved.subtitle')}
       element={
-        <div className="mb-6">
+        <div className="mb-6 flex flex-wrap items-end gap-4">
+          <FormProvider {...searchForm}>
+            <div className="w-full sm:w-72">
+              <InputText name="search" label={t('g:search')} placeholder={t('proforma:saved.search')} />
+            </div>
+          </FormProvider>
           <MainButton text={t('proforma:create')} variant="contained" size="medium" onClick={handleCreate} />
         </div>
       }
     >
       {!isLoad ? (
-        <TableSkeleton columns={[1, 1, 1, 1, 1, 1, 0.3]} rows={8} />
+        <TableSkeleton columns={[1, 1, 1, 1, 1, 0.3]} rows={8} />
       ) : (
         <>
           <div className="hidden md:block border-b-1 border-b-light-grey-alt border-solid pl-4 pr-10 pb-3 pt-2">
-            <div className="grid grid-cols-7">
-              <Heading text={t('proforma:saved.number')} variant="2" size="sm" color="grey" weight="medium" />
+            <div className="grid grid-cols-6">
+              <Heading text={t('proforma:saved.customer')} variant="2" size="sm" color="grey" weight="medium" />
               <Heading text={t('proforma:saved.date')} variant="2" size="sm" color="grey" weight="medium" />
-              <Heading text={t('proforma:saved.warehouse')} variant="2" size="sm" color="grey" weight="medium" />
               <Heading text={t('proforma:saved.createdBy')} variant="2" size="sm" color="grey" weight="medium" />
               <Heading text={t('proforma:saved.total')} variant="2" size="sm" color="grey" weight="medium" />
               <Heading text={t('proforma:saved.status')} variant="2" size="sm" color="grey" weight="medium" />

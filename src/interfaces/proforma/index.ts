@@ -17,7 +17,7 @@ export interface IProformaStats {
   issued: number
   paid: number
   unpaid: number
-  topDebtors: { name: string; amount: number }[]
+  topDebtors: { customerId: number; name: string; amount: number }[]
 }
 
 export interface IProforma {

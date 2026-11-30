@@ -1,37 +1,40 @@
 import dayjs from 'dayjs'
 import { FormProvider, useForm, useWatch } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
-import { Bar, BarChart, CartesianGrid, Cell, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
+import { Cell, Pie, PieChart, ResponsiveContainer, Tooltip } from 'recharts'
 import DataSection from '@/src/components/section/DataSection'
 import DateSelect from '@/src/components/core/select/DateSelect'
 import Paragraph from '@/src/components/core/typography/Paragraph'
+import StatTile from '@/src/components/core/indicators/StatTile'
+import RankedBars from '@/src/components/charts/RankedBars'
 import TableSkeleton from '@/src/components/skeleton/TableSkeleton'
 import { useProformaStatsQuery } from '@/src/hooks/queries/use-statistics-queries'
 import { formatDate, formatToIsoDate, isValidDateText } from '@/src/utils/date'
 import { formatMoney } from '@/src/utils/money'
 
-// the same colors as in tailwind.config
-const COLORS = { issued: '#64748B', paid: '#0CAD80', unpaid: '#EF4444' }
+// the same colors as in tailwind.config: grey, green, red
+const COLORS = { issued: '#64748B', paid: '#0CAD80', unpaid: '#EF4444', empty: '#E2E8F0' }
 
-const lastMonth = dayjs().subtract(1, 'month')
-
-const tooltipValue = (value: unknown) => formatMoney(value as number)
+const percent = (part: number, whole: number) => (whole ? Math.round((part / whole) * 100) : 0)
 
 const Home = () => {
   const { t } = useTranslation(['home'])
-  // the last month by default, the user can pick any days
-  const methods = useForm({ defaultValues: { from: formatDate(lastMonth.startOf('month').toDate()), to: formatDate(lastMonth.endOf('month').toDate()) } })
+  // the current month by default, the user can pick any days
+  const methods = useForm({ defaultValues: { from: formatDate(dayjs().startOf('month').toDate()), to: formatDate(dayjs().endOf('month').toDate()) } })
   const [from, to] = useWatch({ control: methods.control, name: ['from', 'to'] })
   const isValid = isValidDateText(from) && isValidDateText(to)
   const { data, isPending } = useProformaStatsQuery(isValid ? formatToIsoDate(from) : '', isValid ? formatToIsoDate(to) : '', isValid)
 
-  const money = data
+  const issued = data?.issued ?? 0
+  const paid = data?.paid ?? 0
+  const unpaid = data?.unpaid ?? 0
+  // an empty period still shows a grey ring instead of nothing
+  const slices = issued
     ? [
-        { key: 'issued', name: t('home:money.issued'), value: data.issued },
-        { key: 'paid', name: t('home:money.paid'), value: data.paid },
-        { key: 'unpaid', name: t('home:money.unpaid'), value: data.unpaid },
+        { name: t('home:money.paid'), value: paid, color: COLORS.paid },
+        { name: t('home:money.unpaid'), value: unpaid, color: COLORS.unpaid },
       ]
-    : []
+    : [{ name: '', value: 1, color: COLORS.empty }]
   const debtors = data?.topDebtors ?? []
 
   return (
@@ -55,20 +58,50 @@ const Home = () => {
         {isPending ? (
           <TableSkeleton columns={[1, 1, 1]} rows={6} />
         ) : (
-          <div className="h-80">
-            <ResponsiveContainer width="100%" height="100%">
-              <BarChart data={money} margin={{ left: 24 }}>
-                <CartesianGrid strokeDasharray="3 3" vertical={false} />
-                <XAxis dataKey="name" />
-                <YAxis tickFormatter={tooltipValue} />
-                <Tooltip formatter={tooltipValue} cursor={{ fill: 'rgba(100, 116, 139, 0.08)' }} />
-                <Bar dataKey="value" radius={[4, 4, 0, 0]} maxBarSize={80}>
-                  {money.map((entry) => (
-                    <Cell key={entry.key} fill={COLORS[entry.key as keyof typeof COLORS]} />
-                  ))}
-                </Bar>
-              </BarChart>
-            </ResponsiveContainer>
+          <div className="grid grid-cols-1 items-center gap-6 lg:grid-cols-[16rem_minmax(0,1fr)]">
+            <div className="relative mx-auto h-64 w-64">
+              <ResponsiveContainer width="100%" height="100%">
+                <PieChart>
+                  <Pie
+                    data={slices}
+                    dataKey="value"
+                    nameKey="name"
+                    innerRadius="72%"
+                    outerRadius="100%"
+                    paddingAngle={issued && paid && unpaid ? 2 : 0}
+                    stroke="none"
+                    startAngle={90}
+                    endAngle={-270}
+                  >
+                    {slices.map((slice) => (
+                      <Cell key={slice.color} fill={slice.color} />
+                    ))}
+                  </Pie>
+                  {!!issued && <Tooltip formatter={(value) => formatMoney(value as number)} />}
+                </PieChart>
+              </ResponsiveContainer>
+              {/* the share that is paid, in the middle of the ring */}
+              <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center">
+                <Paragraph text={`${percent(paid, issued)}%`} size="3xl" color="black" weight="semibold" />
+                <Paragraph text={t('home:money.paidShare')} size="xs" color="grey" />
+              </div>
+            </div>
+
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+              <StatTile label={t('home:money.issued')} value={formatMoney(issued)} color={COLORS.issued} />
+              <StatTile
+                label={t('home:money.paid')}
+                value={formatMoney(paid)}
+                color={COLORS.paid}
+                hint={t('home:money.ofIssued', { percent: percent(paid, issued) })}
+              />
+              <StatTile
+                label={t('home:money.unpaid')}
+                value={formatMoney(unpaid)}
+                color={COLORS.unpaid}
+                hint={t('home:money.ofIssued', { percent: percent(unpaid, issued) })}
+              />
+            </div>
           </div>
         )}
       </DataSection>
@@ -77,19 +110,13 @@ const Home = () => {
         {isPending ? (
           <TableSkeleton columns={[2, 1]} rows={5} />
         ) : debtors.length ? (
-          <div className="h-80">
-            <ResponsiveContainer width="100%" height="100%">
-              <BarChart data={debtors} layout="vertical" margin={{ left: 24, right: 24 }}>
-                <CartesianGrid strokeDasharray="3 3" horizontal={false} />
-                <XAxis type="number" tickFormatter={tooltipValue} />
-                <YAxis type="category" dataKey="name" width={160} />
-                <Tooltip formatter={tooltipValue} cursor={{ fill: 'rgba(100, 116, 139, 0.08)' }} />
-                <Bar dataKey="amount" name={t('home:debtors.amount')} fill={COLORS.unpaid} radius={[0, 4, 4, 0]} maxBarSize={36} />
-              </BarChart>
-            </ResponsiveContainer>
-          </div>
+          <RankedBars
+            rows={debtors.map((debtor) => ({ key: debtor.customerId, label: debtor.name, value: debtor.amount }))}
+            color={COLORS.unpaid}
+            formatValue={formatMoney}
+          />
         ) : (
-          <Paragraph text={t('home:debtors.empty')} size="sm" />
+          <Paragraph text={t('home:debtors.empty')} size="sm" color="grey" />
         )}
       </DataSection>
     </>

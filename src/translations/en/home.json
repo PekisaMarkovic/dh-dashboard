@@ -8,12 +8,14 @@
     "subtitle": "Issued, paid and still to be paid in the proformas made in the chosen period. Amounts include VAT.",
     "issued": "Issued",
     "paid": "Paid",
-    "unpaid": "To be paid"
+    "unpaid": "To be paid",
+    "paidShare": "paid",
+    "ofIssued": "{{percent}}% of issued"
   },
   "debtors": {
-    "title": "Top 5 debtors",
-    "subtitle": "Customers with the largest amount in unpaid proformas, of all time. Proformas without a customer name are not counted.",
+    "title": "Top 5 debtors among customers",
+    "subtitle": "Customers from the customer list with the largest amount in unpaid proformas, of all time. Proformas where the customer was not picked from the list (no customer or typed by hand) are not counted here.",
     "amount": "Owes",
-    "empty": "There are no unpaid proformas."
+    "empty": "No customer from the customer list has an unpaid proforma. Unpaid proformas without a picked customer are not shown here."
   }
 }

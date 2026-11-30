@@ -8,12 +8,14 @@
     "subtitle": "Izdato, plaćeno i preostalo za plaćanje u predračunima napravljenim u izabranom periodu. Iznosi su sa PDV-om.",
     "issued": "Izdato",
     "paid": "Plaćeno",
-    "unpaid": "Za plaćanje"
+    "unpaid": "Za plaćanje",
+    "paidShare": "plaćeno",
+    "ofIssued": "{{percent}}% od izdatog"
   },
   "debtors": {
-    "title": "Top 5 dužnika",
-    "subtitle": "Kupci sa najvećim iznosom u neplaćenim predračunima, za sve vreme. Predračuni bez imena kupca se ne računaju.",
+    "title": "Top 5 dužnika među kupcima",
+    "subtitle": "Kupci iz liste kupaca sa najvećim iznosom u neplaćenim predračunima, za sve vreme. Predračuni na kojima kupac nije izabran iz liste (bez kupca ili upisan ručno) ovde se ne računaju.",
     "amount": "Duguje",
-    "empty": "Nema neplaćenih predračuna."
+    "empty": "Nijedan kupac iz liste kupaca nema neplaćen predračun. Neplaćeni predračuni bez izabranog kupca se ovde ne prikazuju."
   }
 }

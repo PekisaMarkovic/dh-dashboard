@@ -31,7 +31,7 @@ const NO_PROFORMAS: IProforma[] = []
 const SavedProformas = () => {
   const { t } = useTranslation(['proforma', 'g'])
   const showError = useErrorToast()
-  const { returnProforma } = useProformaService()
+  const { returnProforma, sellProforma } = useProformaService()
   const downloadProforma = useProformaDownload()
   const printProforma = useProformaPrint()
   const dispatch = useAppDispatch()
@@ -89,6 +89,30 @@ const SavedProformas = () => {
       }),
     )
 
+  const markSold = async (proforma: IProforma) => {
+    try {
+      await sellProforma(proforma.proformaId)
+      customToast.success(t('proforma:soldToast', { number: proforma.number }))
+    } catch (error) {
+      showError(error)
+    }
+    await afterProformaChange()
+  }
+
+  const handleSell = (proforma: IProforma) => () =>
+    dispatch(
+      openModal({
+        modal: ModalEnums.CONFIRM,
+        data: {
+          title: t('proforma:sell.title'),
+          message: t('proforma:sell.message', { number: proforma.number }),
+          confirmText: t('proforma:sell.confirm'),
+          danger: false,
+          onConfirm: () => markSold(proforma),
+        } satisfies ConfirmModalData,
+      }),
+    )
+
   const handleCreate = () => navigate(ROUTE_NAMES.createProforma)
 
   const handleEdit = (proforma: IProforma) => () => navigate(ROUTE_NAMES.editProforma.replace(':proformaId', String(proforma.proformaId)))
@@ -100,7 +124,8 @@ const SavedProformas = () => {
     ...(isAdmin && proforma.status === 'active'
       ? [
           { content: { type: 'button', text: t('proforma:edit.option'), onClick: handleEdit(proforma) } } satisfies CustomDropdown,
-          { content: { type: 'button', text: t('proforma:return.option'), onClick: handleReturn(proforma) } } satisfies CustomDropdown,
+          { content: { type: 'button', text: t('proforma:sell.option'), onClick: handleSell(proforma) }, textColor: 'blue' } satisfies CustomDropdown,
+          { content: { type: 'button', text: t('proforma:return.option'), onClick: handleReturn(proforma) }, textColor: 'dark-orange' } satisfies CustomDropdown,
         ]
       : []),
   ]

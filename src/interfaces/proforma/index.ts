@@ -10,7 +10,7 @@ export interface IProformaItem {
   lineTotal: number
 }
 
-export type ProformaStatus = 'active' | 'returned'
+export type ProformaStatus = 'active' | 'returned' | 'sold'
 
 export interface IProforma {
   proformaId: number
@@ -26,6 +26,7 @@ export interface IProforma {
   createdAt: string
   status: ProformaStatus
   returnedAt?: string | null
+  soldAt?: string | null
   createdByName?: string
   items?: IProformaItem[]
 }

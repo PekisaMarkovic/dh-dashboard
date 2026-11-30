@@ -4,6 +4,7 @@ import DefaultTableRowContainer from '@/src/components/table/DefaultTableRowCont
 import TableCell from '@/src/components/table/TableCell'
 import { CustomDropdown, ICustomer } from '@/src/interfaces'
 import { formatDate } from '@/src/utils/date'
+import { formatMoney } from '@/src/utils/money'
 
 type Props = {
   customer: ICustomer
@@ -14,12 +15,18 @@ const CustomerRow = ({ customer, dropdownOptions }: Props) => {
   const { t } = useTranslation(['customer'])
 
   return (
-    <DefaultTableRowContainer cols={3} dropdownOptions={dropdownOptions}>
+    <DefaultTableRowContainer cols={5} dropdownOptions={dropdownOptions}>
       <TableCell isTitle label={t('customer:table.name')} className="col-span-2">
         <Paragraph text={customer.name} size="sm" color="black" />
       </TableCell>
       <TableCell label={t('customer:table.createdAt')}>
         <Paragraph text={formatDate(customer.createdAt)} size="sm" color="black" noWrap />
+      </TableCell>
+      <TableCell label={t('customer:table.inProformas')}>
+        <Paragraph text={formatMoney(customer.inProformas ?? 0)} size="sm" color="black" noWrap />
+      </TableCell>
+      <TableCell label={t('customer:table.paid')}>
+        <Paragraph text={formatMoney(customer.paid ?? 0)} size="sm" color="black" noWrap />
       </TableCell>
     </DefaultTableRowContainer>
   )

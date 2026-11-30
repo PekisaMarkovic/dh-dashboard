@@ -5,7 +5,9 @@
   "table": {
     "name": "Naziv",
     "createdAt": "Kreiran",
-    "updatedAt": "Izmenjen"
+    "updatedAt": "Izmenjen",
+    "inProformas": "U predračunima",
+    "paid": "Plaćeno"
   },
   "modal": {
     "addTitle": "Dodaj kupca",

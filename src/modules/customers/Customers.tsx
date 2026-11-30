@@ -86,15 +86,17 @@ const Customers = () => {
 
       <div className="bg-white rounded-sm border-1 border-light-grey-alt border-solid p-6">
         {!isLoad ? (
-          <TableSkeleton columns={[2, 1]} rows={8} />
+          <TableSkeleton columns={[2, 1, 1, 1]} rows={8} />
         ) : customers.length ? (
           <div>
             <div className="hidden md:block border-b-1 border-b-light-grey-alt border-solid pl-4 pr-10 pb-3 pt-2">
-              <div className="grid grid-cols-3">
+              <div className="grid grid-cols-5">
                 <div className="col-span-2">
                   <Heading text={t('customer:table.name')} variant="2" size="sm" color="grey" weight="medium" />
                 </div>
                 <Heading text={t('customer:table.createdAt')} variant="2" size="sm" color="grey" weight="medium" />
+                <Heading text={t('customer:table.inProformas')} variant="2" size="sm" color="grey" weight="medium" />
+                <Heading text={t('customer:table.paid')} variant="2" size="sm" color="grey" weight="medium" />
               </div>
             </div>
 

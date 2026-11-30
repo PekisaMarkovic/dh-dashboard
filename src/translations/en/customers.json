@@ -5,7 +5,9 @@
   "table": {
     "name": "Name",
     "createdAt": "Created",
-    "updatedAt": "Updated"
+    "updatedAt": "Updated",
+    "inProformas": "In proformas",
+    "paid": "Paid"
   },
   "modal": {
     "addTitle": "Add customer",

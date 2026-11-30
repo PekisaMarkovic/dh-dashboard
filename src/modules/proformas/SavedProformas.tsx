@@ -19,7 +19,7 @@ import { useProformasQuery } from '@/src/hooks/queries/use-proforma-queries'
 import { useRefreshData } from '@/src/hooks/queries/use-refresh-data'
 import { useProformaService } from '@/src/services/use-proforma-service'
 import { useRoles } from '@/src/hooks/use-roles'
-import ProformaRow from '@/src/components/proformas/ProformaRow'
+import ProformaRow, { PROFORMA_COLUMNS } from '@/src/components/proformas/ProformaRow'
 import { CustomDropdown, IProforma } from '@/src/interfaces'
 import { useProformaDownload } from '@/src/hooks/use-proforma-download'
 import { useProformaPrint } from '@/src/hooks/use-proforma-print'
@@ -125,13 +125,12 @@ const SavedProformas = () => {
       ) : (
         <>
           <div className="hidden md:block border-b-1 border-b-light-grey-alt border-solid pl-4 pr-10 pb-3 pt-2">
-            <div className="grid grid-cols-6">
+            <div className={`grid ${PROFORMA_COLUMNS}`}>
               <Heading text={t('proforma:saved.customer')} variant="2" size="sm" color="grey" weight="medium" />
               <Heading text={t('proforma:saved.date')} variant="2" size="sm" color="grey" weight="medium" />
               <Heading text={t('proforma:saved.createdBy')} variant="2" size="sm" color="grey" weight="medium" />
               <Heading text={t('proforma:saved.total')} variant="2" size="sm" color="grey" weight="medium" />
-              <Heading text={t('proforma:saved.status')} variant="2" size="sm" color="grey" weight="medium" />
-              <span />
+              <Heading text={t('proforma:saved.status')} variant="2" size="sm" color="grey" weight="medium" className="justify-end" />
             </div>
           </div>
 

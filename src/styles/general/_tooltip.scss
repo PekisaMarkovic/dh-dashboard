@@ -16,6 +16,12 @@
       top: 20px;
       transform: translate(-50%, 0%);
     }
+
+    // under a text of any height (the full text of a cut one)
+    &--below {
+      top: 100%;
+      transform: translate(-50%, 8px);
+    }
   }
 
   &__arrow {

@@ -59,7 +59,7 @@ const DateSelect = ({ label, placeholder, isRequired, name, isDisabled, dateForm
 
   const handleOnDateChange = useCallback(
     (date: Date) => {
-      setValue(name, formatDate(date))
+      setValue(name, formatDate(date), { shouldDirty: true })
       dispatch(handleAllowScroll())
     },
     [setValue],

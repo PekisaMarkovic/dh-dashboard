@@ -1,7 +1,13 @@
 {
   "range": {
     "from": "From",
-    "to": "To"
+    "to": "To",
+    "thisWeek": "This week",
+    "lastWeek": "Last week",
+    "thisMonth": "This month",
+    "lastMonth": "Last month",
+    "thisYear": "This year",
+    "lastYear": "Last year"
   },
   "money": {
     "title": "Proformas",

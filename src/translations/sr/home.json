@@ -1,7 +1,13 @@
 {
   "range": {
     "from": "Od",
-    "to": "Do"
+    "to": "Do",
+    "thisWeek": "Ova nedelja",
+    "lastWeek": "Prošla nedelja",
+    "thisMonth": "Ovaj mesec",
+    "lastMonth": "Prošli mesec",
+    "thisYear": "Ova godina",
+    "lastYear": "Prošla godina"
   },
   "money": {
     "title": "Predračuni",

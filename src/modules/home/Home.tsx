@@ -1,21 +1,46 @@
-import dayjs from 'dayjs'
+import dayjs, { Dayjs } from 'dayjs'
+import isoWeek from 'dayjs/plugin/isoWeek'
+import { useMemo } from 'react'
 import { FormProvider, useForm, useWatch } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 import DateSelect from '@/src/components/core/select/DateSelect'
-import { formatDate, formatToIsoDate, isValidDateText } from '@/src/utils/date'
+import MainButton from '@/src/components/core/buttons/MainButton'
+import { useAppSelector } from '@/src/state/redux-hooks/reduxHooks'
+import { selectAuthUser } from '@/src/state/user/authSlice'
+import { useCompanyQuery } from '@/src/hooks/queries/use-company-queries'
+import { DATE_FORMAT, formatDate, formatToIsoDate, isValidDateText } from '@/src/utils/date'
 import ProformaMoney from '@/src/modules/home/partials/ProformaMoney'
 import SalesTrend from '@/src/modules/home/partials/SalesTrend'
 import TopDrinks from '@/src/modules/home/partials/TopDrinks'
 import TopDebtors from '@/src/modules/home/partials/TopDebtors'
 import LowStock from '@/src/modules/home/partials/LowStock'
 
+dayjs.extend(isoWeek)
+
+// the quick picks next to the calendars; a week starts on Monday whatever the language
+const PRESETS: { key: string; range: () => [Dayjs, Dayjs] }[] = [
+  { key: 'thisWeek', range: () => [dayjs().startOf('isoWeek'), dayjs().endOf('isoWeek')] },
+  { key: 'lastWeek', range: () => [dayjs().subtract(1, 'week').startOf('isoWeek'), dayjs().subtract(1, 'week').endOf('isoWeek')] },
+  { key: 'thisMonth', range: () => [dayjs().startOf('month'), dayjs().endOf('month')] },
+  { key: 'lastMonth', range: () => [dayjs().subtract(1, 'month').startOf('month'), dayjs().subtract(1, 'month').endOf('month')] },
+  { key: 'thisYear', range: () => [dayjs().startOf('year'), dayjs().endOf('year')] },
+  { key: 'lastYear', range: () => [dayjs().subtract(1, 'year').startOf('year'), dayjs().subtract(1, 'year').endOf('year')] },
+]
+
 // YYYY-MM-DD for the api, enabled only when both days are real dates
 export type DateRange = { from: string; to: string; enabled: boolean }
 
 const Home = () => {
   const { t } = useTranslation(['home'])
-  // the current month by default, the user can pick any days; the period is for every chart that has days
-  const methods = useForm({ defaultValues: { from: formatDate(dayjs().startOf('month').toDate()), to: formatDate(dayjs().endOf('month').toDate()) } })
+  const { user } = useAppSelector(selectAuthUser)
+  const companyCreatedAt = useCompanyQuery(user?.companyId).data?.createdAt
+  // everything from the day the company was made until today; until the company is loaded, this month
+  const defaults = useMemo(
+    () => ({ from: formatDate(companyCreatedAt ?? dayjs().startOf('month').toDate()), to: formatDate(new Date()) }),
+    [companyCreatedAt],
+  )
+  // values (not defaultValues) so the company date comes in when it is loaded, a day the user picked stays
+  const methods = useForm({ values: defaults, resetOptions: { keepDirtyValues: true } })
   const [from, to] = useWatch({ control: methods.control, name: ['from', 'to'] })
   const enabled = isValidDateText(from) && isValidDateText(to)
   const range: DateRange = { from: enabled ? formatToIsoDate(from) : '', to: enabled ? formatToIsoDate(to) : '', enabled }
@@ -30,6 +55,25 @@ const Home = () => {
           <div className="min-w-0 sm:w-44">
             <DateSelect name="to" label={t('home:range.to')} />
           </div>
+        </div>
+
+        <div className="mt-3 flex flex-wrap gap-2">
+          {PRESETS.map(({ key, range }) => {
+            const [start, end] = range().map((day) => day.format(DATE_FORMAT))
+
+            return (
+              <MainButton
+                key={key}
+                text={t(`home:range.${key}`)}
+                size="extra-small"
+                variant={from === start && to === end ? 'contained' : 'outlined'}
+                onClick={() => {
+                  methods.setValue('from', start, { shouldDirty: true })
+                  methods.setValue('to', end, { shouldDirty: true })
+                }}
+              />
+            )
+          })}
         </div>
       </FormProvider>
 

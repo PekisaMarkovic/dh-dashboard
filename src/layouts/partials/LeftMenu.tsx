@@ -17,6 +17,14 @@ const LeftMenu = () => {
   const hasWebsite = useHasWebsite()
   const isOrderingAllowed = useOrdersEnabledQuery().data === true
 
+  const visibleLinks = LEFT_SIDE_MENU_LINKS.filter((link) => {
+    if (link.adminOnly && !isAdmin) return false
+    if (link.requiresWebsite && !hasWebsite) return false
+    if (link.requiresOrdering && !isOrderingAllowed) return false
+
+    return true
+  })
+
   return (
     <div className="py-8 px-5 flex flex-col gap-y-8 border-r-1 border-r-lighy-grey border-solid h-full w-full overflow-y-auto">
       <div className="px-0.5 flex items-baseline">
@@ -25,16 +33,14 @@ const LeftMenu = () => {
       <div className="px-0.5 flex flex-col gap-y-6">
         <Heading text={t('static:navigation.leftSide.title')} variant="2" size="base" color="grey" />
         <div className="flex flex-col gap-y-4">
-          {LEFT_SIDE_MENU_LINKS.filter(
-            (link) => (isAdmin || !link.adminOnly) && (!link.requiresWebsite || hasWebsite) && (!link.requiresOrdering || isOrderingAllowed),
-          ).map(({ text, icon, link }, index) => (
+          {visibleLinks.map(({ text, icon, link }) => (
             <NavigationLink
               isActiv={checkIsLinkActiv(pathname, link)}
               href={link}
               text={t(`static:navigation.leftSide.${text}`)}
               variant="side"
               leftIcon={<NavigationIcons type={icon} />}
-              key={index}
+              key={link}
             />
           ))}
         </div>

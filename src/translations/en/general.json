@@ -52,5 +52,20 @@
     "link": "Link",
     "clear": "Clear formatting",
     "linkPrompt": "Link address (empty removes the link):"
+  },
+  "notifications": {
+    "title": "Notifications",
+    "open": "Notifications",
+    "markAllRead": "Mark all as read",
+    "empty": "No notifications yet.",
+    "order_new": "New order #{{id}} from {{fullName}} ({{total}})",
+    "order_cancelled": "Order #{{id}} of {{fullName}} was cancelled",
+    "stock_low": "Low stock: {{critical}} to buy again, {{warning}} with a warning ({{names}})",
+    "proforma_unpaid": "Proforma #{{id}} for {{customerName}} ({{total}}) has not been paid for {{days}} days",
+    "stock_warning": "{{name}} is low: {{quantity}} left",
+    "stock_critical": "{{name}} has to be bought again: {{quantity}} left",
+    "purchase_parsed": "The AI read \"{{title}}\": {{lines}} lines, check them and add them to the stock",
+    "purchase_failed": "The AI could not read \"{{title}}\", try again or with a clearer picture",
+    "purchase_applied": "Added to the stock from \"{{title}}\": {{units}} pcs of {{drinks}} drinks ({{items}})"
   }
 }

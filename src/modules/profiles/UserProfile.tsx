@@ -11,6 +11,8 @@ import { handleAllowSave, handleDisableSave } from '@/src/state/shared/behaviour
 import { selectAuthUser, setUserProfileData } from '@/src/state/user/authSlice'
 import { applyLanguage } from '@/src/utils/language'
 import { formatToIsoDate } from '@/src/utils/date'
+import { queryClient } from '@/src/state/query-client'
+import { QUERY_KEYS } from '@/src/constatns/query-keys'
 
 const UserProfile = () => {
   const { user } = useAppSelector(selectAuthUser)
@@ -30,7 +32,8 @@ const UserProfile = () => {
     try {
       dispatch(handleDisableSave(SaveDisabledEnums.EDIT_PROFILE))
 
-      await updateProfile(body)
+      // the api answers with the saved user, the form and the menu read it from the cache
+      queryClient.setQueryData(QUERY_KEYS.profile, await updateProfile(body))
 
       if (user) {
         dispatch(setUserProfileData({ user: { ...user, ...body, dateOfBirth: body.dateOfBirth ? new Date(body.dateOfBirth) : null } }))

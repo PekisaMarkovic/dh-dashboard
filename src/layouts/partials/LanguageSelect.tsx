@@ -69,7 +69,7 @@ const LanguageSelect = () => {
       {open && (
         <ul
           role="listbox"
-          className="absolute left-0 top-full mt-1.5 z-10 w-full bg-white rounded-xs-plus border-1 border-light-grey-alt border-solid shadow-drop-down overflow-hidden"
+          className="absolute left-0 bottom-full mb-1.5 z-10 w-full bg-white rounded-xs-plus border-1 border-light-grey-alt border-solid shadow-drop-down overflow-hidden"
         >
           {LANGUAGES.map(({ value, label }) => (
             <LanguageOption key={value} language={value} label={label} isCurrent={value === current} onClick={handleSelect(value)} />

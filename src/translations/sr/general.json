@@ -52,5 +52,20 @@
     "link": "Link",
     "clear": "Ukloni formatiranje",
     "linkPrompt": "Adresa linka (prazno uklanja link):"
+  },
+  "notifications": {
+    "title": "Obaveštenja",
+    "open": "Obaveštenja",
+    "markAllRead": "Označi sve kao pročitano",
+    "empty": "Još nema obaveštenja.",
+    "order_new": "Nova porudžbina #{{id}} od {{fullName}} ({{total}})",
+    "order_cancelled": "Porudžbina #{{id}} ({{fullName}}) je otkazana",
+    "stock_low": "Nisko stanje: {{critical}} za nabavku, {{warning}} upozorenja ({{names}})",
+    "proforma_unpaid": "Profaktura #{{id}} za {{customerName}} ({{total}}) nije plaćena već {{days}} dana",
+    "stock_warning": "{{name}} je pri kraju: ostalo {{quantity}}",
+    "stock_critical": "{{name}} mora da se nabavi: ostalo {{quantity}}",
+    "purchase_parsed": "AI je pročitao „{{title}}”: {{lines}} stavki, proverite ih i dodajte na stanje",
+    "purchase_failed": "AI nije uspeo da pročita „{{title}}”, pokušajte ponovo ili sa jasnijom slikom",
+    "purchase_applied": "Dodato na stanje iz „{{title}}”: {{units}} kom. od {{drinks}} pića ({{items}})"
   }
 }

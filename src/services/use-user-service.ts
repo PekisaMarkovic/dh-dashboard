@@ -20,11 +20,26 @@ export const useUserService = () => {
     }
 
     const updateProfile = async (body: UpdateProfileBody) => {
-      const { data } = await api.patch(UserApis.patchUserProfile(), body)
+      const { data } = await api.patch<User>(UserApis.patchUserProfile(), body)
 
       return data
     }
 
-    return { getProfile, updateProfile }
+    const uploadProfileImage = async (file: File) => {
+      const body = new FormData()
+      body.append('file', file)
+      // the api sends json by default, which would turn the form data into json and lose the file
+      const { data } = await api.put<User>(UserApis.profileImage(), body, { headers: { 'Content-Type': 'multipart/form-data' } })
+
+      return data
+    }
+
+    const deleteProfileImage = async () => {
+      const { data } = await api.delete<User>(UserApis.profileImage())
+
+      return data
+    }
+
+    return { getProfile, updateProfile, uploadProfileImage, deleteProfileImage }
   }, [api])
 }

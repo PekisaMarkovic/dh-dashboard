@@ -16,5 +16,15 @@
       "language": "Jezik",
       "languagePlh": "Izaberite jezik"
     }
+  },
+  "image": {
+    "choose": "Dodaj sliku",
+    "change": "Promeni sliku",
+    "remove": "Ukloni",
+    "uploaded": "Slika je sačuvana.",
+    "removed": "Slika je uklonjena.",
+    "notImage": "Izaberite JPG, PNG ili WebP sliku.",
+    "tooBig": "Slika može imati najviše {{maxMb}} MB.",
+    "hint": "Opciono. JPG, PNG ili WebP, najviše {{maxMb}} MB."
   }
 }

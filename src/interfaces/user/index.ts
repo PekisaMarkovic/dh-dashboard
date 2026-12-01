@@ -1,6 +1,7 @@
 import { PermissionEnums, RoleEnums } from '@/src/enum'
 import { Language } from '@/src/utils/language'
 import { Nullable } from '@/src/interfaces/general'
+import { IWebsiteImage } from '@/src/interfaces/website'
 
 export interface IPermisions {
   id: number
@@ -44,4 +45,6 @@ export interface User {
   email: string
   phoneNumber: Nullable<string>
   isEmailConfirmed: boolean
+  // the profile picture, null = the initials are shown
+  image?: Nullable<IWebsiteImage>
 }

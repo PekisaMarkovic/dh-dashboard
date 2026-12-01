@@ -16,5 +16,15 @@
       "language": "Language",
       "languagePlh": "Select a language"
     }
+  },
+  "image": {
+    "choose": "Add a picture",
+    "change": "Change the picture",
+    "remove": "Remove",
+    "uploaded": "The picture is saved.",
+    "removed": "The picture is removed.",
+    "notImage": "Pick a JPG, PNG or WebP picture.",
+    "tooBig": "The picture can have at most {{maxMb}} MB.",
+    "hint": "Optional. JPG, PNG or WebP, at most {{maxMb}} MB."
   }
 }

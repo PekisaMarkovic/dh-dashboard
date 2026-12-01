@@ -1,5 +1,6 @@
 {
   "button": {
+    "close": "Close",
     "signIn": "Sign in",
     "signUp": "Sign up",
     "saveChanges": "Save Changes",

@@ -23,11 +23,11 @@ const Home = () => {
   return (
     <>
       <FormProvider {...methods}>
-        <div className="mt-4 flex flex-wrap gap-4">
-          <div className="w-44">
+        <div className="mt-4 grid grid-cols-2 gap-3 sm:flex sm:gap-4">
+          <div className="min-w-0 sm:w-44">
             <DateSelect name="from" label={t('home:range.from')} />
           </div>
-          <div className="w-44">
+          <div className="min-w-0 sm:w-44">
             <DateSelect name="to" label={t('home:range.to')} />
           </div>
         </div>

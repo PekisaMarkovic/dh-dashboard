@@ -1,5 +1,8 @@
 import { PropsWithChildren, useCallback } from 'react'
 import Modal from 'react-modal'
+import { useTranslation } from 'react-i18next'
+import IconButton from '@/src/components/core/buttons/IconButton'
+import { ICONS } from '@/src/components/core/icons/paths'
 import { useAppDispatch } from '@/src/state/redux-hooks/reduxHooks'
 import { useMediaQuery } from '@/src/hooks/use-media-query'
 import { removeModal } from '@/src/state/shared/modal'
@@ -58,6 +61,7 @@ type Props = {
 
 const ModalConfiguration = ({ variant = 'old', children }: PropsWithChildren<Props>) => {
   const dispatch = useAppDispatch()
+  const { t } = useTranslation(['g'])
   const isPhone = useMediaQuery('(max-width: 767px)')
 
   const handleClose = useCallback(() => {
@@ -67,6 +71,10 @@ const ModalConfiguration = ({ variant = 'old', children }: PropsWithChildren<Pro
   Modal.setAppElement('#root')
   return (
     <Modal isOpen onRequestClose={handleClose} style={getCustomStyles(variant, isPhone)}>
+      {/* a long modal on a phone has its buttons far down, the X is always at hand */}
+      <div className="sticky top-0 z-10 float-right ml-3">
+        <IconButton label={t('g:button.close')} icon={ICONS.close} onClick={handleClose} />
+      </div>
       {children}
     </Modal>
   )

@@ -82,7 +82,7 @@ const DateSelect = ({ label, placeholder, isRequired, name, isDisabled, dateForm
         <GeneralIcons type="SelectDropdown" className={`${open ? 'rotate-180' : ''}`} />
       </div>
       {open && (
-        <div className="absolute bg-white z-10 border-1 border-solid border-grey border-solid rounded-xs-plus top-full left-1/2 -translate-x-1/2 mt-2">
+        <div className="fixed top-1/2 -translate-y-1/2 md:absolute md:top-full md:translate-y-0 md:mt-2 left-1/2 -translate-x-1/2 bg-white z-50 shadow-drop-down border-1 border-solid border-grey rounded-xs-plus">
           <Calendar
             onChange={handleOnDateChange}
             date={selected && parseDate(selected).isValid() ? parseDate(selected).toDate() : new Date()}

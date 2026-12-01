@@ -18,7 +18,7 @@ const LeftMenu = () => {
   const isOrderingAllowed = useOrdersEnabledQuery().data === true
 
   return (
-    <div className="py-8 px-5 flex flex-col gap-y-8 border-r-1 border-r-lighy-grey border-solid h-full w-full">
+    <div className="py-8 px-5 flex flex-col gap-y-8 border-r-1 border-r-lighy-grey border-solid h-full w-full overflow-y-auto">
       <div className="px-0.5 flex items-baseline">
         <Logo type="DARK" />
       </div>

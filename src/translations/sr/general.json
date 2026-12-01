@@ -1,5 +1,6 @@
 {
   "button": {
+    "close": "Zatvori",
     "signIn": "Prijavi se",
     "signUp": "Registruj se",
     "saveChanges": "Sačuvaj izmene",

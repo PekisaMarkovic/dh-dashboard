@@ -5,8 +5,6 @@ import { FormProvider, useForm, useWatch } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 import DateSelect from '@/src/components/core/select/DateSelect'
 import MainButton from '@/src/components/core/buttons/MainButton'
-import LineIcon from '@/src/components/core/icons/LineIcon'
-import { ICONS } from '@/src/components/core/icons/paths'
 import { useAppSelector } from '@/src/state/redux-hooks/reduxHooks'
 import { selectAuthUser } from '@/src/state/user/authSlice'
 import { useCompanyQuery } from '@/src/hooks/queries/use-company-queries'
@@ -70,7 +68,8 @@ const Home = () => {
                 text={t(`home:range.${key}`)}
                 size="extra-small"
                 variant={isActive ? 'contained' : 'outlined'}
-                leftIcon={isActive ? <LineIcon d={ICONS.check} className="h-3.5 w-3.5" /> : undefined}
+                // no swap of the colors on hover: on a phone the hover stays after a tap and two picks looked active
+                className={isActive ? 'hover:!bg-green hover:!text-white' : 'hover:!bg-green-transparent hover:!text-green'}
                 onClick={() => {
                   // a second click turns the pick off: back to the whole life of the company
                   if (isActive) return methods.reset(defaults)

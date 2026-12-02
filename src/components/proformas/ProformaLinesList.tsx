@@ -55,10 +55,10 @@ const ProformaLinesList = ({
           price={priceOf(drink)}
           discount={discountOf(drink)}
           lineCents={lineCentsOf(drink, quantities[drink.drinkId])}
-          onQuantityChange={(value) => onQuantityChange(drink.drinkId, value)}
-          onPriceChange={(value) => onPriceChange(drink.drinkId, value)}
-          onDiscountChange={(value) => onDiscountChange(drink.drinkId, value)}
-          onRemove={() => onRemove(drink.drinkId)}
+          onQuantityChange={onQuantityChange}
+          onPriceChange={onPriceChange}
+          onDiscountChange={onDiscountChange}
+          onRemove={onRemove}
         />
       ))}
     </div>

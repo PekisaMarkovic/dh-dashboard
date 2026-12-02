@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { FormProvider, useForm, useWatch } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 import { useNavigate } from 'react-router-dom'
@@ -334,6 +334,12 @@ const CreateProforma = ({ proformaId }: Props) => {
     setDiscounts((prev) => withoutKey(prev, drinkId))
   }
 
+  const handleDraftQuantity = useCallback((drinkId: number, value: number) => setDraft((prev) => ({ ...prev, [drinkId]: value })), [])
+  const handleLineQuantity = useCallback((drinkId: number, value: number) => setLines((prev) => ({ ...prev, [drinkId]: value })), [])
+  const handlePrice = useCallback((drinkId: number, value: number) => setPrices((prev) => ({ ...prev, [drinkId]: value })), [])
+  const handleDiscount = useCallback((drinkId: number, value: number) => setDiscounts((prev) => ({ ...prev, [drinkId]: value })), [])
+  const customerAddLabel = useCallback((name: string) => t('proforma:builder.customerAdd', { name }), [t])
+
   if (!isLoad || (isEdit && !isFilled.current && !proformaQuery.isError)) {
     return (
       <div className="bg-white rounded-sm border-1 border-light-grey-alt border-solid p-4 md:p-6">
@@ -412,7 +418,7 @@ const CreateProforma = ({ proformaId }: Props) => {
                 label={t('proforma:builder.customer')}
                 placeholder={t('proforma:builder.customerPlh')}
                 options={customers.map(toCustomerOption)}
-                createLabel={(name) => t('proforma:builder.customerAdd', { name })}
+                createLabel={customerAddLabel}
               />
             </div>
           </div>
@@ -437,7 +443,7 @@ const CreateProforma = ({ proformaId }: Props) => {
                 quantities={draft}
                 priceOf={priceOf}
                 lineCentsOf={lineTotalCents}
-                onQuantityChange={(drinkId, value) => setDraft((prev) => ({ ...prev, [drinkId]: value }))}
+                onQuantityChange={handleDraftQuantity}
               />
             )
           ) : (
@@ -449,9 +455,9 @@ const CreateProforma = ({ proformaId }: Props) => {
                   priceOf={priceOf}
                   discountOf={discountOf}
                   lineCentsOf={lineTotalCents}
-                  onQuantityChange={(drinkId, value) => setLines((prev) => ({ ...prev, [drinkId]: value }))}
-                  onPriceChange={(drinkId, value) => setPrices((prev) => ({ ...prev, [drinkId]: value }))}
-                  onDiscountChange={(drinkId, value) => setDiscounts((prev) => ({ ...prev, [drinkId]: value }))}
+                  onQuantityChange={handleLineQuantity}
+                  onPriceChange={handlePrice}
+                  onDiscountChange={handleDiscount}
                   onRemove={handleRemoveLine}
                 />
               ) : (

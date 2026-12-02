@@ -40,22 +40,27 @@ const NotificationBell = () => {
 
   const unreadCount = data?.unreadCount ?? 0
   const items = data?.items ?? []
-  const refresh = () => queryClient.invalidateQueries({ queryKey: QUERY_KEYS.notifications })
+  const refresh = useCallback(() => queryClient.invalidateQueries({ queryKey: QUERY_KEYS.notifications }), [])
 
-  const handleOpen = async (notification: INotification) => {
-    setOpen(false)
-    navigate(PAGE[notification.type])
+  const handleOpen = useCallback(
+    async (notification: INotification) => {
+      setOpen(false)
+      navigate(PAGE[notification.type])
 
-    if (!notification.readAt) {
-      await markRead(notification.notificationId).catch(() => undefined)
-      void refresh()
-    }
-  }
+      if (!notification.readAt) {
+        await markRead(notification.notificationId).catch(() => undefined)
+        void refresh()
+      }
+    },
+    [navigate, markRead, refresh],
+  )
 
-  const handleMarkAllRead = async () => {
+  const handleMarkAllRead = useCallback(async () => {
     await markAllRead().catch(() => undefined)
     void refresh()
-  }
+  }, [markAllRead, refresh])
+
+  const handleToggle = useCallback(() => setOpen((prev) => !prev), [])
 
   return (
     <div className="relative" ref={clickAwayRef}>
@@ -63,7 +68,7 @@ const NotificationBell = () => {
         type="button"
         aria-label={`${t('g:notifications.open')}${unreadCount ? ` (${unreadCount})` : ''}`}
         aria-expanded={open}
-        onClick={() => setOpen((prev) => !prev)}
+        onClick={handleToggle}
         className="relative flex h-10 w-10 items-center justify-center rounded-full border-1 border-solid border-light-grey-alt text-grey-secondary hover:bg-light-grey-transparent"
       >
         <LineIcon d={ICONS.bell} className="h-5 w-5" />
@@ -87,7 +92,7 @@ const NotificationBell = () => {
           {items.length ? (
             <ul className="max-h-[60vh] overflow-y-auto divide-y divide-lighy-grey">
               {items.map((notification) => (
-                <NotificationItem key={notification.notificationId} notification={notification} onClick={() => handleOpen(notification)} />
+                <NotificationItem key={notification.notificationId} notification={notification} onOpen={handleOpen} />
               ))}
             </ul>
           ) : (

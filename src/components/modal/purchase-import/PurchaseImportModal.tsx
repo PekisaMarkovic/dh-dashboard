@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useCallback, useEffect, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import MainButton from '@/src/components/core/buttons/MainButton'
 import customToast from '@/src/components/core/toast/CustomToast'
@@ -22,7 +22,6 @@ const toOption = (drink: { drinkId: number; name: string }): SelectOption => ({
   name: drink.name,
   value: String(drink.drinkId),
 })
-
 
 // the lines the AI read: the matched drink is already chosen, the user changes what is wrong and adds the rest to the stock.
 // A document can be opened again later to add the lines that were left out.
@@ -48,18 +47,25 @@ const PurchaseImportModal = () => {
     if (detail) setRows(toRows(detail))
   }, [detail])
 
-  const handleClose = () => dispatch(removeModal())
-  const updateRow = (id: number, change: Partial<Row>) => setRows((current) => current.map((r) => (r.id === id ? { ...r, ...change } : r)))
+  const handleClose = useCallback(() => dispatch(removeModal()), [dispatch])
+  const updateRow = useCallback(
+    (id: number, change: Partial<Row>) => setRows((current) => current.map((r) => (r.id === id ? { ...r, ...change } : r))),
+    [],
+  )
 
   // only the lines with a drink and a quantity are added
-  const items = rows.flatMap((r) => {
-    const quantity = Math.trunc(Number(r.quantity))
+  const items = useMemo(
+    () =>
+      rows.flatMap((r) => {
+        const quantity = Math.trunc(Number(r.quantity))
 
-    return !r.isAdded && !r.skip && r.drink && quantity > 0 ? [{ purchaseImportItemId: r.id, drinkId: Number(r.drink.value), quantity }] : []
-  })
+        return !r.isAdded && !r.skip && r.drink && quantity > 0 ? [{ purchaseImportItemId: r.id, drinkId: Number(r.drink.value), quantity }] : []
+      }),
+    [rows],
+  )
   const isEverythingAdded = rows.length > 0 && rows.every((r) => r.isAdded)
 
-  const handleApply = async () => {
+  const handleApply = useCallback(async () => {
     if (!detail || !items.length) return
     setIsBusy(true)
 
@@ -75,7 +81,7 @@ const PurchaseImportModal = () => {
     } finally {
       setIsBusy(false)
     }
-  }
+  }, [detail, items, apply, afterPurchaseImport, t, rows, handleClose, showError])
 
   if (!detail) {
     return (
@@ -122,12 +128,7 @@ const PurchaseImportModal = () => {
 
           {/* the window scrolls, not the list: an open list of drinks must not be cut off by the edge of the list */}
           {rows.map((row) => (
-            <PurchaseImportLineRow
-              key={`${row.id}-${detail.items.length}-${row.isAdded}`}
-              row={row}
-              options={drinkOptions}
-              onChange={(change) => updateRow(row.id, change)}
-            />
+            <PurchaseImportLineRow key={`${row.id}-${detail.items.length}-${row.isAdded}`} row={row} options={drinkOptions} onChange={updateRow} />
           ))}
         </div>
       )}

@@ -1,3 +1,4 @@
+import { ChangeEvent, useCallback } from 'react'
 import { useTranslation } from 'react-i18next'
 import MainButton from '@/src/components/core/buttons/MainButton'
 import SingleSelectFormless from '@/src/components/core/select/SingleSelectFormless'
@@ -24,12 +25,15 @@ type Props = {
   row: Row
   // the drinks of the warehouse to pick from
   options: SelectOption[]
-  onChange: (change: Partial<Row>) => void
+  onChange: (id: number, change: Partial<Row>) => void
 }
 
 // one line of the document: the name on the document, the picked drink, the quantity and skip / include; an added line is only shown
 const PurchaseImportLineRow = ({ row, options, onChange }: Props) => {
   const { t } = useTranslation(['purchase'])
+  const handleDrink = useCallback((drink: SelectOption | null) => onChange(row.id, { drink }), [onChange, row.id])
+  const handleQuantity = useCallback((event: ChangeEvent<HTMLInputElement>) => onChange(row.id, { quantity: event.target.value }), [onChange, row.id])
+  const handleToggleSkip = useCallback(() => onChange(row.id, { skip: !row.skip }), [onChange, row.id, row.skip])
 
   return (
     <div
@@ -62,20 +66,13 @@ const PurchaseImportLineRow = ({ row, options, onChange }: Props) => {
               placeholder={t('purchase:modal.pickDrink')}
               options={options}
               selected={row.drink}
-              setSelected={(drink: SelectOption | null) => onChange({ drink })}
+              setSelected={handleDrink}
             />
           </div>
 
           <div className={`min-w-0 ${row.skip ? 'opacity-50' : ''}`}>
             <span className="md:hidden block mb-0.5 font-poppins text-xs text-grey">{t('purchase:modal.quantity')}</span>
-            <input
-              type="number"
-              min={1}
-              disabled={row.skip}
-              value={row.quantity}
-              onChange={(e) => onChange({ quantity: e.target.value })}
-              className={INPUT_CLASS}
-            />
+            <input type="number" min={1} disabled={row.skip} value={row.quantity} onChange={handleQuantity} className={INPUT_CLASS} />
           </div>
 
           <div className="flex justify-end items-end md:items-center">
@@ -84,7 +81,7 @@ const PurchaseImportLineRow = ({ row, options, onChange }: Props) => {
               variant="text"
               size="extra-small"
               className="whitespace-nowrap"
-              onClick={() => onChange({ skip: !row.skip })}
+              onClick={handleToggleSkip}
             />
           </div>
         </>

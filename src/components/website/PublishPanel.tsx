@@ -1,4 +1,5 @@
 import { TFunction } from 'i18next'
+import { useCallback } from 'react'
 import { useTranslation } from 'react-i18next'
 import MainButton from '@/src/components/core/buttons/MainButton'
 import customToast from '@/src/components/core/toast/CustomToast'
@@ -53,30 +54,38 @@ const PublishPanel = ({ website }: { website: IWebsite }) => {
   const isPublished = website.status === 'published'
   const { isComplete } = website.completeness
 
-  const run = async (action: () => Promise<unknown>, doneText: string) => {
-    try {
-      await action()
-      await afterWebsiteChange()
-      customToast.success(doneText)
-    } catch (error) {
-      showError(error)
-    }
-  }
+  const run = useCallback(
+    async (action: () => Promise<unknown>, doneText: string) => {
+      try {
+        await action()
+        await afterWebsiteChange()
+        customToast.success(doneText)
+      } catch (error) {
+        showError(error)
+      }
+    },
+    [afterWebsiteChange, showError],
+  )
 
-  const handlePublish = () => run(publishWebsite, t('website:publish.published'))
+  const handlePublish = useCallback(() => run(publishWebsite, t('website:publish.published')), [run, publishWebsite, t])
 
-  const handleUnpublish = () =>
-    dispatch(
-      openModal({
-        modal: ModalEnums.CONFIRM,
-        data: {
-          title: t('website:publish.confirmUnpublishTitle'),
-          message: t('website:publish.confirmUnpublishMessage'),
-          confirmText: t('website:publish.unpublish'),
-          onConfirm: () => run(unpublishWebsite, t('website:publish.unpublished')),
-        } satisfies ConfirmModalData,
-      }),
-    )
+  const handleConfirmUnpublish = useCallback(() => run(unpublishWebsite, t('website:publish.unpublished')), [run, unpublishWebsite, t])
+
+  const handleUnpublish = useCallback(
+    () =>
+      dispatch(
+        openModal({
+          modal: ModalEnums.CONFIRM,
+          data: {
+            title: t('website:publish.confirmUnpublishTitle'),
+            message: t('website:publish.confirmUnpublishMessage'),
+            confirmText: t('website:publish.unpublish'),
+            onConfirm: handleConfirmUnpublish,
+          } satisfies ConfirmModalData,
+        }),
+      ),
+    [dispatch, t, handleConfirmUnpublish],
+  )
 
   return (
     <DataSection
@@ -87,19 +96,33 @@ const PublishPanel = ({ website }: { website: IWebsite }) => {
           {isPublished ? (
             <MainButton text={t('website:publish.unpublish')} variant="alternative" size="small" htmlType="button" onClick={handleUnpublish} />
           ) : (
-            <MainButton text={t('website:publish.button')} variant="contained" size="small" htmlType="button" isInactive={!isComplete} onClick={() => void handlePublish()} />
+            <MainButton
+              text={t('website:publish.button')}
+              variant="contained"
+              size="small"
+              htmlType="button"
+              isInactive={!isComplete}
+              onClick={handlePublish}
+            />
           )}
         </div>
       }
     >
       <Paragraph text={isPublished ? t('website:publish.publishedText') : t('website:publish.draftText')} size="sm" />
-      {isPublished && website.publishedAt && <Paragraph text={t('website:publish.publishedAt', { date: formatDate(website.publishedAt) })} size="sm" className="mt-1" />}
+      {isPublished && website.publishedAt && (
+        <Paragraph text={t('website:publish.publishedAt', { date: formatDate(website.publishedAt) })} size="sm" className="mt-1" />
+      )}
 
       {isComplete ? (
         !isPublished && <Paragraph text={t('website:publish.complete')} size="sm" color="black" className="mt-3" />
       ) : (
         <div className="mt-4">
-          <Paragraph text={isPublished ? t('website:publish.incompletePublished') : t('website:publish.missingTitle')} size="sm" color="red" weight="medium" />
+          <Paragraph
+            text={isPublished ? t('website:publish.incompletePublished') : t('website:publish.missingTitle')}
+            size="sm"
+            color="red"
+            weight="medium"
+          />
           <ul className="mt-2 flex flex-col gap-y-1">
             {groupMissing(website, t).map(([group, items]) => (
               <li key={group}>

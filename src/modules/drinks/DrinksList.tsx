@@ -1,7 +1,8 @@
+import { useCallback } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useErrorToast } from '@/src/hooks/use-error-toast'
 import Heading from '@/src/components/core/typography/Heading'
-import SortableHeading from '@/src/components/core/table/SortableHeading'
+import SortableHeading, { SortDirection } from '@/src/components/core/table/SortableHeading'
 import DrinkRow from '@/src/components/drinks/DrinkRow'
 import { ConfirmModalData } from '@/src/components/modal/ConfirmModal'
 import { ModalEnums } from '@/src/enum'
@@ -29,6 +30,8 @@ const DrinksList = ({ drinks, warehouses, sort, onSortChange }: Props) => {
   const { isAdmin } = useRoles()
 
   const warehouseName = (id: number) => warehouses.find((w) => w.warehouseId === id)?.name || ''
+
+  const handleSortChange = useCallback((direction?: SortDirection) => onSortChange(direction && `price_${direction}`), [onSortChange])
 
   const handleEdit = (drink: IDrink) => () => dispatch(openModal({ modal: ModalEnums.DRINK, data: { drink, warehouseId: drink.warehouseId } }))
 
@@ -73,7 +76,7 @@ const DrinksList = ({ drinks, warehouses, sort, onSortChange }: Props) => {
           <SortableHeading
             text={t('drink:table.price')}
             direction={sort === 'price_asc' ? 'asc' : sort === 'price_desc' ? 'desc' : undefined}
-            onChange={(d) => onSortChange(d && `price_${d}`)}
+            onChange={handleSortChange}
           />
           <Heading text={t('drink:table.quantity')} variant="2" size="sm" color="grey" weight="medium" />
         </div>

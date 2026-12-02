@@ -1,4 +1,4 @@
-import { ChangeEventHandler, Fragment, ReactNode, useEffect, useRef, useState } from 'react'
+import { ChangeEventHandler, Fragment, ReactNode, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import GeneralIcons from '@/src/icons/general'
 import Divider from '../divider/Divider'
 import MultySelectedOption from './partials/MultySelectedOption'
@@ -30,6 +30,15 @@ type Props = {
   labelIcon?: ReactNode
 }
 
+type OptionItemProps = { option: SelectOption; checked: boolean; onClick: (option: SelectOption) => void }
+
+// one row of the list: a click on it adds the option (or takes it out when it is checked)
+const OptionItem = ({ option, checked, onClick }: OptionItemProps) => {
+  const handleClick = useCallback(() => onClick(option), [onClick, option])
+
+  return <CheckboxOption name="" checked={checked} handleOnClick={handleClick} label={option.name} />
+}
+
 const MultySelect = ({
   name,
   label,
@@ -46,7 +55,7 @@ const MultySelect = ({
 }: Props) => {
   const { t } = useTranslation(['g'])
   const selected = useWatch({ name })
-  const selectedVals = selected ? selected.map((sel: SelectOption) => sel.value) : []
+  const selectedVals = useMemo<unknown[]>(() => (selected ? selected.map((sel: SelectOption) => sel.value) : []), [selected])
   const occupiedKeys = occupied.map((opt: SelectOption) => opt?.value)
   const [open, setOpen] = useState<boolean>(false)
   const [inputValue, setInputvalue] = useState('')
@@ -84,6 +93,35 @@ const MultySelect = ({
     setOpen(false)
     dispatch(handleAllowScroll())
   }
+
+  const handleRemove = useCallback(
+    (option: SelectOption) =>
+      setValue(
+        name,
+        selected.filter((opt: SelectOption) => opt.id != option.id),
+      ),
+    [setValue, name, selected],
+  )
+
+  const handleRemoveChip = useCallback(
+    (option: SelectOption) => {
+      setIsSearching(false)
+      handleRemove(option)
+    },
+    [handleRemove],
+  )
+
+  const handleAdd = useCallback(
+    (option: SelectOption) => {
+      if (selectedVals.includes(option.value)) return
+
+      setValue(name, selected ? [...selected, option] : [option])
+      clearErrors(name)
+      setInputvalue('')
+      setIsSearching(false)
+    },
+    [selectedVals, selected, setValue, name, clearErrors],
+  )
 
   const classes = () => {
     if (isHalfSize) return 'w-1/2'
@@ -136,22 +174,8 @@ const MultySelect = ({
       >
         {variant !== 'extended' && selected && selected.length ? (
           <div className="flex-1 flex flex-wrap gap-1">
-            <MultySelectedOption
-              option={selected[0]}
-              handleOnClick={() => {
-                const newValues = selected.filter((opt: SelectOption) => opt.id != selected[0].id)
-                setValue(name, newValues)
-              }}
-            />
-            {selected.length > 1 && (
-              <MultySelectedOption
-                option={selected[1]}
-                handleOnClick={() => {
-                  const newValues = selected.filter((opt: SelectOption) => opt.id != selected[1].id)
-                  setValue(name, newValues)
-                }}
-              />
-            )}
+            <MultySelectedOption option={selected[0]} onRemove={handleRemove} />
+            {selected.length > 1 && <MultySelectedOption option={selected[1]} onRemove={handleRemove} />}
             {selected.length > 2 && (
               <p className="font-poppins text-sm flex flex-wrap gap-1.5 items-center bg-light-grey-transparent border-1 border-light-grey-alt rounded-xxl px-2.5 py-0.5">
                 +{selected.length - 2}
@@ -170,15 +194,7 @@ const MultySelect = ({
           {selected
             .filter((sel: SelectOption) => !occupiedKeys.includes(sel.value))
             .map((sel: SelectOption, index: number) => (
-              <MultySelectedOption
-                key={index}
-                option={sel}
-                handleOnClick={() => {
-                  setIsSearching(false)
-                  const newValues = selected.filter((opt: SelectOption) => opt.id != sel.id)
-                  setValue(name, newValues)
-                }}
-              />
+              <MultySelectedOption key={index} option={sel} onRemove={handleRemoveChip} />
             ))}
         </div>
       )}
@@ -193,7 +209,15 @@ const MultySelect = ({
               className={`shadow-drop-down bg-white rounded-xs-plus max-h-60 overflow-y-scroll border-1 border-light-grey-alt`}
             >
               <div className="flex items-center gap-x-1 px-3 border-1 border-light-grey-alt mx-2 mt-4 mb-3 rounded-xxl">
-                <svg viewBox="0 0 24 24" className="h-4 w-4 shrink-0 text-grey" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+                <svg
+                  viewBox="0 0 24 24"
+                  className="h-4 w-4 shrink-0 text-grey"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  aria-hidden="true"
+                >
                   <circle cx="11" cy="11" r="7" />
                   <path d="m20 20-3.5-3.5" />
                 </svg>
@@ -212,16 +236,7 @@ const MultySelect = ({
               <div className={isSearching ? `max-h-28 overflow-y-scroll` : ''}>
                 {selected &&
                   selected.map((selectedOpt: SelectOption, index: number) => (
-                    <CheckboxOption
-                      name=""
-                      checked
-                      key={index}
-                      handleOnClick={() => {
-                        const newValue = selected.filter((opt: SelectOption) => opt.id != selectedOpt.id)
-                        setValue(name, newValue)
-                      }}
-                      label={selectedOpt.name}
-                    />
+                    <OptionItem key={index} option={selectedOpt} checked onClick={handleRemove} />
                   ))}
               </div>
 
@@ -231,21 +246,7 @@ const MultySelect = ({
                 return (
                   <Fragment key={index}>
                     {!selectedVals.includes(option.value) && !occupiedKeys.includes(option.value) && (
-                      <CheckboxOption
-                        name=""
-                        checked={false}
-                        key={index}
-                        handleOnClick={() => {
-                          if (!selectedVals.includes(option.value)) {
-                            const newValues = selected ? [...selected, option] : [option]
-                            setValue(name, newValues)
-                            clearErrors(name)
-                            setInputvalue('')
-                            setIsSearching(false)
-                          }
-                        }}
-                        label={option.name}
-                      />
+                      <OptionItem key={index} option={option} checked={false} onClick={handleAdd} />
                     )}
                   </Fragment>
                 )

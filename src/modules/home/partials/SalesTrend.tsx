@@ -1,4 +1,5 @@
 import dayjs from 'dayjs'
+import { useCallback } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Area, AreaChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
 import DataSection from '@/src/components/section/DataSection'
@@ -14,7 +15,9 @@ import { DateRange } from '@/src/modules/home/Home'
 const AXIS = { fontSize: 12, fill: '#64748B' }
 
 // a point is a day or the first day of a week, a month is shown by its name
-const pointLabel = (date: string, step: ISalesTrend['step']) => dayjs(date).format(step === 'month' ? 'MMM YYYY' : 'DD.MM.')
+const formatTooltipMoney = (value: unknown) => formatMoney(value as number)
+
+const pointLabel = (date: string, step?: ISalesTrend['step']) => dayjs(date).format(step === 'month' ? 'MMM YYYY' : 'DD.MM.')
 
 // short numbers on the axis: 1.2k, 3.4M
 const shortMoney = (value: number) => Intl.NumberFormat('en-US', { notation: 'compact', maximumFractionDigits: 1 }).format(value)
@@ -23,6 +26,9 @@ const shortMoney = (value: number) => Intl.NumberFormat('en-US', { notation: 'co
 const SalesTrend = ({ from, to, enabled }: DateRange) => {
   const { t } = useTranslation(['home'])
   const { data, isPending } = useSalesTrendQuery(from, to, enabled)
+  const step = data?.step
+  const formatTick = useCallback((date: string) => pointLabel(date, step), [step])
+  const formatLabel = useCallback((date: unknown) => pointLabel(String(date), step), [step])
 
   const issued = data?.issued ?? 0
   const previous = data?.previousIssued ?? 0
@@ -61,18 +67,11 @@ const SalesTrend = ({ from, to, enabled }: DateRange) => {
                 </linearGradient>
               </defs>
               <CartesianGrid stroke="#E2E8F0" strokeDasharray="3 3" vertical={false} />
-              <XAxis
-                dataKey="date"
-                tickFormatter={(date: string) => pointLabel(date, data.step)}
-                tick={AXIS}
-                tickLine={false}
-                axisLine={false}
-                minTickGap={24}
-              />
+              <XAxis dataKey="date" tickFormatter={formatTick} tick={AXIS} tickLine={false} axisLine={false} minTickGap={24} />
               <YAxis tickFormatter={shortMoney} tick={AXIS} tickLine={false} axisLine={false} width={48} />
               <Tooltip
-                labelFormatter={(date) => pointLabel(String(date), data.step)}
-                formatter={(value) => formatMoney(value as number)}
+                labelFormatter={formatLabel}
+                formatter={formatTooltipMoney}
                 contentStyle={{ borderRadius: 6, borderColor: '#CBD5E1', fontSize: 13 }}
               />
               <Area type="monotone" dataKey="issued" name={t('home:money.issued')} stroke={COLORS.issued} strokeWidth={2} fill="url(#trend-issued)" />

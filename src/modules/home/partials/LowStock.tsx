@@ -1,3 +1,4 @@
+import { useCallback } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useNavigate } from 'react-router-dom'
 import DataSection from '@/src/components/section/DataSection'
@@ -19,6 +20,7 @@ const LowStock = () => {
   const { t } = useTranslation(['home'])
   const navigate = useNavigate()
   const { data, isPending } = useLowStockQuery()
+  const handleMore = useCallback(() => navigate(ROUTE_NAMES.drinks), [navigate])
   const rows: Row[] = [
     ...(data?.critical ?? []).map((drink) => ({ ...drink, level: 'critical' as const })),
     ...(data?.warning ?? []).map((drink) => ({ ...drink, level: 'warning' as const })),
@@ -60,7 +62,7 @@ const LowStock = () => {
               variant="alternative"
               size="medium"
               className="mt-4"
-              onClick={() => navigate(ROUTE_NAMES.drinks)}
+              onClick={handleMore}
             />
           )}
         </>

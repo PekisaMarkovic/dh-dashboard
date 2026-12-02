@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useCallback, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import MainButton from '@/src/components/core/buttons/MainButton'
 import Heading from '@/src/components/core/typography/Heading'
@@ -27,40 +27,61 @@ const PageContentTab = ({ website, page, onEditSection }: Props) => {
   const [isAdding, setIsAdding] = useState(false)
   const [isBusy, setIsBusy] = useState(false)
 
-  const items = page.sections.map(({ sectionId, isVisible }) => ({ sectionId, isVisible }))
+  const items = useMemo(() => page.sections.map(({ sectionId, isVisible }) => ({ sectionId, isVisible })), [page.sections])
   const others = website.sections.filter((section) => !items.some((item) => item.sectionId === section.sectionId))
 
-  const save = async (next: typeof items, doneText?: string) => {
-    setIsBusy(true)
-    const isDone = await run(() => setPageSections(page.pageId, next), doneText)
-    setIsBusy(false)
+  const save = useCallback(
+    async (next: typeof items, doneText?: string) => {
+      setIsBusy(true)
+      const isDone = await run(() => setPageSections(page.pageId, next), doneText)
+      setIsBusy(false)
 
-    return isDone
-  }
+      return isDone
+    },
+    [run, setPageSections, page.pageId],
+  )
 
-  const move = (index: number, step: -1 | 1) => {
-    const next = [...items]
-    ;[next[index], next[index + step]] = [next[index + step], next[index]]
-    void save(next)
-  }
+  const move = useCallback(
+    (index: number, step: -1 | 1) => {
+      const next = [...items]
+      ;[next[index], next[index + step]] = [next[index + step], next[index]]
+      void save(next)
+    },
+    [items, save],
+  )
 
-  const toggle = (index: number) => void save(items.map((item, i) => (i === index ? { ...item, isVisible: !item.isVisible } : item)))
+  const toggle = useCallback(
+    (index: number) => void save(items.map((item, i) => (i === index ? { ...item, isVisible: !item.isVisible } : item))),
+    [items, save],
+  )
 
-  const remove = (index: number) =>
-    void save(
-      items.filter((_, i) => i !== index),
-      t('website:content.removed'),
-    )
+  const remove = useCallback(
+    (index: number) =>
+      void save(
+        items.filter((_, i) => i !== index),
+        t('website:content.removed'),
+      ),
+    [items, save, t],
+  )
 
-  const addNew = async (type: SectionType) => {
-    setIsBusy(true)
-    if (await run(() => createSection(page.pageId, type), t('website:content.added'))) setIsAdding(false)
-    setIsBusy(false)
-  }
+  const addNew = useCallback(
+    async (type: SectionType) => {
+      setIsBusy(true)
+      if (await run(() => createSection(page.pageId, type), t('website:content.added'))) setIsAdding(false)
+      setIsBusy(false)
+    },
+    [run, createSection, page.pageId, t],
+  )
 
-  const addExisting = async (sectionId: number) => {
-    if (await save([...items, { sectionId, isVisible: true }], t('website:content.added'))) setIsAdding(false)
-  }
+  const addExisting = useCallback(
+    async (sectionId: number) => {
+      if (await save([...items, { sectionId, isVisible: true }], t('website:content.added'))) setIsAdding(false)
+    },
+    [items, save, t],
+  )
+
+  const handleStartAdding = useCallback(() => setIsAdding(true), [])
+  const handleCancel = useCallback(() => setIsAdding(false), [])
 
   return (
     <div className="mt-6">
@@ -75,15 +96,16 @@ const PageContentTab = ({ website, page, onEditSection }: Props) => {
             <PageSectionRow
               key={item.sectionId}
               section={section}
+              index={index}
               isVisible={item.isVisible}
               isMissing={isSectionMissing(website, section.sectionId)}
               isFirst={index === 0}
               isLast={index === items.length - 1}
               isBusy={isBusy}
-              onEdit={() => onEditSection(section.sectionId)}
-              onToggle={() => toggle(index)}
-              onMove={(step) => move(index, step)}
-              onRemove={() => remove(index)}
+              onEdit={onEditSection}
+              onToggle={toggle}
+              onMove={move}
+              onRemove={remove}
             />
           ) : null
         })}
@@ -96,7 +118,7 @@ const PageContentTab = ({ website, page, onEditSection }: Props) => {
           <Paragraph text={t('website:content.newSection')} size="sm" color="black" weight="medium" />
           <div className="mt-2 flex flex-wrap gap-2">
             {SECTION_TYPES.map((type) => (
-              <NewSectionButton key={type} type={type} disabled={isBusy} onClick={() => void addNew(type)} />
+              <NewSectionButton key={type} type={type} disabled={isBusy} onSelect={addNew} />
             ))}
           </div>
 
@@ -106,24 +128,19 @@ const PageContentTab = ({ website, page, onEditSection }: Props) => {
               <Paragraph text={t('website:content.existingHint')} size="sm" className="mt-1" />
               <ul className="mt-2 flex flex-col gap-2">
                 {others.map((section) => (
-                  <ExistingSectionItem
-                    key={section.sectionId}
-                    section={section}
-                    disabled={isBusy}
-                    onClick={() => void addExisting(section.sectionId)}
-                  />
+                  <ExistingSectionItem key={section.sectionId} section={section} disabled={isBusy} onSelect={addExisting} />
                 ))}
               </ul>
             </>
           )}
 
           <div className="mt-4">
-            <MainButton text={t('website:content.cancel')} variant="text" size="extra-small" onClick={() => setIsAdding(false)} />
+            <MainButton text={t('website:content.cancel')} variant="text" size="extra-small" onClick={handleCancel} />
           </div>
         </div>
       ) : (
         <div className="mt-3">
-          <MainButton text={`+ ${t('website:content.add')}`} variant="dashed" size="full" onClick={() => setIsAdding(true)} />
+          <MainButton text={`+ ${t('website:content.add')}`} variant="dashed" size="full" onClick={handleStartAdding} />
         </div>
       )}
     </div>

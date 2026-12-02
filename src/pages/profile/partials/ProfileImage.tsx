@@ -1,4 +1,4 @@
-import { ChangeEvent, useRef, useState } from 'react'
+import { ChangeEvent, useCallback, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import Avatar from '@/src/components/core/avatar/Avatar'
 import MainButton from '@/src/components/core/buttons/MainButton'
@@ -32,40 +32,49 @@ const ProfileImage = () => {
   const fullName = user ? `${user.firstName} ${user.lastName}` : ''
   const image = profile?.image
 
-  const run = async (action: () => Promise<User>, doneText: string) => {
-    setIsBusy(true)
+  const run = useCallback(
+    async (action: () => Promise<User>, doneText: string) => {
+      setIsBusy(true)
 
-    try {
-      queryClient.setQueryData(QUERY_KEYS.profile, await action())
-      customToast.success(doneText)
-    } catch (e) {
-      showError(e)
-    } finally {
-      setIsBusy(false)
-    }
-  }
+      try {
+        queryClient.setQueryData(QUERY_KEYS.profile, await action())
+        customToast.success(doneText)
+      } catch (e) {
+        showError(e)
+      } finally {
+        setIsBusy(false)
+      }
+    },
+    [showError],
+  )
 
-  const handleFile = (event: ChangeEvent<HTMLInputElement>) => {
-    const file = event.target.files?.[0]
-    event.target.value = ''
+  const handleChoose = useCallback(() => input.current?.click(), [])
+  const handleRemove = useCallback(() => run(deleteProfileImage, t('user:image.removed')), [run, deleteProfileImage, t])
 
-    if (!file) return
+  const handleFile = useCallback(
+    (event: ChangeEvent<HTMLInputElement>) => {
+      const file = event.target.files?.[0]
+      event.target.value = ''
 
-    if (!IMAGE_ACCEPT.split(',').includes(file.type)) {
-      setError(t('user:image.notImage'))
+      if (!file) return
 
-      return
-    }
+      if (!IMAGE_ACCEPT.split(',').includes(file.type)) {
+        setError(t('user:image.notImage'))
 
-    if (file.size > IMAGE_MAX_MB * 1024 * 1024) {
-      setError(t('user:image.tooBig', { maxMb: IMAGE_MAX_MB }))
+        return
+      }
 
-      return
-    }
+      if (file.size > IMAGE_MAX_MB * 1024 * 1024) {
+        setError(t('user:image.tooBig', { maxMb: IMAGE_MAX_MB }))
 
-    setError('')
-    void run(() => uploadProfileImage(file), t('user:image.uploaded'))
-  }
+        return
+      }
+
+      setError('')
+      void run(() => uploadProfileImage(file), t('user:image.uploaded'))
+    },
+    [t, run, uploadProfileImage],
+  )
 
   return (
     <div className="flex flex-col items-center gap-y-3 bg-white rounded-sm border-1 border-light-grey-alt border-solid px-4 py-6 sm:flex-row sm:items-center sm:gap-x-6 sm:px-6">
@@ -82,17 +91,10 @@ const ProfileImage = () => {
             size="small"
             htmlType="button"
             disabled={isBusy}
-            onClick={() => input.current?.click()}
+            onClick={handleChoose}
           />
           {image && (
-            <MainButton
-              text={t('user:image.remove')}
-              variant="outlined"
-              size="small"
-              htmlType="button"
-              disabled={isBusy}
-              onClick={() => void run(deleteProfileImage, t('user:image.removed'))}
-            />
+            <MainButton text={t('user:image.remove')} variant="outlined" size="small" htmlType="button" disabled={isBusy} onClick={handleRemove} />
           )}
         </div>
         <Paragraph text={t('user:image.hint', { maxMb: IMAGE_MAX_MB })} color="dark-grey" className="text-center sm:text-left" />

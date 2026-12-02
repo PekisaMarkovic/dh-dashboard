@@ -1,4 +1,4 @@
-import { ChangeEventHandler, useEffect, useRef, useState } from 'react'
+import { ChangeEventHandler, useCallback, useEffect, useRef, useState } from 'react'
 import SingleOption from '@/src/components/core/select/partials/SingleOption'
 import { useFormContext, useWatch } from 'react-hook-form'
 import ErrorMessage, { Variant } from '@/src/components/core/typography/ErrorMessage'
@@ -165,6 +165,26 @@ const SingleSelect = ({
     dispatch(handleAllowScroll())
   }
 
+  const handleSelect = useCallback(
+    (option: SelectOption) => {
+      if (selected?.value === option.value) {
+        setValue(name, {})
+        setInputvalue('')
+      } else {
+        setValue(name, option)
+        setInputvalue(option.name)
+      }
+      setOpen(false)
+
+      clearErrors(name)
+
+      if (onClickCallback) onClickCallback()
+
+      dispatch(handleAllowScroll())
+    },
+    [selected?.value, setValue, name, clearErrors, onClickCallback, dispatch],
+  )
+
   return (
     <div className={`flex flex-col relative ${isDisabled ? 'cursor-not-allowed' : 'cursor-pointer'} ${marginTop} ${marginBottom}`}>
       <Label htmlFor={name} label={label} isRequired={isRequired} isLabelHidden={isLabelHidden} />
@@ -201,31 +221,9 @@ const SingleSelect = ({
               onScroll={handleScroll}
               className="shadow-drop-down bg-white w-full rounded-xs-plus max-h-60 overflow-y-scroll border-1 border-light-grey-alt border-solid"
             >
-              {canCreate && (
-                <SingleOption handleOnClick={handleCreate} option={{ id: '', value: '', name: createLabel(typed) }} checked={false} />
-              )}
+              {canCreate && <SingleOption onSelect={handleCreate} option={{ id: '', value: '', name: createLabel(typed) }} checked={false} />}
               {flitered.map((option, index) => (
-                <SingleOption
-                  handleOnClick={() => {
-                    if (selected?.value === option.value) {
-                      setValue(name, {})
-                      setInputvalue('')
-                    } else {
-                      setValue(name, option)
-                      setInputvalue(option.name)
-                    }
-                    setOpen(false)
-
-                    clearErrors(name)
-
-                    if (onClickCallback) onClickCallback()
-
-                    dispatch(handleAllowScroll())
-                  }}
-                  option={option}
-                  checked={selected ? selected.value === option.value : false}
-                  key={index}
-                />
+                <SingleOption onSelect={handleSelect} option={option} checked={selected ? selected.value === option.value : false} key={index} />
               ))}
             </div>
             {isReverse && <div className="h-1.5 bg-transparent" />}

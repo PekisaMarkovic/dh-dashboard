@@ -1,4 +1,4 @@
-import { ReactNode } from 'react'
+import { ReactNode, useCallback } from 'react'
 import SinglePage from './partials/SinglePage'
 import PagginationDots from './partials/PagginationDots'
 import PagginationArrow from './partials/PagginationArrow'
@@ -18,18 +18,29 @@ const PagginationWithoutUrl = ({ totalPages, page: controlledPage, onPageChange 
   // a narrow phone has room for the first page, the current one and the last one only
   const isCompact = useMediaQuery('(max-width: 479px)')
 
-  const handlePageClick = (pageNumber: number) => {
-    if (onPageChange) {
-      onPageChange(pageNumber)
-      return
-    }
+  const handlePageClick = useCallback(
+    (pageNumber: number) => {
+      if (onPageChange) {
+        onPageChange(pageNumber)
+        return
+      }
 
-    setSearchParams((params) => {
-      params.set('page', `${pageNumber}`)
+      setSearchParams((params) => {
+        params.set('page', `${pageNumber}`)
 
-      return params
-    })
-  }
+        return params
+      })
+    },
+    [onPageChange, setSearchParams],
+  )
+
+  const handlePrevious = useCallback(() => {
+    if (currentPage > 1) handlePageClick(currentPage - 1)
+  }, [currentPage, handlePageClick])
+
+  const handleNext = useCallback(() => {
+    if (currentPage < totalPages) handlePageClick(currentPage + 1)
+  }, [currentPage, totalPages, handlePageClick])
 
   // the first, the current and the last page, with dots where pages are left out
   const generateCompactLinks = () => {
@@ -113,26 +124,11 @@ const PagginationWithoutUrl = ({ totalPages, page: controlledPage, onPageChange 
         <>
           {/* Pagination links */}
           <ul className="flex flex-wrap justify-center gap-1 md:gap-2 list-none">
-            <PagginationArrow
-              disabled={currentPage === 1}
-              reverse
-              setPage={() => {
-                if (currentPage === 1) return
-                handlePageClick(currentPage - 1)
-              }}
-            />
+            <PagginationArrow disabled={currentPage === 1} reverse setPage={handlePrevious} />
 
             {generateLinks()}
 
-            <PagginationArrow
-              disabled={currentPage === totalPages}
-              reverse={false}
-              setPage={() => {
-                if (currentPage === totalPages) return
-
-                handlePageClick(currentPage + 1)
-              }}
-            />
+            <PagginationArrow disabled={currentPage === totalPages} reverse={false} setPage={handleNext} />
           </ul>
         </>
       ) : null}

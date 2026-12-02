@@ -1,4 +1,4 @@
-import { ChangeEvent, useRef, useState } from 'react'
+import { ChangeEvent, useCallback, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import MainButton from '@/src/components/core/buttons/MainButton'
 import customToast from '@/src/components/core/toast/CustomToast'
@@ -34,7 +34,14 @@ type Props = {
 }
 
 // how wide the picture is shown after it is uploaded: the whole picture, in its own proportions (it is not cropped)
-const MAX_PREVIEW_WIDTH: Record<ImageKind, string> = { logo: 'max-w-sm', map: 'max-w-md', hero: 'max-w-xl', story: 'max-w-md', info: 'max-w-[260px]', og: 'max-w-md' }
+const MAX_PREVIEW_WIDTH: Record<ImageKind, string> = {
+  logo: 'max-w-sm',
+  map: 'max-w-md',
+  hero: 'max-w-xl',
+  story: 'max-w-md',
+  info: 'max-w-[260px]',
+  og: 'max-w-md',
+}
 
 // a checkerboard behind the picture, so a transparent logo is visible
 const CHECKERBOARD = {
@@ -55,41 +62,50 @@ const WebsiteImageField = ({ path, kind, image, label, hint, previewClass = 'asp
   const [isBusy, setIsBusy] = useState(false)
   const [error, setError] = useState('')
 
-  const run = async (action: () => Promise<unknown>, doneText: string) => {
-    setIsBusy(true)
+  const run = useCallback(
+    async (action: () => Promise<unknown>, doneText: string) => {
+      setIsBusy(true)
 
-    try {
-      await action()
-      await afterWebsiteChange()
-      customToast.success(doneText)
-    } catch (e) {
-      showError(e)
-    } finally {
-      setIsBusy(false)
-    }
-  }
+      try {
+        await action()
+        await afterWebsiteChange()
+        customToast.success(doneText)
+      } catch (e) {
+        showError(e)
+      } finally {
+        setIsBusy(false)
+      }
+    },
+    [afterWebsiteChange, showError],
+  )
 
-  const handleFile = (event: ChangeEvent<HTMLInputElement>) => {
-    const file = event.target.files?.[0]
-    event.target.value = ''
+  const handleChoose = useCallback(() => input.current?.click(), [])
+  const handleRemove = useCallback(() => run(() => deleteImage(path), t('website:image.removed')), [run, deleteImage, path, t])
 
-    if (!file) return
+  const handleFile = useCallback(
+    (event: ChangeEvent<HTMLInputElement>) => {
+      const file = event.target.files?.[0]
+      event.target.value = ''
 
-    if (!IMAGE_ACCEPT.split(',').includes(file.type)) {
-      setError(t('website:image.notImage'))
+      if (!file) return
 
-      return
-    }
+      if (!IMAGE_ACCEPT.split(',').includes(file.type)) {
+        setError(t('website:image.notImage'))
 
-    if (file.size > IMAGE_MAX_MB * 1024 * 1024) {
-      setError(t('website:image.tooBig', { maxMb: IMAGE_MAX_MB }))
+        return
+      }
 
-      return
-    }
+      if (file.size > IMAGE_MAX_MB * 1024 * 1024) {
+        setError(t('website:image.tooBig', { maxMb: IMAGE_MAX_MB }))
 
-    setError('')
-    void run(() => uploadImage(path, file), t('website:image.uploaded'))
-  }
+        return
+      }
+
+      setError('')
+      void run(() => uploadImage(path, file), t('website:image.uploaded'))
+    },
+    [t, run, uploadImage, path],
+  )
 
   return (
     <div className="flex flex-col gap-y-3">
@@ -98,7 +114,13 @@ const WebsiteImageField = ({ path, kind, image, label, hint, previewClass = 'asp
         {image ? (
           <div className={`w-full ${MAX_PREVIEW_WIDTH[kind]} flex flex-col gap-y-1`}>
             {/* click to see the picture in its full size */}
-            <a href={image.url} target="_blank" rel="noopener noreferrer" title={t('website:image.open')} className="block overflow-hidden rounded-sm border-1 border-light-grey-alt border-solid">
+            <a
+              href={image.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              title={t('website:image.open')}
+              className="block overflow-hidden rounded-sm border-1 border-light-grey-alt border-solid"
+            >
               <img
                 src={image.url}
                 alt={image.altText || label}
@@ -108,7 +130,10 @@ const WebsiteImageField = ({ path, kind, image, label, hint, previewClass = 'asp
                 className="block h-auto w-full object-contain"
               />
             </a>
-            <Paragraph text={t('website:image.info', { width: image.width, height: image.height, size: formatFileSize(image.size) })} color="dark-grey" />
+            <Paragraph
+              text={t('website:image.info', { width: image.width, height: image.height, size: formatFileSize(image.size) })}
+              color="dark-grey"
+            />
           </div>
         ) : (
           <div
@@ -125,7 +150,7 @@ const WebsiteImageField = ({ path, kind, image, label, hint, previewClass = 'asp
               size="small"
               htmlType="button"
               disabled={isBusy}
-              onClick={() => input.current?.click()}
+              onClick={handleChoose}
             />
             {image && (
               <MainButton
@@ -134,7 +159,7 @@ const WebsiteImageField = ({ path, kind, image, label, hint, previewClass = 'asp
                 size="small"
                 htmlType="button"
                 disabled={isBusy}
-                onClick={() => void run(() => deleteImage(path), t('website:image.removed'))}
+                onClick={handleRemove}
               />
             )}
           </div>

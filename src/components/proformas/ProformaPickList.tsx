@@ -43,7 +43,7 @@ const ProformaPickList = ({ drinks, quantities, priceOf, lineCentsOf, onQuantity
             price={priceOf(drink)}
             quantity={quantity}
             lineCents={lineCentsOf(drink, quantity)}
-            onQuantityChange={(value) => onQuantityChange(drink.drinkId, value)}
+            onQuantityChange={onQuantityChange}
           />
         )
       })}

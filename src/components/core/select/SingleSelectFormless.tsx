@@ -95,9 +95,7 @@ const SingleSelectFormless = ({
           <div className="shadow-md bg-white w-full rounded-xs-plus max-h-60 overflow-y-scroll">
             {flitered.map((option, index) => (
               <SingleOption
-                handleOnClick={() => {
-                  setSelected(option)
-                }}
+                onSelect={setSelected as (option: SelectOption) => void}
                 option={option}
                 checked={selected ? selected.value === option.value : false}
                 key={index}

@@ -1,3 +1,4 @@
+import { useCallback } from 'react'
 import { useTranslation } from 'react-i18next'
 import ClampedText from '@/src/components/core/typography/ClampedText'
 import Paragraph from '@/src/components/core/typography/Paragraph'
@@ -17,14 +18,15 @@ export const PROFORMA_COLUMNS = 'md:grid-cols-[minmax(0,1fr)_8rem_10rem_11rem_6r
 type Props = {
   proforma: IProforma
   dropdownOptions: CustomDropdown[]
-  onClick: () => void
+  onOpen: (proformaId: number) => void
 }
 
-const ProformaRow = ({ proforma, dropdownOptions, onClick }: Props) => {
+const ProformaRow = ({ proforma, dropdownOptions, onOpen }: Props) => {
   const { t } = useTranslation(['proforma'])
+  const handleClick = useCallback(() => onOpen(proforma.proformaId), [onOpen, proforma.proformaId])
 
   return (
-    <DefaultTableRowContainer columnsClassName={PROFORMA_COLUMNS} onRowClick={onClick} dropdownOptions={dropdownOptions}>
+    <DefaultTableRowContainer columnsClassName={PROFORMA_COLUMNS} onRowClick={handleClick} dropdownOptions={dropdownOptions}>
       <TableCell isTitle label={t('proforma:saved.customer')} className="col-span-2 md:col-span-1 md:pr-6">
         <ClampedText text={proforma.customerName || '-'} />
       </TableCell>

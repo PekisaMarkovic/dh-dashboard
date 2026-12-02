@@ -1,4 +1,4 @@
-import { ChangeEvent, DragEvent, useEffect, useRef, useState } from 'react'
+import { ChangeEvent, DragEvent, useCallback, useEffect, useRef, useState } from 'react'
 import { FormProvider, useForm, useWatch } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 import MainButton from '@/src/components/core/buttons/MainButton'
@@ -83,6 +83,9 @@ const PurchaseImport = () => {
     }
   }
 
+  const handleChooseFile = useCallback(() => fileInput.current?.click(), [])
+  const handleDragLeave = useCallback(() => setIsDragging(false), [])
+
   const handleFile = (e: ChangeEvent<HTMLInputElement>) => {
     const picked = e.target.files?.[0]
     // the same document can be chosen again
@@ -129,7 +132,7 @@ const PurchaseImport = () => {
               variant="contained"
               size="medium"
               className="justify-center"
-              onClick={() => fileInput.current?.click()}
+              onClick={handleChooseFile}
               disabled={isBusy}
               isInactive={!warehouseId}
             />
@@ -145,7 +148,7 @@ const PurchaseImport = () => {
             {/* the box of the first upload: a click on the button, or a file dropped on it, starts reading the document */}
             <div
               onDragOver={handleDragOver}
-              onDragLeave={() => setIsDragging(false)}
+              onDragLeave={handleDragLeave}
               onDrop={handleDrop}
               className={`mt-6 flex flex-col items-center gap-y-3 rounded-xs-plus border-2 border-dashed px-4 py-8 md:py-10 text-center transition-colors ${
                 isDragging ? 'border-green bg-green-transparent' : 'border-grey bg-light-grey-transparent'
@@ -174,7 +177,7 @@ const PurchaseImport = () => {
                 variant="contained"
                 size="medium"
                 className="justify-center"
-                onClick={() => fileInput.current?.click()}
+                onClick={handleChooseFile}
                 disabled={isBusy}
                 isInactive={!warehouseId}
               />

@@ -1,4 +1,4 @@
-import { useMemo } from 'react'
+import { useCallback, useMemo } from 'react'
 import { FieldValues, FormProvider, Resolver, SubmitHandler, useForm } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 import MainButton from '@/src/components/core/buttons/MainButton'
@@ -35,36 +35,53 @@ const PageSettingsTab = ({ page, menuCount, onDeleted }: Props) => {
   const values = useMemo(() => ({ title: page.title, slug: page.slug }), [page])
   const methods = useForm<FieldValues>({ resolver: PAGE_VALIDATION as unknown as Resolver<FieldValues>, values })
 
-  const onSubmit: SubmitHandler<FieldValues> = async (data) => {
-    await run(() => updatePage(page.pageId, isSystem ? { title: data.title } : { title: data.title, slug: data.slug }))
-  }
+  const onSubmit: SubmitHandler<FieldValues> = useCallback(
+    async (data) => {
+      await run(() => updatePage(page.pageId, isSystem ? { title: data.title } : { title: data.title, slug: data.slug }))
+    },
+    [run, updatePage, page.pageId, isSystem],
+  )
 
-  const handleStatus = () =>
-    void run(
-      () => updatePage(page.pageId, { status: isPublished ? 'draft' : 'published' }),
-      isPublished ? t('website:page.unpublished') : t('website:page.published'),
-    )
+  const handleStatus = useCallback(
+    () =>
+      void run(
+        () => updatePage(page.pageId, { status: isPublished ? 'draft' : 'published' }),
+        isPublished ? t('website:page.unpublished') : t('website:page.published'),
+      ),
+    [run, updatePage, page.pageId, isPublished, t],
+  )
 
   const isHome = page.slug === ''
   const isMenuFull = !page.isInMenu && menuCount >= MAX_MENU_PAGES
 
-  const handleMenu = () =>
-    void run(() => updatePage(page.pageId, { isInMenu: !page.isInMenu }), page.isInMenu ? t('website:page.menuRemoved') : t('website:page.menuAdded'))
+  const handleMenu = useCallback(
+    () =>
+      void run(
+        () => updatePage(page.pageId, { isInMenu: !page.isInMenu }),
+        page.isInMenu ? t('website:page.menuRemoved') : t('website:page.menuAdded'),
+      ),
+    [run, updatePage, page.pageId, page.isInMenu, t],
+  )
 
-  const handleDelete = () =>
-    dispatch(
-      openModal({
-        modal: ModalEnums.CONFIRM,
-        data: {
-          title: t('website:page.deleteTitle', { title: page.title }),
-          message: t('website:page.deleteMessage'),
-          confirmText: t('website:page.delete'),
-          onConfirm: async () => {
-            if (await run(() => deletePage(page.pageId), t('website:page.deleted'))) onDeleted()
-          },
-        } satisfies ConfirmModalData,
-      }),
-    )
+  const handleConfirmDelete = useCallback(async () => {
+    if (await run(() => deletePage(page.pageId), t('website:page.deleted'))) onDeleted()
+  }, [run, deletePage, page.pageId, t, onDeleted])
+
+  const handleDelete = useCallback(
+    () =>
+      dispatch(
+        openModal({
+          modal: ModalEnums.CONFIRM,
+          data: {
+            title: t('website:page.deleteTitle', { title: page.title }),
+            message: t('website:page.deleteMessage'),
+            confirmText: t('website:page.delete'),
+            onConfirm: handleConfirmDelete,
+          } satisfies ConfirmModalData,
+        }),
+      ),
+    [dispatch, t, page.title, handleConfirmDelete],
+  )
 
   return (
     <>
@@ -73,7 +90,13 @@ const PageSettingsTab = ({ page, menuCount, onDeleted }: Props) => {
           <form onSubmit={methods.handleSubmit(onSubmit)} className="flex flex-col gap-y-5">
             <InputText isRequired name="title" initValue={values.title} label={t('website:page.title')} placeholder={t('website:page.titlePlh')} />
             <div>
-              <InputText name="slug" initValue={values.slug} label={t('website:page.slug')} placeholder={t('website:page.slugPlh')} disabled={isSystem} />
+              <InputText
+                name="slug"
+                initValue={values.slug}
+                label={t('website:page.slug')}
+                placeholder={t('website:page.slugPlh')}
+                disabled={isSystem}
+              />
               <Paragraph text={isSystem ? t('website:page.systemSlug') : t('website:page.slugHint')} size="sm" className="mt-1" />
             </div>
             <div className="flex justify-center">
@@ -111,7 +134,10 @@ const PageSettingsTab = ({ page, menuCount, onDeleted }: Props) => {
       </DataSection>
 
       <DataSection title={t('website:page.statusTitle')}>
-        <Paragraph text={isSystem ? t('website:page.systemStatus') : isPublished ? t('website:page.publishedText') : t('website:page.draftText')} size="sm" />
+        <Paragraph
+          text={isSystem ? t('website:page.systemStatus') : isPublished ? t('website:page.publishedText') : t('website:page.draftText')}
+          size="sm"
+        />
         {!isSystem && (
           <div className="mt-4 flex flex-wrap gap-3">
             <MainButton

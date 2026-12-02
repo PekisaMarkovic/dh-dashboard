@@ -1,3 +1,4 @@
+import { useCallback } from 'react'
 import { useTranslation } from 'react-i18next'
 import DataSection from '@/src/components/section/DataSection'
 import SectionTab, { SectionField } from '@/src/components/website/SectionTab'
@@ -9,7 +10,13 @@ import { SEO_VALIDATION } from '@/src/validations/website/website'
 
 const FIELDS: SectionField[] = [
   { name: 'title', label: 'website:seo.fields.title', placeholder: 'website:placeholders.seo.title' },
-  { name: 'description', label: 'website:seo.fields.description', placeholder: 'website:placeholders.seo.description', isTextarea: true, maxChar: 160 },
+  {
+    name: 'description',
+    label: 'website:seo.fields.description',
+    placeholder: 'website:placeholders.seo.description',
+    isTextarea: true,
+    maxChar: 160,
+  },
 ]
 
 // "SEO" of a page: what Google shows in the results and the picture shown when the page is shared
@@ -18,6 +25,10 @@ const PageSeoTab = ({ page }: { page: IWebsitePage }) => {
   const run = useWebsiteAction()
   const { updatePage } = useWebsiteService()
   const isHome = page.slug === ''
+  const handleSave = useCallback(
+    (seo: Record<string, string | boolean>) => run(() => updatePage(page.pageId, { seo })),
+    [run, updatePage, page.pageId],
+  )
 
   return (
     <>
@@ -27,7 +38,7 @@ const PageSeoTab = ({ page }: { page: IWebsitePage }) => {
         fields={FIELDS}
         saved={{ title: page.seo.title, description: page.seo.description }}
         validation={SEO_VALIDATION}
-        onSave={(seo) => run(() => updatePage(page.pageId, { seo }))}
+        onSave={handleSave}
       />
       <DataSection title={t('website:image.og')} subtitle={isHome ? t('website:seo.ogSubtitle') : t('website:seo.ogSubtitlePage')}>
         <WebsiteImageField

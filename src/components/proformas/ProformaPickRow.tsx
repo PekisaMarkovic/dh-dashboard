@@ -1,3 +1,4 @@
+import { useCallback } from 'react'
 import { useTranslation } from 'react-i18next'
 import DrinkImage from '@/src/components/drinks/DrinkImage'
 import Paragraph from '@/src/components/core/typography/Paragraph'
@@ -12,13 +13,14 @@ type Props = {
   price: number
   quantity: number
   lineCents: number
-  onQuantityChange: (value: number) => void
+  onQuantityChange: (drinkId: number, value: number) => void
 }
 
 // a drink in the "pick drinks" step: how many of it should go on the proforma
 const ProformaPickRow = ({ drink, price, quantity, lineCents, onQuantityChange }: Props) => {
   const { t } = useTranslation(['proforma'])
   const level = getStockLevel(drink)
+  const handleQuantityChange = useCallback((value: number) => onQuantityChange(drink.drinkId, value), [onQuantityChange, drink.drinkId])
 
   return (
     <div
@@ -39,7 +41,7 @@ const ProformaPickRow = ({ drink, price, quantity, lineCents, onQuantityChange }
         <Paragraph text={formatPrice(price)} size="sm" color="black" />
       </TableCell>
       <TableCell isDense label={t('proforma:table.quantity')}>
-        <QuantityInput ariaLabel={drink.name} value={quantity} onChange={onQuantityChange} />
+        <QuantityInput ariaLabel={drink.name} value={quantity} onChange={handleQuantityChange} />
       </TableCell>
       <TableCell isDense label={t('proforma:table.lineTotal')} className="md:flex md:justify-end">
         <Paragraph text={quantity ? formatCents(lineCents) : '-'} size="sm" color="black" />

@@ -1,7 +1,7 @@
 import dayjs, { Dayjs } from 'dayjs'
 import isoWeek from 'dayjs/plugin/isoWeek'
-import { useMemo } from 'react'
-import { FormProvider, useForm, useWatch } from 'react-hook-form'
+import { useCallback, useMemo } from 'react'
+import { FormProvider, useForm, useFormContext, useWatch } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 import DateSelect from '@/src/components/core/select/DateSelect'
 import MainButton from '@/src/components/core/buttons/MainButton'
@@ -29,6 +29,34 @@ const PRESETS: { key: string; range: () => [Dayjs, Dayjs] }[] = [
 
 // YYYY-MM-DD for the api, enabled only when both days are real dates
 export type DateRange = { from: string; to: string; enabled: boolean }
+
+type PresetButtonProps = { presetKey: string; range: () => [Dayjs, Dayjs]; from: string; to: string; defaults: { from: string; to: string } }
+
+// a quick pick of the range: a second click turns it off, back to the whole life of the company
+const PresetButton = ({ presetKey, range, from, to, defaults }: PresetButtonProps) => {
+  const { t } = useTranslation(['home'])
+  const methods = useFormContext()
+  const [start, end] = range().map((day) => day.format(DATE_FORMAT))
+  const isActive = from === start && to === end
+
+  const handleClick = useCallback(() => {
+    if (isActive) return methods.reset(defaults)
+
+    methods.setValue('from', start, { shouldDirty: true })
+    methods.setValue('to', end, { shouldDirty: true })
+  }, [isActive, methods, defaults, start, end])
+
+  return (
+    <MainButton
+      text={t(`home:range.${presetKey}`)}
+      size="extra-small"
+      variant={isActive ? 'contained' : 'outlined'}
+      // no swap of the colors on hover: on a phone the hover stays after a tap and two picks looked active
+      className={isActive ? 'hover:!bg-green hover:!text-white' : 'hover:!bg-green-transparent hover:!text-green'}
+      onClick={handleClick}
+    />
+  )
+}
 
 const Home = () => {
   const { t } = useTranslation(['home'])
@@ -58,28 +86,9 @@ const Home = () => {
         </div>
 
         <div className="mt-3 flex flex-wrap gap-2">
-          {PRESETS.map(({ key, range }) => {
-            const [start, end] = range().map((day) => day.format(DATE_FORMAT))
-            const isActive = from === start && to === end
-
-            return (
-              <MainButton
-                key={key}
-                text={t(`home:range.${key}`)}
-                size="extra-small"
-                variant={isActive ? 'contained' : 'outlined'}
-                // no swap of the colors on hover: on a phone the hover stays after a tap and two picks looked active
-                className={isActive ? 'hover:!bg-green hover:!text-white' : 'hover:!bg-green-transparent hover:!text-green'}
-                onClick={() => {
-                  // a second click turns the pick off: back to the whole life of the company
-                  if (isActive) return methods.reset(defaults)
-
-                  methods.setValue('from', start, { shouldDirty: true })
-                  methods.setValue('to', end, { shouldDirty: true })
-                }}
-              />
-            )
-          })}
+          {PRESETS.map(({ key, range }) => (
+            <PresetButton key={key} presetKey={key} range={range} from={from} to={to} defaults={defaults} />
+          ))}
         </div>
       </FormProvider>
 

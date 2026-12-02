@@ -1,4 +1,4 @@
-import { KeyboardEvent, useEffect, useId, useMemo, useRef, useState } from 'react'
+import { ChangeEvent, KeyboardEvent, useCallback, useEffect, useId, useMemo, useRef, useState } from 'react'
 import { FieldValues, FormProvider, Resolver, SubmitHandler, useForm } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 import MainButton from '@/src/components/core/buttons/MainButton'
@@ -32,10 +32,7 @@ const FeaturedTab = ({ section }: { section: IWebsiteSection }) => {
   const run = useWebsiteAction()
   const { updateSection } = useWebsiteService()
   const featured = section.content
-  const values = useMemo(
-    () => ({ title: featured.title ?? '', buttonText: featured.buttonText ?? '' }),
-    [featured],
-  )
+  const values = useMemo(() => ({ title: featured.title ?? '', buttonText: featured.buttonText ?? '' }), [featured])
   const methods = useForm<FieldValues>({ resolver: FEATURED_VALIDATION as unknown as Resolver<FieldValues>, values })
   const [picked, setPicked] = useState<Picked[]>(section.drinks)
   // true after a try to save without a picked drink (at least one is required)
@@ -79,69 +76,95 @@ const FeaturedTab = ({ section }: { section: IWebsiteSection }) => {
   const isOdd = picked.length % 2 === 1
   const isPicked = (drinkId: number) => picked.some((p) => p.drinkId === drinkId)
 
-  const remove = (drinkId: number) => setPicked((list) => list.filter((p) => p.drinkId !== drinkId))
+  const remove = useCallback((drinkId: number) => setPicked((list) => list.filter((p) => p.drinkId !== drinkId)), [])
 
   // a click on a drink in the list adds it, a click on an added one removes it
-  const toggle = (drink: IDrink) => {
-    if (isPicked(drink.drinkId)) return remove(drink.drinkId)
-    if (isFull) return
+  const toggle = useCallback(
+    (drink: IDrink) => {
+      if (picked.some((p) => p.drinkId === drink.drinkId)) return remove(drink.drinkId)
+      if (isFull) return
 
-    setPicked((list) => [...list, { drinkId: drink.drinkId, name: drink.name, imageUrl: drink.image?.url ?? null }])
-  }
+      setPicked((list) => [...list, { drinkId: drink.drinkId, name: drink.name, imageUrl: drink.image?.url ?? null }])
+    },
+    [picked, isFull, remove],
+  )
 
-  const move = (index: number, step: -1 | 1) =>
-    setPicked((list) => {
-      const next = [...list]
-      const target = index + step
+  const move = useCallback(
+    (index: number, step: -1 | 1) =>
+      setPicked((list) => {
+        const next = [...list]
+        const target = index + step
 
-      if (target < 0 || target >= next.length) return list
-      ;[next[index], next[target]] = [next[target], next[index]]
+        if (target < 0 || target >= next.length) return list
+        ;[next[index], next[target]] = [next[target], next[index]]
 
-      return next
-    })
-
-  const onSearchKeyDown = (event: KeyboardEvent<HTMLInputElement>) => {
-    if (event.key === 'Escape') return setIsOpen(false)
-    if (!['ArrowDown', 'ArrowUp', 'Enter'].includes(event.key)) return
-
-    // Enter must not submit the form
-    event.preventDefault()
-
-    if (!isOpen) return setIsOpen(true)
-    if (!options.length) return
-
-    if (event.key === 'ArrowDown') setActive((i) => (i + 1) % options.length)
-    else if (event.key === 'ArrowUp') setActive((i) => (i - 1 + options.length) % options.length)
-    else toggle(options[Math.min(active, options.length - 1)])
-  }
-
-  const onSubmit: SubmitHandler<FieldValues> = async (data) => {
-    if (!picked.length) {
-      setHasPickedError(true)
-
-      return
-    }
-
-    if (isOdd) {
-      setHasOddError(true)
-
-      return
-    }
-
-    await run(() =>
-      updateSection(section.sectionId, {
-        title: data.title ?? '',
-        buttonText: data.buttonText ?? '',
-        drinkIds: picked.map((p) => p.drinkId),
+        return next
       }),
-    )
-  }
+    [],
+  )
+
+  const handleOpen = useCallback(() => setIsOpen(true), [])
+  const handleHover = useCallback((index: number) => setActive(index), [])
+
+  const handleSearchChange = useCallback((event: ChangeEvent<HTMLInputElement>) => {
+    setSearch(event.target.value)
+    setIsOpen(true)
+  }, [])
+
+  const onSearchKeyDown = useCallback(
+    (event: KeyboardEvent<HTMLInputElement>) => {
+      if (event.key === 'Escape') return setIsOpen(false)
+      if (!['ArrowDown', 'ArrowUp', 'Enter'].includes(event.key)) return
+
+      // Enter must not submit the form
+      event.preventDefault()
+
+      if (!isOpen) return setIsOpen(true)
+      if (!options.length) return
+
+      if (event.key === 'ArrowDown') setActive((i) => (i + 1) % options.length)
+      else if (event.key === 'ArrowUp') setActive((i) => (i - 1 + options.length) % options.length)
+      else toggle(options[Math.min(active, options.length - 1)])
+    },
+    [isOpen, options, active, toggle],
+  )
+
+  const onSubmit: SubmitHandler<FieldValues> = useCallback(
+    async (data) => {
+      if (!picked.length) {
+        setHasPickedError(true)
+
+        return
+      }
+
+      if (isOdd) {
+        setHasOddError(true)
+
+        return
+      }
+
+      await run(() =>
+        updateSection(section.sectionId, {
+          title: data.title ?? '',
+          buttonText: data.buttonText ?? '',
+          drinkIds: picked.map((p) => p.drinkId),
+        }),
+      )
+    },
+    [picked, isOdd, run, updateSection, section.sectionId],
+  )
 
   return (
     <DataSection title={t('website:featured.title')} subtitle={t('website:featured.subtitle')}>
       <FormProvider {...methods}>
         <form onSubmit={methods.handleSubmit(onSubmit)} className="flex flex-col gap-y-5">
-          <InputText isRequired name="title" initValue={values.title} label={t('website:fields.title')} placeholder={t('website:placeholders.featured.title')} />
+          <InputText
+            isRequired
+            name="title"
+            initValue={values.title}
+            label={t('website:fields.title')}
+            placeholder={t('website:placeholders.featured.title')}
+          />
           <InputText
             isRequired
             name="buttonText"
@@ -170,17 +193,16 @@ const FeaturedTab = ({ section }: { section: IWebsiteSection }) => {
                   aria-autocomplete="list"
                   aria-label={t('website:featured.search')}
                   value={search}
-                  onChange={(event) => {
-                    setSearch(event.target.value)
-                    setIsOpen(true)
-                  }}
-                  onFocus={() => setIsOpen(true)}
-                  onClick={() => setIsOpen(true)}
+                  onChange={handleSearchChange}
+                  onFocus={handleOpen}
+                  onClick={handleOpen}
                   onKeyDown={onSearchKeyDown}
                   placeholder={t('website:featured.search')}
                   className="font-poppins h-12 w-full rounded-xs-plus border-1 border-solid border-grey bg-white pl-11 pr-10 text-sm text-black focus:border-green focus:outline-none"
                 />
-                <span className={`pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-grey transition-transform ${isOpen ? 'rotate-180' : ''}`}>
+                <span
+                  className={`pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-grey transition-transform ${isOpen ? 'rotate-180' : ''}`}
+                >
                   <LineIcon d={ICONS.down} />
                 </span>
               </div>
@@ -205,11 +227,12 @@ const FeaturedTab = ({ section }: { section: IWebsiteSection }) => {
                           <FeaturedDrinkOption
                             key={drink.drinkId}
                             drink={drink}
+                            index={index}
                             isAdded={isAdded}
                             isDisabled={!isAdded && isFull}
                             isActive={index === active}
-                            onToggle={() => toggle(drink)}
-                            onHover={() => setActive(index)}
+                            onToggle={toggle}
+                            onHover={handleHover}
                           />
                         )
                       })
@@ -235,11 +258,11 @@ const FeaturedTab = ({ section }: { section: IWebsiteSection }) => {
                   <PickedDrinkRow
                     key={drink.drinkId}
                     drink={drink}
-                    position={index + 1}
+                    index={index}
                     isFirst={index === 0}
                     isLast={index === picked.length - 1}
-                    onMove={(step) => move(index, step)}
-                    onRemove={() => remove(drink.drinkId)}
+                    onMove={move}
+                    onRemove={remove}
                   />
                 ))}
               </ol>

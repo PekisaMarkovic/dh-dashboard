@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useCallback, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Cell, Pie, PieChart, ResponsiveContainer, Tooltip } from 'recharts'
 import DataSection from '@/src/components/section/DataSection'
@@ -9,6 +9,8 @@ import { useProformaStatsQuery } from '@/src/hooks/queries/use-statistics-querie
 import { formatMoney } from '@/src/utils/money'
 import { CHART_COLORS as COLORS } from '@/src/modules/home/colors'
 import { DateRange } from '@/src/modules/home/Home'
+
+const formatTooltipMoney = (value: unknown) => formatMoney(value as number)
 
 const percent = (part: number, whole: number) => (whole ? Math.round((part / whole) * 100) : 0)
 
@@ -40,6 +42,8 @@ const ProformaMoney = ({ from, to, enabled }: DateRange) => {
   const { data, isPending } = useProformaStatsQuery(from, to, enabled)
 
   const [activeIndex, setActiveIndex] = useState<number | null>(null)
+  const handleEnter = useCallback((_: unknown, index: number) => setActiveIndex(index), [])
+  const handleLeave = useCallback(() => setActiveIndex(null), [])
 
   const issued = data?.issued ?? 0
   const paid = data?.paid ?? 0
@@ -71,8 +75,8 @@ const ProformaMoney = ({ from, to, enabled }: DateRange) => {
                   stroke="none"
                   startAngle={90}
                   endAngle={-270}
-                  onMouseEnter={(_, index) => setActiveIndex(index)}
-                  onMouseLeave={() => setActiveIndex(null)}
+                  onMouseEnter={handleEnter}
+                  onMouseLeave={handleLeave}
                 >
                   {slices.map((slice) => (
                     <Cell key={slice.color} fill={slice.color} />
@@ -80,15 +84,18 @@ const ProformaMoney = ({ from, to, enabled }: DateRange) => {
                 </Pie>
                 {!!issued && (
                   <Tooltip
-                    formatter={(value) => formatMoney(value as number)}
-                    position={tooltipPosition(slices.map((slice) => slice.value), activeIndex)}
+                    formatter={formatTooltipMoney}
+                    position={tooltipPosition(
+                      slices.map((slice) => slice.value),
+                      activeIndex,
+                    )}
                     allowEscapeViewBox={{ x: true, y: true }}
                   />
                 )}
               </PieChart>
             </ResponsiveContainer>
             {/* the share that is paid, in the middle of the ring */}
-<div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center">
+            <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center">
               <Paragraph text={`${percent(paid, issued)}%`} size="3xl" color="black" weight="semibold" />
               <Paragraph text={t('home:money.paidShare')} size="xs" color="grey" />
             </div>

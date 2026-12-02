@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { FieldValues, FormProvider, Resolver, SubmitHandler, useForm } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 import SingleSelect from '@/src/components/core/select/SingleSelect'
@@ -35,6 +35,14 @@ const IMAGE_ACCEPT = 'image/jpeg,image/png,image/webp'
 const DESCRIPTION_MAX = 150
 
 const toOption = (w: IWarehouse): SelectOption => ({ id: String(w.warehouseId), name: w.name, value: String(w.warehouseId) })
+
+type CategoryTagProps = { category: ICategory; isOn: boolean; onToggle: (categoryId: number) => void }
+
+const CategoryTag = ({ category, isOn, onToggle }: CategoryTagProps) => {
+  const handleClick = useCallback(() => onToggle(category.categoryId), [onToggle, category.categoryId])
+
+  return <Tag text={category.name} isOn={isOn} onClick={handleClick} />
+}
 
 type DrinkModalData = { warehouseId?: number; drink?: IDrink } | null
 
@@ -118,6 +126,12 @@ const DrinkModal = () => {
     setImageFile(file)
     setRemoveImage(false)
   }
+
+  const handleChooseImage = useCallback(() => imageInput.current?.click(), [])
+  const handleToggleCategory = useCallback(
+    (categoryId: number) => setCategoryIds((ids) => (ids.includes(categoryId) ? ids.filter((id) => id !== categoryId) : [...ids, categoryId])),
+    [],
+  )
 
   const handleRemoveImage = () => {
     setImageFile(null)
@@ -237,18 +251,14 @@ const DrinkModal = () => {
             <FieldTitle text={t('warehouse:drinkModal.categories')} />
             {categories.length ? (
               <div className="flex flex-wrap gap-1.5">
-                {categories.map((category) => {
-                  const isOn = categoryIds.includes(category.categoryId)
-
-                  return (
-                    <Tag
-                      key={category.categoryId}
-                      text={category.name}
-                      isOn={isOn}
-                      onClick={() => setCategoryIds((ids) => (isOn ? ids.filter((id) => id !== category.categoryId) : [...ids, category.categoryId]))}
-                    />
-                  )
-                })}
+                {categories.map((category) => (
+                  <CategoryTag
+                    key={category.categoryId}
+                    category={category}
+                    isOn={categoryIds.includes(category.categoryId)}
+                    onToggle={handleToggleCategory}
+                  />
+                ))}
               </div>
             ) : (
               <Paragraph text={t('warehouse:drinkModal.noCategories')} color="dark-grey" />
@@ -266,10 +276,16 @@ const DrinkModal = () => {
                     variant="outlined"
                     size="small"
                     htmlType="button"
-                    onClick={() => imageInput.current?.click()}
+                    onClick={handleChooseImage}
                   />
                   {shownImage && (
-                    <MainButton text={t('warehouse:drinkModal.imageRemove')} variant="outlined" size="small" htmlType="button" onClick={handleRemoveImage} />
+                    <MainButton
+                      text={t('warehouse:drinkModal.imageRemove')}
+                      variant="outlined"
+                      size="small"
+                      htmlType="button"
+                      onClick={handleRemoveImage}
+                    />
                   )}
                 </div>
                 <Paragraph text={t('warehouse:drinkModal.imageHint', { size: IMAGE_RECOMMENDED_SIZE, maxMb: IMAGE_MAX_MB })} color="dark-grey" />

@@ -1,3 +1,4 @@
+import { useCallback } from 'react'
 import { useTranslation } from 'react-i18next'
 import MainButton from '@/src/components/core/buttons/MainButton'
 import Paragraph from '@/src/components/core/typography/Paragraph'
@@ -73,20 +74,30 @@ const SectionEditor = ({ section, pages, onBack }: Props) => {
   const { updateSection, deleteSection } = useWebsiteService()
   const config = section.type === 'featured' || section.type === 'text' || section.type === 'contact' ? null : TEXTS[section.type]
 
-  const handleDelete = () =>
-    dispatch(
-      openModal({
-        modal: ModalEnums.CONFIRM,
-        data: {
-          title: t('website:section.deleteTitle', { name: sectionLabel(section, t) }),
-          message: pages.length > 1 ? t('website:section.deleteShared', { count: pages.length }) : t('website:section.deleteMessage'),
-          confirmText: t('website:section.delete'),
-          onConfirm: async () => {
-            if (await run(() => deleteSection(section.sectionId), t('website:section.deleted'))) onBack()
-          },
-        } satisfies ConfirmModalData,
-      }),
-    )
+  const handleConfirmDelete = useCallback(async () => {
+    if (await run(() => deleteSection(section.sectionId), t('website:section.deleted'))) onBack()
+  }, [run, deleteSection, section.sectionId, t, onBack])
+
+  const handleDelete = useCallback(
+    () =>
+      dispatch(
+        openModal({
+          modal: ModalEnums.CONFIRM,
+          data: {
+            title: t('website:section.deleteTitle', { name: sectionLabel(section, t) }),
+            message: pages.length > 1 ? t('website:section.deleteShared', { count: pages.length }) : t('website:section.deleteMessage'),
+            confirmText: t('website:section.delete'),
+            onConfirm: handleConfirmDelete,
+          } satisfies ConfirmModalData,
+        }),
+      ),
+    [dispatch, t, section, pages.length, handleConfirmDelete],
+  )
+
+  const handleSave = useCallback(
+    (values: Record<string, string | boolean>) => run(() => updateSection(section.sectionId, values)),
+    [run, updateSection, section.sectionId],
+  )
 
   return (
     <div>
@@ -113,7 +124,7 @@ const SectionEditor = ({ section, pages, onBack }: Props) => {
             saved={{ ...section.content, drinkIds: undefined }}
             validation={config.validation}
             toggle={config.toggle}
-            onSave={(values) => run(() => updateSection(section.sectionId, values))}
+            onSave={handleSave}
           />
           <DataSection title={t(config.image.label)}>
             <WebsiteImageField

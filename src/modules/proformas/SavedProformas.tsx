@@ -1,3 +1,4 @@
+import { useCallback } from 'react'
 import { FormProvider, useForm, useWatch } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 import { useNavigate } from 'react-router-dom'
@@ -115,6 +116,8 @@ const SavedProformas = () => {
 
   const handleCreate = () => navigate(ROUTE_NAMES.createProforma)
 
+  const handleOpen = useCallback((proformaId: number) => dispatch(openModal({ modal: ModalEnums.PROFORMA_DETAIL, data: { proformaId } })), [dispatch])
+
   const handleEdit = (proforma: IProforma) => () => navigate(ROUTE_NAMES.editProforma.replace(':proformaId', String(proforma.proformaId)))
 
   const options = (proforma: IProforma): CustomDropdown[] => [
@@ -125,7 +128,10 @@ const SavedProformas = () => {
       ? [
           { content: { type: 'button', text: t('proforma:edit.option'), onClick: handleEdit(proforma) } } satisfies CustomDropdown,
           { content: { type: 'button', text: t('proforma:pay.option'), onClick: handlePay(proforma) }, textColor: 'blue' } satisfies CustomDropdown,
-          { content: { type: 'button', text: t('proforma:return.option'), onClick: handleReturn(proforma) }, textColor: 'dark-orange' } satisfies CustomDropdown,
+          {
+            content: { type: 'button', text: t('proforma:return.option'), onClick: handleReturn(proforma) },
+            textColor: 'dark-orange',
+          } satisfies CustomDropdown,
         ]
       : []),
   ]
@@ -161,12 +167,7 @@ const SavedProformas = () => {
 
           <div>
             {proformas.map((p) => (
-              <ProformaRow
-                key={p.proformaId}
-                proforma={p}
-                dropdownOptions={options(p)}
-                onClick={() => dispatch(openModal({ modal: ModalEnums.PROFORMA_DETAIL, data: { proformaId: p.proformaId } }))}
-              />
+              <ProformaRow key={p.proformaId} proforma={p} dropdownOptions={options(p)} onOpen={handleOpen} />
             ))}
           </div>
 

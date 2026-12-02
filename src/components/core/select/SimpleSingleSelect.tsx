@@ -1,4 +1,4 @@
-import { ChangeEventHandler, Fragment, useEffect, useRef, useState } from 'react'
+import { ChangeEventHandler, Fragment, useCallback, useEffect, useRef, useState } from 'react'
 import DropdownIcon from '@/src/public/images/general/select-dropdown-arrow.svg'
 import SingleOption from '@/src/components/core/select/partials/SingleOption'
 import { useFormContext, useWatch } from 'react-hook-form'
@@ -44,6 +44,22 @@ const SimpleSingleSelect = ({ placeholder, options, name, initValue, handleOnCha
     setIsReverse(false)
     dispatch(handleAllowScroll())
   }
+
+  const handleSelect = useCallback(
+    (option: SelectOption) => {
+      if (selected?.value === option.value) {
+        setValue(name, {})
+        setInputvalue('')
+      } else {
+        setValue(name, option)
+        setInputvalue(option.name)
+      }
+      if (handleOnChangeSideEffect) handleOnChangeSideEffect()
+
+      dispatch(handleAllowScroll())
+    },
+    [selected?.value, setValue, name, handleOnChangeSideEffect, dispatch],
+  )
 
   const handleOnChangeInput: ChangeEventHandler<HTMLInputElement> = (e) => {
     setValue(name, '')
@@ -102,23 +118,7 @@ const SimpleSingleSelect = ({ placeholder, options, name, initValue, handleOnCha
               {flitered.map((option, index) => (
                 <Fragment key={index}>
                   {!occupiedKeys.includes(option.value) ? (
-                    <SingleOption
-                      noWrap
-                      handleOnClick={() => {
-                        if (selected?.value === option.value) {
-                          setValue(name, {})
-                          setInputvalue('')
-                        } else {
-                          setValue(name, option)
-                          setInputvalue(option.name)
-                        }
-                        if (handleOnChangeSideEffect) handleOnChangeSideEffect()
-
-                        dispatch(handleAllowScroll())
-                      }}
-                      option={option}
-                      checked={selected ? selected.value === option.value : false}
-                    />
+                    <SingleOption noWrap onSelect={handleSelect} option={option} checked={selected ? selected.value === option.value : false} />
                   ) : null}
                 </Fragment>
               ))}

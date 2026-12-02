@@ -31,7 +31,7 @@ const LogInDetails = () => {
 
       startSession(data)
       customToast.success(t('static:welcome', { name: `${tokenPayload.firstName} ${tokenPayload.lastName}` }))
-      navigate(ROUTE_NAMES.home)
+      navigate(ROUTE_NAMES.home, { replace: true })
     } catch (error) {
       showError(error)
     } finally {

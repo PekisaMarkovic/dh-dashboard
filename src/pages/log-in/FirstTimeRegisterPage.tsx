@@ -3,10 +3,12 @@ import { useTranslation } from 'react-i18next'
 import LandingLayout from '@/src/layouts/LandingLayout'
 import FirstTimeRegisterDetails from '@/src/modules/log-in/FirstTimeRegisterDetails'
 import { FIRST_TIME_REGISTER_VALIDATION } from '@/src/validations/log-in/first-time-register'
-import { useNavigate, useParams } from 'react-router-dom'
+import { Navigate, useNavigate, useParams } from 'react-router-dom'
 import { useInvitationService } from '@/src/services/use-invitation-service'
 import { useEffect, useState } from 'react'
 import { ROUTE_NAMES } from '@/src/constatns/routes'
+import { selectAuthUser } from '@/src/state/user/authSlice'
+import { useAppSelector } from '@/src/state/redux-hooks/reduxHooks'
 import InvalidFistTimeRegisterToken from '@/src/modules/log-in/partials/InvalidFistTimeRegisterToken'
 
 const FirstTimeRegisterPage = () => {
@@ -17,6 +19,7 @@ const FirstTimeRegisterPage = () => {
   const { isInvitationValid } = useInvitationService()
   const [isLoad, setIsLoad] = useState<boolean>(false)
   const [isValid, setIsValid] = useState<boolean>(false)
+  const { user, isAuthenticated } = useAppSelector(selectAuthUser)
 
   const checkInvitation = async () => {
     try {
@@ -35,6 +38,9 @@ const FirstTimeRegisterPage = () => {
       checkInvitation()
     }
   }, [])
+
+  // a logged in user has no use for an invitation
+  if (isAuthenticated && user) return <Navigate to={ROUTE_NAMES.home} replace />
 
   return (
     <FormProvider {...methods}>

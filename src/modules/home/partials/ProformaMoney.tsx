@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Cell, Pie, PieChart, ResponsiveContainer, Tooltip } from 'recharts'
 import DataSection from '@/src/components/section/DataSection'
@@ -15,6 +16,9 @@ const percent = (part: number, whole: number) => (whole ? Math.round((part / who
 const ProformaMoney = ({ from, to, enabled }: DateRange) => {
   const { t } = useTranslation(['home'])
   const { data, isPending } = useProformaStatsQuery(from, to, enabled)
+
+  // the tooltip must not sit on top of the number in the middle, so the number hides while a slice is hovered or tapped
+  const [isHovering, setIsHovering] = useState(false)
 
   const issued = data?.issued ?? 0
   const paid = data?.paid ?? 0
@@ -46,6 +50,8 @@ const ProformaMoney = ({ from, to, enabled }: DateRange) => {
                   stroke="none"
                   startAngle={90}
                   endAngle={-270}
+                  onMouseEnter={() => setIsHovering(true)}
+                  onMouseLeave={() => setIsHovering(false)}
                 >
                   {slices.map((slice) => (
                     <Cell key={slice.color} fill={slice.color} />
@@ -55,7 +61,9 @@ const ProformaMoney = ({ from, to, enabled }: DateRange) => {
               </PieChart>
             </ResponsiveContainer>
             {/* the share that is paid, in the middle of the ring */}
-            <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center">
+            <div
+              className={`pointer-events-none absolute inset-0 flex flex-col items-center justify-center transition-opacity ${isHovering && issued ? 'opacity-0' : 'opacity-100'}`}
+            >
               <Paragraph text={`${percent(paid, issued)}%`} size="3xl" color="black" weight="semibold" />
               <Paragraph text={t('home:money.paidShare')} size="xs" color="grey" />
             </div>

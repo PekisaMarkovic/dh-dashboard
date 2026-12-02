@@ -4,6 +4,7 @@ import ToastIcon from '@/src/icons/toast'
 
 type ToastOptions = {
   link?: string
+  autoClose?: number
 }
 
 toast.success = (message, options?: unknown) => {
@@ -21,7 +22,7 @@ toast.success = (message, options?: unknown) => {
         <p className="font-poppins text-white text-sm">{String(message)}</p>
       </div>
     </ToastLinkWrapper>,
-    { progressClassName: 'bg-green', bodyClassName: 'bg-green', className: 'bg-green', closeButton: false, icon: undefined },
+    { autoClose: opts?.autoClose ?? 1000, closeOnClick: true, progressClassName: 'bg-green', bodyClassName: 'bg-green', className: 'bg-green', closeButton: false, icon: undefined },
   )
 }
 

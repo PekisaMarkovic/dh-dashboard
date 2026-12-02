@@ -10,6 +10,7 @@ import { useCategoryService } from '@/src/services/use-category-service'
 import { useAppDispatch, useAppSelector } from '@/src/state/redux-hooks/reduxHooks'
 import { removeModal, selectModal } from '@/src/state/shared/modal'
 import { CATEGORY_VALIDATION } from '@/src/validations/inventory/category'
+import customToast from '@/src/components/core/toast/CustomToast'
 
 type CategoryModalData = { category?: ICategory } | null
 
@@ -38,6 +39,7 @@ const CategoryModal = () => {
       }
 
       afterCategoryChange()
+      customToast.success(t('g:saved'))
       dispatch(removeModal())
     } catch (error) {
       showError(error)

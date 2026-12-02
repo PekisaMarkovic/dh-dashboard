@@ -19,6 +19,7 @@ import { useRefreshData } from '@/src/hooks/queries/use-refresh-data'
 import { useCustomerService } from '@/src/services/use-customer-service'
 import { useAppDispatch } from '@/src/state/redux-hooks/reduxHooks'
 import { openModal } from '@/src/state/shared/modal'
+import customToast from '@/src/components/core/toast/CustomToast'
 
 const NO_CUSTOMERS: ICustomer[] = []
 
@@ -54,6 +55,7 @@ const Customers = () => {
             try {
               await deleteCustomer(customer.customerId)
               await afterCustomerChange()
+              customToast.success(t('g:deleted'))
             } catch (error) {
               showError(error)
             }

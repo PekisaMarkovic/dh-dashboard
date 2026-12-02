@@ -21,6 +21,7 @@ import { DRINK_VALIDATION } from '@/src/validations/inventory/drink'
 import ErrorMessage from '@/src/components/core/typography/ErrorMessage'
 import FieldTitle from '@/src/components/core/typography/FieldTitle'
 import Paragraph from '@/src/components/core/typography/Paragraph'
+import customToast from '@/src/components/core/toast/CustomToast'
 
 const NO_WAREHOUSES: IWarehouse[] = []
 const NO_CATEGORIES: ICategory[] = []
@@ -150,6 +151,7 @@ const DrinkModal = () => {
       }
 
       afterDrinkChange()
+      customToast.success(t('g:saved'))
       dispatch(removeModal())
     } catch (error) {
       showError(error)

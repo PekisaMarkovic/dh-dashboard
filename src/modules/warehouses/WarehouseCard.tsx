@@ -34,6 +34,7 @@ const WarehouseCard = ({ warehouse }: Props) => {
     try {
       await removeWarehouse(warehouse.warehouseId)
       await afterWarehouseChange()
+      customToast.success(t('g:deleted'))
     } catch (error) {
       // 409: somebody added a drink in the meantime
       if (axios.isAxiosError(error) && error.response?.status === 409) {

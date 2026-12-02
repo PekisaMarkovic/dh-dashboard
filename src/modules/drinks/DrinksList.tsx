@@ -11,6 +11,7 @@ import { useRoles } from '@/src/hooks/use-roles'
 import { CustomDropdown, IDrink, IWarehouse } from '@/src/interfaces'
 import { useAppDispatch } from '@/src/state/redux-hooks/reduxHooks'
 import { openModal } from '@/src/state/shared/modal'
+import customToast from '@/src/components/core/toast/CustomToast'
 
 type Props = {
   drinks: IDrink[]
@@ -43,6 +44,7 @@ const DrinksList = ({ drinks, warehouses, sort, onSortChange }: Props) => {
             try {
               await deleteDrink(drink.drinkId)
               await afterDrinkChange()
+              customToast.success(t('g:deleted'))
             } catch (error) {
               showError(error)
             }

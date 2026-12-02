@@ -12,6 +12,7 @@ import { useAppDispatch, useAppSelector } from '@/src/state/redux-hooks/reduxHoo
 import { removeModal, selectModal } from '@/src/state/shared/modal'
 import { WAREHOUSE_VALIDATION } from '@/src/validations/inventory/warehouse'
 import { selectAuthUser } from '@/src/state/user/authSlice'
+import customToast from '@/src/components/core/toast/CustomToast'
 
 type WarehouseModalData = { warehouse?: IWarehouse } | null
 
@@ -38,6 +39,7 @@ const WarehouseModal = () => {
       }
 
       afterWarehouseChange()
+      customToast.success(t('g:saved'))
       dispatch(removeModal())
     } catch (error) {
       showError(error)

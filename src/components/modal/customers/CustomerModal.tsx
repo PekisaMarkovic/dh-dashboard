@@ -10,6 +10,7 @@ import { useCustomerService } from '@/src/services/use-customer-service'
 import { useAppDispatch, useAppSelector } from '@/src/state/redux-hooks/reduxHooks'
 import { removeModal, selectModal } from '@/src/state/shared/modal'
 import { CUSTOMER_VALIDATION } from '@/src/validations/inventory/customer'
+import customToast from '@/src/components/core/toast/CustomToast'
 
 type CustomerModalData = { customer?: ICustomer } | null
 
@@ -32,6 +33,7 @@ const CustomerModal = () => {
       }
 
       afterCustomerChange()
+      customToast.success(t('g:saved'))
       dispatch(removeModal())
     } catch (error) {
       showError(error)

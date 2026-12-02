@@ -16,6 +16,7 @@ import { CustomDropdown, ICategory } from '@/src/interfaces'
 import { useCategoryService } from '@/src/services/use-category-service'
 import { useAppDispatch } from '@/src/state/redux-hooks/reduxHooks'
 import { openModal } from '@/src/state/shared/modal'
+import customToast from '@/src/components/core/toast/CustomToast'
 
 const NO_CATEGORIES: ICategory[] = []
 
@@ -49,6 +50,7 @@ const Categories = () => {
             try {
               await deleteCategory(category.categoryId)
               await afterCategoryChange()
+              customToast.success(t('g:deleted'))
             } catch (error) {
               showError(error)
             }

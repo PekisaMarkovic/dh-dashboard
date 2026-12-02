@@ -18,6 +18,7 @@ import { IPurchaseImport, usePurchaseImportService } from '@/src/services/use-pu
 import { getImportName, getImportState } from '@/src/utils/purchase-import'
 import { useAppDispatch } from '@/src/state/redux-hooks/reduxHooks'
 import { openModal } from '@/src/state/shared/modal'
+import customToast from '@/src/components/core/toast/CustomToast'
 
 const NO_IMPORTS: IPurchaseImport[] = []
 
@@ -50,6 +51,7 @@ const PurchaseImportHistory = () => {
             try {
               await deleteImport(item.purchaseImportId)
               await afterPurchaseImport()
+              customToast.success(t('g:deleted'))
             } catch (error) {
               showError(error)
             }

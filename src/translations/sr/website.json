@@ -1,4 +1,14 @@
 {
+  "categories": {
+    "picked": "Izdvojene kategorije",
+    "empty": "Dodajte bar jednu kategoriju.",
+    "none": "Nemate nijednu kategoriju. Napravite je pa je dodajte ovde.",
+    "noDrinks": "Nema pića, ne prikazuje se na sajtu",
+    "titlePlaceholder": "npr. Izaberite kategoriju",
+    "up": "Pomeri gore",
+    "down": "Pomeri dole",
+    "remove": "Ukloni kategoriju"
+  },
   "faq": {
     "question": "Pitanje",
     "answer": "Odgovor",
@@ -139,6 +149,7 @@
       "seoImage": "Slika za deljenje"
     },
     "section": {
+      "categories": "Bar jedna kategorija",
       "faq": "Bar jedno pitanje",
       "title": "Naslov",
       "subtitle": "Podnaslov",
@@ -193,6 +204,7 @@
     "ogSubtitlePage": "Slika koja se prikazuje kada neko podeli link ove stranice. Ako je nema, koristi se slika početne stranice."
   },
   "types": {
+    "categories": "Kategorije",
     "faq": "Česta pitanja",
     "hero": "Hero",
     "featured": "Preporučeno",
@@ -202,6 +214,7 @@
     "contact": "Kontakt"
   },
   "typeHints": {
+    "categories": "Izdvojene kategorije pića. Klik na kategoriju otvara njenu stranicu na karti pića (npr. /karta-pica/rakija).",
     "faq": "Pitanja i odgovori koje posetioci otvaraju klikom, npr. o dostavi, plaćanju ili radnom vremenu.",
     "hero": "Prvo što posetilac vidi na vrhu stranice: veliki naslov, tekst i dugme preko slike u pozadini.",
     "featured": "Naslov sekcije sa pićima na početnoj strani i pića koja se u njoj prikazuju.",

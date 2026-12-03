@@ -1,4 +1,14 @@
 {
+  "categories": {
+    "picked": "Picked categories",
+    "empty": "Add at least one category.",
+    "none": "You have no categories. Create one, then add it here.",
+    "noDrinks": "No drinks, not shown on the site",
+    "titlePlaceholder": "e.g. Pick a category",
+    "up": "Move up",
+    "down": "Move down",
+    "remove": "Remove the category"
+  },
   "faq": {
     "question": "Question",
     "answer": "Answer",
@@ -139,6 +149,7 @@
       "seoImage": "Picture for sharing"
     },
     "section": {
+      "categories": "At least one category",
       "faq": "At least one question",
       "title": "Title",
       "subtitle": "Subtitle",
@@ -193,6 +204,7 @@
     "ogSubtitlePage": "The picture shown when someone shares the link of this page. Without it, the picture of the home page is used."
   },
   "types": {
+    "categories": "Categories",
     "faq": "FAQ",
     "hero": "Hero",
     "featured": "Recommended",
@@ -202,6 +214,7 @@
     "contact": "Contact"
   },
   "typeHints": {
+    "categories": "Picked categories of drinks. A click on a category opens its page of the drinks menu (e.g. /karta-pica/rakija).",
     "faq": "Questions and answers the visitors open with a click, e.g. about delivery, payment or opening hours.",
     "hero": "The first thing a visitor sees at the top: a big title, a text and a button over the background picture.",
     "featured": "The title of the section with drinks on the home page and the drinks it shows.",

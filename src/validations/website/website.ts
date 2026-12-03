@@ -45,6 +45,8 @@ export const INFO_VALIDATION = yupResolver(
   Yup.object({ title: required('title', 150), text: required('text', 1000), buttonText: required('buttonText', 60) }),
 )
 
+export const CATEGORIES_VALIDATION = yupResolver(Yup.object({ title: required('title', 150) }))
+
 export const MAX_FAQ_ITEMS = 20
 
 export const FAQ_VALIDATION = yupResolver(

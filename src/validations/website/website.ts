@@ -46,7 +46,15 @@ export const INFO_VALIDATION = yupResolver(
 )
 
 // the messages are the names of the SEO fields (seoTitle...), the form fields are title and description
-export const SEO_VALIDATION = yupResolver(Yup.object({ title: required('seoTitle', 70), description: required('seoDescription', 160) }))
+export const SEO_VALIDATION = yupResolver(
+  Yup.object({
+    title: required('seoTitle', 70),
+    description: required('seoDescription', 160),
+    // optional: empty, the shared page shows the title and the description
+    ogTitle: Yup.string().trim().max(70, 'ogTitle'),
+    ogDescription: Yup.string().trim().max(160, 'ogDescription'),
+  }),
+)
 
 // lowercase letters, digits and single dashes, the same as the api (SLUG_PATTERN)
 export const SLUG_PATTERN = /^[a-z0-9]+(-[a-z0-9]+)*$/

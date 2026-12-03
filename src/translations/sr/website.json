@@ -158,7 +158,9 @@
     },
     "seo": {
       "title": "npr. Naziv radnje | Piće u Beogradu",
-      "description": "npr. Veliki izbor piva, vina i žestokih pića u Beogradu. Pogledajte kartu pića sa cenama i svratite do nas."
+      "description": "npr. Veliki izbor piva, vina i žestokih pića u Beogradu. Pogledajte kartu pića sa cenama i svratite do nas.",
+      "ogTitle": "Ako je prazno, koristi se naslov stranice",
+      "ogDescription": "Ako je prazno, koristi se opis stranice"
     },
     "info": {
       "title": "npr. Specijalna ponuda",
@@ -171,7 +173,9 @@
     "subtitle": "Ovo Google prikazuje u rezultatima pretrage za ovu stranicu i ovo se vidi kada se njen link deli (Viber, WhatsApp, Facebook). Pišite jasno i uključite grad i čime se bavite.",
     "fields": {
       "title": "Naslov stranice (do 70 karaktera)",
-      "description": "Opis stranice (do 160 karaktera)"
+      "description": "Opis stranice (do 160 karaktera)",
+      "ogTitle": "Naslov pri deljenju (opciono, do 70 karaktera)",
+      "ogDescription": "Opis pri deljenju (opciono, do 160 karaktera)"
     },
     "ogSubtitle": "Slika koja se prikazuje kada neko podeli link vašeg sajta.",
     "ogSubtitlePage": "Slika koja se prikazuje kada neko podeli link ove stranice. Ako je nema, koristi se slika početne stranice."

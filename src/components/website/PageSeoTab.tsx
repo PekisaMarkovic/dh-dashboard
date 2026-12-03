@@ -17,6 +17,15 @@ const FIELDS: SectionField[] = [
     isTextarea: true,
     maxChar: 160,
   },
+  { name: 'ogTitle', label: 'website:seo.fields.ogTitle', placeholder: 'website:placeholders.seo.ogTitle', isOptional: true },
+  {
+    name: 'ogDescription',
+    label: 'website:seo.fields.ogDescription',
+    placeholder: 'website:placeholders.seo.ogDescription',
+    isTextarea: true,
+    maxChar: 160,
+    isOptional: true,
+  },
 ]
 
 // "SEO" of a page: what Google shows in the results and the picture shown when the page is shared
@@ -36,7 +45,12 @@ const PageSeoTab = ({ page }: { page: IWebsitePage }) => {
         title={t('website:seo.title')}
         subtitle={t('website:seo.subtitle')}
         fields={FIELDS}
-        saved={{ title: page.seo.title, description: page.seo.description }}
+        saved={{
+          title: page.seo.title,
+          description: page.seo.description,
+          ogTitle: page.seo.ogTitle,
+          ogDescription: page.seo.ogDescription,
+        }}
         validation={SEO_VALIDATION}
         onSave={handleSave}
       />

@@ -50,7 +50,7 @@ export interface IWebsitePage {
   // in the main menu of the site (at most 5), else in the footer
   isInMenu: boolean
   position: number
-  seo: { title: string | null; description: string | null; image: IWebsiteImage | null }
+  seo: { title: string | null; description: string | null; ogTitle: string | null; ogDescription: string | null; image: IWebsiteImage | null }
   sections: { sectionId: number; position: number; isVisible: boolean }[]
 }
 
@@ -100,7 +100,7 @@ export interface IPageUpdate {
   slug?: string
   status?: WebsiteStatus
   isInMenu?: boolean
-  seo?: { title?: string; description?: string }
+  seo?: { title?: string; description?: string; ogTitle?: string; ogDescription?: string }
 }
 
 export type ISectionUpdate = ISectionContent & { name?: string }

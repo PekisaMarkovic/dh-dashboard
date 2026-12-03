@@ -82,6 +82,8 @@
     "buttonText": "a button text (at most 60 characters)",
     "paragraph1": "the first paragraph (at most 1000 characters)",
     "paragraph2": "the second paragraph (at most 1000 characters)",
+    "ogTitle": "the title when shared (at most 70 characters)",
+    "ogDescription": "the description when shared (at most 160 characters)",
     "seoTitle": "the SEO title (at most 70 characters)",
     "seoDescription": "the SEO description (at most 160 characters)",
     "pageTitle": "the page name (at most 100 characters)",

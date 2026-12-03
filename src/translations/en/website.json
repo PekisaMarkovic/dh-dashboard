@@ -158,7 +158,9 @@
     },
     "seo": {
       "title": "e.g. Store name | Drinks in Belgrade",
-      "description": "e.g. A big choice of beer, wine and spirits in Belgrade. See the drinks menu with prices and drop by."
+      "description": "e.g. A big choice of beer, wine and spirits in Belgrade. See the drinks menu with prices and drop by.",
+      "ogTitle": "Empty: the page title is used",
+      "ogDescription": "Empty: the page description is used"
     },
     "info": {
       "title": "e.g. Special offer",
@@ -171,7 +173,9 @@
     "subtitle": "This is what Google shows in the search results for this page and what is shown when its link is shared (Viber, WhatsApp, Facebook). Write clearly and include the city and what you do.",
     "fields": {
       "title": "Page title (up to 70 characters)",
-      "description": "Page description (up to 160 characters)"
+      "description": "Page description (up to 160 characters)",
+      "ogTitle": "Title when shared (optional, up to 70 characters)",
+      "ogDescription": "Description when shared (optional, up to 160 characters)"
     },
     "ogSubtitle": "The picture shown when someone shares the link of your site.",
     "ogSubtitlePage": "The picture shown when someone shares the link of this page. Without it, the picture of the home page is used."

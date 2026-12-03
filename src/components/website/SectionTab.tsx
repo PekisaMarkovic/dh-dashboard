@@ -15,6 +15,7 @@ export type SectionField = {
   placeholder?: string
   // the most characters, the counter under a text area counts down to it
   maxChar?: number
+  isOptional?: boolean
 }
 
 type Props = {
@@ -33,7 +34,7 @@ type Props = {
 }
 
 /**
- * A form of texts of the site (a section, the SEO of a page). Every text is required.
+ * A form of texts of the site (a section, the SEO of a page). Every text is required unless it is marked optional.
  * A picture is its own field under it (it is saved when it is picked).
  */
 const SectionTab = ({ title, subtitle, fields, saved, onSave, validation, toggle, children }: Props) => {

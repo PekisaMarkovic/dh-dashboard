@@ -33,6 +33,8 @@
     "buttonText": "tekst dugmeta (najviše 60 karaktera)",
     "paragraph1": "prvi pasus (najviše 1000 karaktera)",
     "paragraph2": "drugi pasus (najviše 1000 karaktera)",
+    "ogTitle": "naslov pri deljenju (najviše 70 karaktera)",
+    "ogDescription": "opis pri deljenju (najviše 160 karaktera)",
     "seoTitle": "SEO naslov (najviše 70 karaktera)",
     "seoDescription": "SEO opis (najviše 160 karaktera)",
     "pageTitle": "naziv stranice (najviše 100 karaktera)",

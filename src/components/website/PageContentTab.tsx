@@ -11,7 +11,7 @@ import { IWebsite, IWebsitePage, SectionType } from '@/src/interfaces'
 import { useWebsiteService } from '@/src/services/use-website-service'
 import { isSectionMissing } from '@/src/utils/website'
 
-const SECTION_TYPES: SectionType[] = ['hero', 'featured', 'story', 'info', 'text', 'contact']
+const SECTION_TYPES: SectionType[] = ['hero', 'featured', 'story', 'info', 'text', 'faq', 'contact']
 
 type Props = {
   website: IWebsite

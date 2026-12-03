@@ -45,6 +45,15 @@ export const INFO_VALIDATION = yupResolver(
   Yup.object({ title: required('title', 150), text: required('text', 1000), buttonText: required('buttonText', 60) }),
 )
 
+export const MAX_FAQ_ITEMS = 20
+
+export const FAQ_VALIDATION = yupResolver(
+  Yup.object({
+    title: required('title', 150),
+    faq: Yup.array(Yup.object({ question: required('faqQuestion', 200), answer: required('faqAnswer', 1000) })).required(),
+  }),
+)
+
 // the messages are the names of the SEO fields (seoTitle...), the form fields are title and description
 export const SEO_VALIDATION = yupResolver(
   Yup.object({

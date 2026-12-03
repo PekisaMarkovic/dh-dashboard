@@ -4,6 +4,7 @@ import MainButton from '@/src/components/core/buttons/MainButton'
 import Paragraph from '@/src/components/core/typography/Paragraph'
 import { ConfirmModalData } from '@/src/components/modal/ConfirmModal'
 import DataSection from '@/src/components/section/DataSection'
+import FaqTab from '@/src/components/website/FaqTab'
 import FeaturedTab from '@/src/components/website/FeaturedTab'
 import SectionTab, { SectionField } from '@/src/components/website/SectionTab'
 import TextSectionForm from '@/src/components/website/TextSectionForm'
@@ -24,8 +25,8 @@ type TextsConfig = {
   toggle?: { name: string; label: string; fields: string[] }
 }
 
-// the texts and the picture of every kind of section, except the recommended drinks and the free text (they have their own forms)
-const TEXTS: Record<Exclude<SectionType, 'featured' | 'text' | 'contact'>, TextsConfig> = {
+// the texts and the picture of every kind of section, except the recommended drinks, the FAQ and the free text (they have their own forms)
+const TEXTS: Record<Exclude<SectionType, 'featured' | 'text' | 'contact' | 'faq'>, TextsConfig> = {
   hero: {
     fields: [
       { name: 'title', label: 'website:fields.title', placeholder: 'website:placeholders.hero.title' },
@@ -72,7 +73,8 @@ const SectionEditor = ({ section, pages, onBack }: Props) => {
   const run = useWebsiteAction()
   const dispatch = useAppDispatch()
   const { updateSection, deleteSection } = useWebsiteService()
-  const config = section.type === 'featured' || section.type === 'text' || section.type === 'contact' ? null : TEXTS[section.type]
+  const config =
+    section.type === 'featured' || section.type === 'text' || section.type === 'contact' || section.type === 'faq' ? null : TEXTS[section.type]
 
   const handleConfirmDelete = useCallback(async () => {
     if (await run(() => deleteSection(section.sectionId), t('website:section.deleted'))) onBack()
@@ -121,7 +123,7 @@ const SectionEditor = ({ section, pages, onBack }: Props) => {
             title={t(`website:types.${section.type}`)}
             subtitle={t(`website:typeHints.${section.type}`)}
             fields={config.fields}
-            saved={{ ...section.content, drinkIds: undefined }}
+            saved={{ ...section.content, drinkIds: undefined, faq: undefined }}
             validation={config.validation}
             toggle={config.toggle}
             onSave={handleSave}
@@ -142,6 +144,8 @@ const SectionEditor = ({ section, pages, onBack }: Props) => {
         <DataSection title={t('website:types.contact')}>
           <Paragraph text={t('website:typeHints.contact')} size="sm" color="grey" />
         </DataSection>
+      ) : section.type === 'faq' ? (
+        <FaqTab section={section} />
       ) : section.type === 'text' ? (
         <TextSectionForm section={section} />
       ) : (

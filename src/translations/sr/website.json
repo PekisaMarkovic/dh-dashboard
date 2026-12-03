@@ -1,4 +1,15 @@
 {
+  "faq": {
+    "question": "Pitanje",
+    "answer": "Odgovor",
+    "questionPlaceholder": "npr. Da li radite dostavu?",
+    "answerPlaceholder": "npr. Da, dostavljamo na teritoriji Loznice.",
+    "titlePlaceholder": "npr. Česta pitanja",
+    "add": "Dodaj pitanje",
+    "up": "Pomeri gore",
+    "down": "Pomeri dole",
+    "remove": "Ukloni pitanje"
+  },
   "title": "Web sajt",
   "subtitle": "Ovde upravljate sadržajem svog web sajta. Izmene se na sajtu vide u roku od minut.",
   "notEnabled": "Vaša kompanija nema web sajt.",
@@ -128,6 +139,7 @@
       "seoImage": "Slika za deljenje"
     },
     "section": {
+      "faq": "Bar jedno pitanje",
       "title": "Naslov",
       "subtitle": "Podnaslov",
       "text": "Tekst",
@@ -181,6 +193,7 @@
     "ogSubtitlePage": "Slika koja se prikazuje kada neko podeli link ove stranice. Ako je nema, koristi se slika početne stranice."
   },
   "types": {
+    "faq": "Česta pitanja",
     "hero": "Hero",
     "featured": "Preporučeno",
     "story": "Priča",
@@ -189,6 +202,7 @@
     "contact": "Kontakt"
   },
   "typeHints": {
+    "faq": "Pitanja i odgovori koje posetioci otvaraju klikom, npr. o dostavi, plaćanju ili radnom vremenu.",
     "hero": "Prvo što posetilac vidi na vrhu stranice: veliki naslov, tekst i dugme preko slike u pozadini.",
     "featured": "Naslov sekcije sa pićima na početnoj strani i pića koja se u njoj prikazuju.",
     "story": "Sekcija koja predstavlja vašu prodavnicu: naslov, dva pasusa, dugme i slika.",

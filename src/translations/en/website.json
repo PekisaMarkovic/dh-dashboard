@@ -1,4 +1,15 @@
 {
+  "faq": {
+    "question": "Question",
+    "answer": "Answer",
+    "questionPlaceholder": "e.g. Do you deliver?",
+    "answerPlaceholder": "e.g. Yes, we deliver in Loznica.",
+    "titlePlaceholder": "e.g. Frequently asked questions",
+    "add": "Add a question",
+    "up": "Move up",
+    "down": "Move down",
+    "remove": "Remove the question"
+  },
   "title": "Website",
   "subtitle": "Manage the content of your website here. Changes show on the site within a minute.",
   "notEnabled": "Your company has no website.",
@@ -128,6 +139,7 @@
       "seoImage": "Picture for sharing"
     },
     "section": {
+      "faq": "At least one question",
       "title": "Title",
       "subtitle": "Subtitle",
       "text": "Text",
@@ -181,6 +193,7 @@
     "ogSubtitlePage": "The picture shown when someone shares the link of this page. Without it, the picture of the home page is used."
   },
   "types": {
+    "faq": "FAQ",
     "hero": "Hero",
     "featured": "Recommended",
     "story": "Story",
@@ -189,6 +202,7 @@
     "contact": "Contact"
   },
   "typeHints": {
+    "faq": "Questions and answers the visitors open with a click, e.g. about delivery, payment or opening hours.",
     "hero": "The first thing a visitor sees at the top: a big title, a text and a button over the background picture.",
     "featured": "The title of the section with drinks on the home page and the drinks it shows.",
     "story": "The section that introduces your store: a title, two paragraphs, a button and a picture.",

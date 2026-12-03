@@ -10,10 +10,17 @@ export interface IWebsiteImage {
   altText: string | null
 }
 
-export type SectionType = 'hero' | 'featured' | 'story' | 'info' | 'text' | 'contact'
+export type SectionType = 'hero' | 'featured' | 'story' | 'info' | 'text' | 'contact' | 'faq'
 
 // the texts of a section (only the ones of its type), a missing text means the site leaves it out
+export interface IFaqItem {
+  question: string
+  answer: string
+}
+
 export interface ISectionContent {
+  // the questions of a FAQ section, in this order
+  faq?: IFaqItem[]
   title?: string
   subtitle?: string
   text?: string
@@ -56,7 +63,7 @@ export interface IWebsitePage {
 
 export type WebsiteStatus = 'draft' | 'published'
 
-// what is still missing before the site can be published: general.<field>, page.<pageId>.<seoTitle|seoDescription|seoImage>, section.<sectionId>.<field|image|drinks>
+// what is still missing before the site can be published: general.<field>, page.<pageId>.<seoTitle|seoDescription|seoImage>, section.<sectionId>.<field|image|drinks|faq>
 export interface IWebsiteCompleteness {
   isComplete: boolean
   missing: string[]

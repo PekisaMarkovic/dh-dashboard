@@ -9,7 +9,7 @@ import { QUERY_KEYS } from '@/src/constatns/query-keys'
 import { ROUTE_NAMES } from '@/src/constatns/routes'
 import { useClickAway } from '@/src/hooks/use-click-outside'
 import { useNotificationsQuery } from '@/src/hooks/queries/use-notification-queries'
-import { INotification, NotificationType } from '@/src/interfaces'
+import { INotification, INotificationList, NotificationType } from '@/src/interfaces'
 import { useNotificationService } from '@/src/services/use-notification-service'
 import { queryClient } from '@/src/state/query-client'
 import NotificationItem from '@/src/layouts/partials/NotificationItem'
@@ -31,7 +31,7 @@ const PAGE: Record<NotificationType, string> = {
 const NotificationBell = () => {
   const { t } = useTranslation(['g'])
   const navigate = useNavigate()
-  const { markRead, markAllRead } = useNotificationService()
+  const { markAllRead } = useNotificationService()
   const { data } = useNotificationsQuery()
   const [open, setOpen] = useState(false)
 
@@ -40,27 +40,26 @@ const NotificationBell = () => {
 
   const unreadCount = data?.unreadCount ?? 0
   const items = data?.items ?? []
-  const refresh = useCallback(() => queryClient.invalidateQueries({ queryKey: QUERY_KEYS.notifications }), [])
-
   const handleOpen = useCallback(
-    async (notification: INotification) => {
+    (notification: INotification) => {
       setOpen(false)
       navigate(PAGE[notification.type])
-
-      if (!notification.readAt) {
-        await markRead(notification.notificationId).catch(() => undefined)
-        void refresh()
-      }
     },
-    [navigate, markRead, refresh],
+    [navigate],
   )
 
-  const handleMarkAllRead = useCallback(async () => {
-    await markAllRead().catch(() => undefined)
-    void refresh()
-  }, [markAllRead, refresh])
+  // opening the list reads everything; only the badge is cleared here, so the new ones keep their dot until the next load
+  const handleToggle = useCallback(async () => {
+    setOpen(!open)
+    if (open || !unreadCount) return
 
-  const handleToggle = useCallback(() => setOpen((prev) => !prev), [])
+    try {
+      await markAllRead()
+      queryClient.setQueryData<INotificationList>(QUERY_KEYS.notifications, (list) => list && { ...list, unreadCount: 0 })
+    } catch {
+      // the badge stays, the next opening tries again
+    }
+  }, [open, unreadCount, markAllRead])
 
   return (
     <div className="relative" ref={clickAwayRef}>
@@ -81,13 +80,8 @@ const NotificationBell = () => {
 
       {open && (
         <div className="absolute right-0 top-full z-20 mt-2 w-[min(22rem,calc(100vw-2rem))] overflow-hidden rounded-xs-plus border-1 border-solid border-light-grey-alt bg-white shadow-drop-down">
-          <div className="flex items-center justify-between gap-x-3 border-b-1 border-solid border-b-lighy-grey px-4 py-3">
+          <div className="border-b-1 border-solid border-b-lighy-grey px-4 py-3">
             <Heading variant="3" text={t('g:notifications.title')} size="base" color="black" />
-            {!!unreadCount && (
-              <button type="button" onClick={handleMarkAllRead} className="text-xs font-medium text-green hover:underline">
-                {t('g:notifications.markAllRead')}
-              </button>
-            )}
           </div>
           {items.length ? (
             <ul className="max-h-[60vh] overflow-y-auto divide-y divide-lighy-grey">

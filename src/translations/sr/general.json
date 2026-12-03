@@ -58,7 +58,6 @@
   "notifications": {
     "title": "Obaveštenja",
     "open": "Obaveštenja",
-    "markAllRead": "Označi sve kao pročitano",
     "empty": "Još nema obaveštenja.",
     "order_new": "Nova porudžbina #{{id}} od {{fullName}} ({{total}})",
     "order_cancelled": "Porudžbina #{{id}} ({{fullName}}) je otkazana",

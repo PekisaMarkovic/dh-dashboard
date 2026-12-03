@@ -17,10 +17,6 @@ export const useNotificationService = () => {
       await api.patch(NotificationApis.markAllRead())
     }
 
-    const markRead = async (notificationId: number) => {
-      await api.patch(NotificationApis.markRead(notificationId))
-    }
-
-    return { getNotifications, markAllRead, markRead }
+    return { getNotifications, markAllRead }
   }, [api])
 }

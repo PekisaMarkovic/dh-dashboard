@@ -58,7 +58,6 @@
   "notifications": {
     "title": "Notifications",
     "open": "Notifications",
-    "markAllRead": "Mark all as read",
     "empty": "No notifications yet.",
     "order_new": "New order #{{id}} from {{fullName}} ({{total}})",
     "order_cancelled": "Order #{{id}} of {{fullName}} was cancelled",

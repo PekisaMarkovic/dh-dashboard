@@ -12,6 +12,7 @@ type UpdateDrinkBody = {
   quantity: number
   warningQuantity: number
   criticalQuantity: number
+  isHiddenOnWeb: boolean
   // the sent list replaces the categories of the drink
   categoryIds: number[]
 }

@@ -1,5 +1,6 @@
 import { useTranslation } from 'react-i18next'
 import DrinkImage from '@/src/components/drinks/DrinkImage'
+import Badge from '@/src/components/core/indicators/Badge'
 import Paragraph from '@/src/components/core/typography/Paragraph'
 import DefaultTableRowContainer from '@/src/components/table/DefaultTableRowContainer'
 import TableCell from '@/src/components/table/TableCell'
@@ -25,6 +26,7 @@ const WarehouseDrinkRow = ({ drink, dropdownOptions }: Props) => {
         <div className="flex items-center gap-x-3">
           <DrinkImage src={drink.image?.url} alt={drink.image?.altText || drink.name} />
           <Paragraph text={drink.name} size="sm" color="black" />
+          {drink.isHiddenOnWeb && <Badge text={t('warehouse:hiddenOnWeb')} tone="grey" />}
         </div>
       </TableCell>
       <TableCell label={t('warehouse:table.price')}>

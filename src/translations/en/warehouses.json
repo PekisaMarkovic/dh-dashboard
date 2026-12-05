@@ -18,7 +18,9 @@
     "isDefault": "Default warehouse",
     "namePlh": "Enter a warehouse name.."
   },
+  "hiddenOnWeb": "Hidden on web",
   "drinkModal": {
+    "isHiddenOnWeb": "Is hidden on web",
     "addTitle": "Add drink",
     "editTitle": "Edit drink",
     "code": "Article code",

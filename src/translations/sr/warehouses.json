@@ -18,7 +18,9 @@
     "isDefault": "Podrazumevani magacin",
     "namePlh": "Unesite naziv magacina.."
   },
+  "hiddenOnWeb": "Sakriveno na sajtu",
   "drinkModal": {
+    "isHiddenOnWeb": "Sakriveno na sajtu",
     "addTitle": "Dodaj piće",
     "editTitle": "Izmeni piće",
     "code": "Šifra artikla",

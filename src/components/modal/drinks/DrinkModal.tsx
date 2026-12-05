@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { FieldValues, FormProvider, Resolver, SubmitHandler, useForm } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
+import Checkbox from '@/src/components/core/checkbox/Checkbox'
 import SingleSelect from '@/src/components/core/select/SingleSelect'
 import Tag from '@/src/components/core/indicators/Tag'
 import DrinkImage from '@/src/components/drinks/DrinkImage'
@@ -77,6 +78,7 @@ const DrinkModal = () => {
       warningQuantity: String(drink?.warningQuantity ?? 0),
       criticalQuantity: String(drink?.criticalQuantity ?? 0),
       warehouse: undefined,
+      isHiddenOnWeb: { checked: drink?.isHiddenOnWeb ?? false },
     },
   })
 
@@ -150,6 +152,7 @@ const DrinkModal = () => {
       warningQuantity: Number(values.warningQuantity),
       criticalQuantity: Number(values.criticalQuantity),
       categoryIds,
+      isHiddenOnWeb: !!values.isHiddenOnWeb?.checked,
     }
 
     try {
@@ -246,6 +249,8 @@ const DrinkModal = () => {
               placeholder={t('warehouse:drinkModal.criticalQuantityPlh')}
             />
           </div>
+
+          <Checkbox name="isHiddenOnWeb" initValue={drink?.isHiddenOnWeb} label={t('warehouse:drinkModal.isHiddenOnWeb')} />
 
           <div className="flex flex-col gap-y-2">
             <FieldTitle text={t('warehouse:drinkModal.categories')} />

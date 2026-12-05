@@ -12,6 +12,8 @@ export interface IDrink {
   criticalQuantity: number
   warehouseId: number
   companyId: number
+  // not shown on the site
+  isHiddenOnWeb: boolean
   // the image of the drink (WebP, at most 1200x1200), null = no image
   image: IImage | null
   // the categories of the drink (the lists and the detail load them)

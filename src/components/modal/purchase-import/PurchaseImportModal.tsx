@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import MainLink from '@/src/components/core/buttons/MainLink'
 import MainButton from '@/src/components/core/buttons/MainButton'
 import customToast from '@/src/components/core/toast/CustomToast'
 import Heading from '@/src/components/core/typography/Heading'
@@ -29,7 +30,7 @@ const PurchaseImportModal = () => {
   const { t } = useTranslation(['purchase', 'g'])
   const dispatch = useAppDispatch()
   const showError = useErrorToast()
-  const { apply } = usePurchaseImportService()
+  const { apply, retry } = usePurchaseImportService()
   const { afterPurchaseImport } = useRefreshData()
   const { data } = useAppSelector(selectModal)
   const purchaseImportId = (data as { purchaseImportId: number } | null)?.purchaseImportId
@@ -64,6 +65,21 @@ const PurchaseImportModal = () => {
     [rows],
   )
   const isEverythingAdded = rows.length > 0 && rows.every((r) => r.isAdded)
+
+  // the failed document is read again, the window shows the result (also when it fails again)
+  const handleRetry = useCallback(async () => {
+    if (!detail) return
+    setIsBusy(true)
+
+    try {
+      await retry(detail.purchaseImportId)
+    } catch (error) {
+      showError(error)
+    } finally {
+      await afterPurchaseImport()
+      setIsBusy(false)
+    }
+  }, [detail, retry, afterPurchaseImport, showError])
 
   const handleApply = useCallback(async () => {
     if (!detail || !items.length) return
@@ -114,6 +130,25 @@ const PurchaseImportModal = () => {
       </div>
 
       {detail.status === 'failed' && <Paragraph text={detail.errorMessage || t('purchase:modal.failed')} size="sm" color="red" className="mt-6" />}
+
+      {detail.status === 'failed' && detail.fileUrl && (
+        <div className="mt-3 flex flex-col gap-3">
+          {/* the picture the AI could not read, click to see it in full size */}
+          {detail.mimeType.startsWith('image/') && (
+            <a href={detail.fileUrl} target="_blank" rel="noopener noreferrer" title={t('purchase:modal.openFile')} className="block">
+              <img
+                src={detail.fileUrl}
+                alt={detail.fileName}
+                className="max-h-80 w-full object-contain rounded-sm border-1 border-light-grey-alt border-solid bg-light-grey-alt"
+              />
+            </a>
+          )}
+          <div className="flex flex-wrap gap-3">
+            <MainButton text={t('purchase:modal.retry')} variant="contained" size="medium" disabled={isBusy} onClick={handleRetry} />
+            <MainLink href={detail.fileUrl} target="_blank" text={t('purchase:modal.openFile')} variant="outlined" size="medium" />
+          </div>
+        </div>
+      )}
 
       {detail.status !== 'failed' && !detail.items.length && <Paragraph text={t('purchase:modal.nothingFound')} size="sm" className="mt-6" />}
 

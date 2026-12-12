@@ -19,6 +19,8 @@
     "close": "Close",
     "nothingFound": "No drinks were found on the document.",
     "failed": "The document could not be read.",
+    "openFile": "Open the document",
+    "retry": "Try again",
     "allAdded": "All lines were added to the stock.",
     "added_toast": "Added to stock: {{count}}"
   },
@@ -49,6 +51,7 @@
   "dropTitle": "Upload a document",
   "dropPhone": "Choose a file or take a photo of the document",
   "dropDesktop": "Drop a file here or choose it",
-  "formats": "PDF, JPG or PNG up to 10 MB",
+  "formats": "PDF, JPG or PNG up to 5 MB",
+  "tooBig": "The document is bigger than {{maxMb}} MB.",
   "wrongType": "Only PDF, JPG, PNG and WEBP are allowed."
 }

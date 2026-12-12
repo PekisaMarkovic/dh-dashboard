@@ -25,6 +25,8 @@ const ACCEPTED_FILES = ACCEPTED_TYPES.join(',')
 
 const toOption = (w: IWarehouse): SelectOption => ({ id: String(w.warehouseId), name: w.name, value: String(w.warehouseId) })
 
+const DOCUMENT_MAX_MB = 5
+
 // choose the warehouse and the document, the document is read and opens in a window to be checked
 const PurchaseImport = () => {
   const { t } = useTranslation(['purchase', 'g'])
@@ -71,7 +73,16 @@ const PurchaseImport = () => {
     setFileName(picked.name)
 
     try {
-      const result = await parse(warehouseId, await shrinkImage(picked))
+      const file = await shrinkImage(picked)
+
+      // the same limit as the api, so a big PDF is stopped here and not after the upload
+      if (file.size > DOCUMENT_MAX_MB * 1024 * 1024) {
+        customToast.error(t('purchase:tooBig', { maxMb: DOCUMENT_MAX_MB }))
+
+        return
+      }
+
+      const result = await parse(warehouseId, file)
       dispatch(openModal({ modal: ModalEnums.PURCHASE_IMPORT, data: { purchaseImportId: result.purchaseImportId } }))
     } catch (error) {
       showError(error)

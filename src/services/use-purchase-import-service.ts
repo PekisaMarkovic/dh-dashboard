@@ -34,8 +34,11 @@ export type PurchaseImportDetail = {
   createdAt: string
   title: string | null
   fileName: string
+  mimeType: string
   status: PurchaseImportStatus
   errorMessage: string | null
+  // the document of a failed import, kept to check why it failed
+  fileUrl: string | null
   warehouseName: string
   userName: string
   items: {
@@ -66,6 +69,13 @@ export const usePurchaseImportService = () => {
       return data
     }
 
+    // reads a failed document again from the copy the api kept, nothing is uploaded
+    const retry = async (purchaseImportId: number) => {
+      const { data } = await api.post<PurchaseParseResult>(PurchaseImportApis.retry(purchaseImportId))
+
+      return data
+    }
+
     const apply = async (purchaseImportId: number, items: ApplyLine[]) => {
       const { data } = await api.post<{ updated: number }>(PurchaseImportApis.apply(), { purchaseImportId, items })
 
@@ -90,6 +100,6 @@ export const usePurchaseImportService = () => {
       await api.delete(PurchaseImportApis.remove(purchaseImportId))
     }
 
-    return { parse, apply, getHistory, getImport, deleteImport }
+    return { parse, retry, apply, getHistory, getImport, deleteImport }
   }, [api])
 }

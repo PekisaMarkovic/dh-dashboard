@@ -19,6 +19,8 @@
     "close": "Zatvori",
     "nothingFound": "Na dokumentu nisu pronađena pića.",
     "failed": "Dokument nije mogao da se pročita.",
+    "openFile": "Otvori dokument",
+    "retry": "Pokušaj ponovo",
     "allAdded": "Sve stavke su dodate na stanje.",
     "added_toast": "Dodato na stanje: {{count}}"
   },
@@ -49,6 +51,7 @@
   "dropTitle": "Otpremite dokument",
   "dropPhone": "Izaberite fajl ili slikajte dokument",
   "dropDesktop": "Prevucite fajl ovde ili ga izaberite",
-  "formats": "PDF, JPG ili PNG do 10 MB",
+  "formats": "PDF, JPG ili PNG do 5 MB",
+  "tooBig": "Dokument je veći od {{maxMb}} MB.",
   "wrongType": "Dozvoljeni su samo PDF, JPG, PNG i WEBP."
 }

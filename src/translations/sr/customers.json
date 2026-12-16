@@ -18,5 +18,20 @@
     "namePlh": "Unesite naziv kupca.."
   },
   "deleteTitle": "Brisanje kupca",
-  "deleteConfirm": "Da li ste sigurni da želite da obrišete kupca \"{{name}}\"? Već napravljeni predračuni zadržavaju naziv."
+  "deleteConfirm": "Da li ste sigurni da želite da obrišete kupca \"{{name}}\"? Već napravljeni predračuni zadržavaju naziv.",
+  "detail": {
+    "filterStatus": "Status",
+    "total": {
+      "active": "Ukupno zaduženje",
+      "paid": "Ukupno plaćeno",
+      "returned": "Ukupno vraćeno"
+    },
+    "tabs": "Prikaz kupca",
+    "proformas": "Predračuni",
+    "drinks": "Pića",
+    "drink": "Piće",
+    "quantity": "Količina",
+    "amount": "Iznos (sa PDV)",
+    "noDrinks": "Nema pića za izabrani status."
+  }
 }

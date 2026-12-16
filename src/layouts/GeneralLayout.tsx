@@ -11,6 +11,7 @@ type GeneralLayoutProps = {
   type?: 'GENERAL' | 'GENERAL_FORM'
   submit?: SubmitHandler<FieldValues>
   isBottomHidden?: boolean
+  title?: string
   cancelButton?: {
     onClick: () => void
   }
@@ -19,7 +20,7 @@ type GeneralLayoutProps = {
   }
 }
 
-const GeneralLayoutContent = ({ backButton, children, cancelButton, isBottomHidden }: PropsWithChildren<GeneralLayoutProps>) => {
+const GeneralLayoutContent = ({ title, backButton, children, cancelButton, isBottomHidden }: PropsWithChildren<GeneralLayoutProps>) => {
   const { isScrollDisabled } = useAppSelector(selectBehaviours)
   // on tablets and phones the menu is a drawer that the button in the top bar opens
   const [isMenuOpen, setIsMenuOpen] = useState(false)
@@ -34,7 +35,7 @@ const GeneralLayoutContent = ({ backButton, children, cancelButton, isBottomHidd
       </div>
       <MobileMenu isOpen={isMenuOpen} onClose={closeMenu} />
       <div className={`relative w-full general-layout-content ${isBottomHidden ? 'general-layout-content--buttom-0' : ''} bg-light-grey-transparent`}>
-        <TopMenu backButton={backButton} onMenuClick={openMenu} />
+        <TopMenu title={title} backButton={backButton} onMenuClick={openMenu} />
         {/* the scrollbar space is always reserved, otherwise the content jumps sideways when a dropdown locks the scroll */}
         <div className={`${isScrollDisabled ? 'overflow-hidden' : 'overflow-y-scroll'} [scrollbar-gutter:stable] h-full pt-5 px-4 md:px-8`}>
           {children}

@@ -7,6 +7,7 @@ export const ROUTE_NAMES = {
   packaging: '/packaging',
   purchaseImport: '/purchase-import',
   customers: '/customers',
+  customer: '/customers/:customerId',
   proformas: '/proformas',
   orders: '/orders',
   createProforma: '/proformas/create',

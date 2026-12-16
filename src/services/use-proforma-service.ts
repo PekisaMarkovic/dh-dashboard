@@ -2,6 +2,7 @@ import { useMemo } from 'react'
 import ProformaApis from '@/src/api/proformas'
 import { useApi } from '@/src/hooks/use-api'
 import { IProforma, PageParams, Paginated } from '@/src/interfaces'
+import { ProformaStatus } from '@/src/interfaces/proforma'
 
 type ProformaItemBody = {
   drinkId: number
@@ -30,11 +31,13 @@ type UpdateProformaBody = {
   items: ProformaItemBody[]
 }
 
+export type ProformaListParams = PageParams & { customerId?: number; status?: ProformaStatus }
+
 export const useProformaService = () => {
   const api = useApi()
 
   return useMemo(() => {
-    const getProformas = async ({ search, ...paging }: PageParams) => {
+    const getProformas = async ({ search, ...paging }: ProformaListParams) => {
       const { data } = await api.get<Paginated<IProforma>>(ProformaApis.getProformas(), { params: { ...paging, search: search || undefined } })
 
       return data

@@ -1,10 +1,9 @@
 import { keepPreviousData, useQuery } from '@tanstack/react-query'
-import { PageParams } from '@/src/interfaces'
 import { QUERY_KEYS } from '@/src/constatns/query-keys'
 import { STALE_TIMES } from '@/src/constatns/stale-times'
-import { useProformaService } from '@/src/services/use-proforma-service'
+import { ProformaListParams, useProformaService } from '@/src/services/use-proforma-service'
 
-export const useProformasQuery = (params: PageParams) => {
+export const useProformasQuery = (params: ProformaListParams) => {
   const { getProformas } = useProformaService()
 
   return useQuery({

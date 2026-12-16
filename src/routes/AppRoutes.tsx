@@ -10,6 +10,7 @@ import CategoriesPage from '@/src/pages/categories/CategoriesPage'
 import EditProformaPage from '@/src/pages/proformas/EditProformaPage'
 import CreateProformaPage from '@/src/pages/proformas/CreateProformaPage'
 import CustomersPage from '@/src/pages/customers/CustomersPage'
+import CustomerPage from '@/src/pages/customers/CustomerPage'
 import ProformasPage from '@/src/pages/proformas/ProformasPage'
 import OrdersPage from '@/src/pages/orders/OrdersPage'
 import CompanyPage from '@/src/pages/company/CompanyPage'
@@ -119,6 +120,15 @@ const AppRoutes = () => {
       element: (
         <ProtectedRoute allowedRoles={ALL_ROLES}>
           <CustomersPage />
+        </ProtectedRoute>
+      ),
+    },
+
+    {
+      path: ROUTE_NAMES.customer,
+      element: (
+        <ProtectedRoute allowedRoles={ALL_ROLES}>
+          <CustomerPage />
         </ProtectedRoute>
       ),
     },

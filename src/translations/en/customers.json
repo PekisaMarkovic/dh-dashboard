@@ -18,5 +18,20 @@
     "namePlh": "Enter the name of the customer.."
   },
   "deleteTitle": "Delete customer",
-  "deleteConfirm": "Are you sure you want to delete \"{{name}}\"? Proformas that were already made keep the name."
+  "deleteConfirm": "Are you sure you want to delete \"{{name}}\"? Proformas that were already made keep the name.",
+  "detail": {
+    "filterStatus": "Status",
+    "total": {
+      "active": "Total debt",
+      "paid": "Total paid",
+      "returned": "Total returned"
+    },
+    "tabs": "Customer view",
+    "proformas": "Proformas",
+    "drinks": "Drinks",
+    "drink": "Drink",
+    "quantity": "Quantity",
+    "amount": "Amount (with VAT)",
+    "noDrinks": "No drinks for the selected status."
+  }
 }

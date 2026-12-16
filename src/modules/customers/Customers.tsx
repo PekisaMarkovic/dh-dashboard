@@ -1,5 +1,7 @@
 import { FormProvider, useForm, useWatch } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
+import { useNavigate } from 'react-router-dom'
+import { ROUTE_NAMES } from '@/src/constatns/routes'
 import MainButton from '@/src/components/core/buttons/MainButton'
 import InputText from '@/src/components/core/input/InputText'
 import ListPagination from '@/src/components/core/paggination/ListPagination'
@@ -30,6 +32,7 @@ const Customers = () => {
   const { afterCustomerChange } = useRefreshData()
   const dispatch = useAppDispatch()
   const { isAdmin } = useRoles()
+  const navigate = useNavigate()
   const filterForm = useForm()
   // the search waits for a pause in typing, then the api returns the matching page
   const search = useDebouncedValue((useWatch({ control: filterForm.control, name: 'search' }) || '').trim())
@@ -38,6 +41,8 @@ const Customers = () => {
   const { data, isPending } = useCustomersQuery({ page, search })
   const customers = data?.items ?? NO_CUSTOMERS
   const isLoad = !isPending
+
+  const handleOpen = (customer: ICustomer) => () => navigate(ROUTE_NAMES.customer.replace(':customerId', String(customer.customerId)))
 
   const handleAdd = () => dispatch(openModal({ modal: ModalEnums.CUSTOMER }))
 
@@ -103,7 +108,12 @@ const Customers = () => {
             </div>
 
             {customers.map((customer) => (
-              <CustomerRow key={customer.customerId} customer={customer} dropdownOptions={isAdmin ? options(customer) : []} />
+              <CustomerRow
+                key={customer.customerId}
+                customer={customer}
+                dropdownOptions={isAdmin ? options(customer) : []}
+                onClick={handleOpen(customer)}
+              />
             ))}
           </div>
         ) : (

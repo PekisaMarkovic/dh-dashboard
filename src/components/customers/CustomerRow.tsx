@@ -9,13 +9,14 @@ import { formatMoney } from '@/src/utils/money'
 type Props = {
   customer: ICustomer
   dropdownOptions: CustomDropdown[]
+  onClick: () => void
 }
 
-const CustomerRow = ({ customer, dropdownOptions }: Props) => {
+const CustomerRow = ({ customer, dropdownOptions, onClick }: Props) => {
   const { t } = useTranslation(['customer'])
 
   return (
-    <DefaultTableRowContainer cols={5} dropdownOptions={dropdownOptions}>
+    <DefaultTableRowContainer cols={5} dropdownOptions={dropdownOptions} onRowClick={onClick}>
       <TableCell isTitle label={t('customer:table.name')} className="col-span-2">
         <Paragraph text={customer.name} size="sm" color="black" />
       </TableCell>

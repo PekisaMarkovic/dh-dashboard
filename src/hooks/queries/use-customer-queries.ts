@@ -2,6 +2,7 @@ import { keepPreviousData, useQuery } from '@tanstack/react-query'
 import { QUERY_KEYS } from '@/src/constatns/query-keys'
 import { STALE_TIMES } from '@/src/constatns/stale-times'
 import { PageParams } from '@/src/interfaces'
+import { ProformaStatus } from '@/src/interfaces/proforma'
 import { useCustomerService } from '@/src/services/use-customer-service'
 
 export const useCustomersQuery = (params: PageParams) => {
@@ -23,5 +24,25 @@ export const useCustomerOptionsQuery = () => {
     queryKey: [...QUERY_KEYS.customers, 'options'],
     queryFn: getCustomerOptions,
     staleTime: STALE_TIMES.rarelyChanges,
+  })
+}
+
+export const useCustomerQuery = (customerId: number) => {
+  const { getCustomer } = useCustomerService()
+
+  return useQuery({
+    queryKey: [...QUERY_KEYS.customers, 'detail', customerId],
+    queryFn: () => getCustomer(customerId),
+    staleTime: STALE_TIMES.rarelyChanges,
+  })
+}
+
+export const useCustomerDrinksQuery = (customerId: number, status: ProformaStatus) => {
+  const { getCustomerDrinks } = useCustomerService()
+
+  return useQuery({
+    queryKey: [...QUERY_KEYS.customers, 'drinks', customerId, status],
+    queryFn: () => getCustomerDrinks(customerId, status),
+    staleTime: STALE_TIMES.proformas,
   })
 }

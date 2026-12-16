@@ -29,7 +29,13 @@ import { openModal } from '@/src/state/shared/modal'
 
 const NO_PROFORMAS: IProforma[] = []
 
-const SavedProformas = () => {
+type Props = {
+  // set on the page of a customer: only their proformas, without the title, the search and the create button
+  customerId?: number
+  status?: IProforma['status']
+}
+
+const SavedProformas = ({ customerId, status }: Props) => {
   const { t } = useTranslation(['proforma', 'g'])
   const showError = useErrorToast()
   const { returnProforma, payProforma } = useProformaService()
@@ -42,9 +48,9 @@ const SavedProformas = () => {
   const searchForm = useForm()
   // the buyer, the number or the warehouse; the api is asked after a pause in typing
   const search = useDebouncedValue((useWatch({ control: searchForm.control, name: 'search' }) || '').trim())
-  const [page, setPage] = usePageState([search])
+  const [page, setPage] = usePageState([search, status])
   // every page is cached: the page before stays visible while the next one loads
-  const { data, isPending } = useProformasQuery({ page, search })
+  const { data, isPending } = useProformasQuery({ page, search, customerId, status })
   const proformas = data?.items ?? NO_PROFORMAS
   const isLoad = !isPending
 
@@ -136,21 +142,8 @@ const SavedProformas = () => {
       : []),
   ]
 
-  return (
-    <DataSection
-      title={t('proforma:saved.title')}
-      subtitle={t('proforma:saved.subtitle')}
-      element={
-        <div className="mb-6 flex flex-wrap items-end gap-4">
-          <FormProvider {...searchForm}>
-            <div className="w-full sm:w-72">
-              <InputText name="search" label={t('g:search')} placeholder={t('proforma:saved.search')} />
-            </div>
-          </FormProvider>
-          <MainButton text={t('proforma:create')} variant="contained" size="medium" onClick={handleCreate} />
-        </div>
-      }
-    >
+  const table = (
+    <>
       {!isLoad ? (
         <TableSkeleton columns={[1, 1, 1, 1, 1, 0.3]} rows={8} />
       ) : (
@@ -175,6 +168,27 @@ const SavedProformas = () => {
           <ListPagination page={page} totalPages={data?.meta.totalPages ?? 1} onPageChange={setPage} />
         </>
       )}
+    </>
+  )
+
+  if (customerId) return table
+
+  return (
+    <DataSection
+      title={t('proforma:saved.title')}
+      subtitle={t('proforma:saved.subtitle')}
+      element={
+        <div className="mb-6 flex flex-wrap items-end gap-4">
+          <FormProvider {...searchForm}>
+            <div className="w-full sm:w-72">
+              <InputText name="search" label={t('g:search')} placeholder={t('proforma:saved.search')} />
+            </div>
+          </FormProvider>
+          <MainButton text={t('proforma:create')} variant="contained" size="medium" onClick={handleCreate} />
+        </div>
+      }
+    >
+      {table}
     </DataSection>
   )
 }

@@ -2,6 +2,8 @@ import { useMemo } from 'react'
 import CustomerApis from '@/src/api/customers'
 import { useApi } from '@/src/hooks/use-api'
 import { ICustomer, ICustomerOption, PageParams, Paginated } from '@/src/interfaces'
+import { ICustomerDrink } from '@/src/interfaces/customer'
+import { ProformaStatus } from '@/src/interfaces/proforma'
 
 type CustomerBody = {
   code: string
@@ -25,6 +27,18 @@ export const useCustomerService = () => {
       return data
     }
 
+    const getCustomer = async (customerId: number) => {
+      const { data } = await api.get<ICustomer>(CustomerApis.getCustomer(customerId))
+
+      return data
+    }
+
+    const getCustomerDrinks = async (customerId: number, status: ProformaStatus) => {
+      const { data } = await api.get<ICustomerDrink[]>(CustomerApis.getCustomerDrinks(customerId), { params: { status } })
+
+      return data
+    }
+
     const createCustomer = async (body: CustomerBody) => {
       const { data } = await api.post<ICustomer>(CustomerApis.createCustomer(), body)
 
@@ -41,6 +55,6 @@ export const useCustomerService = () => {
       await api.delete(CustomerApis.deleteCustomer(customerId))
     }
 
-    return { getCustomers, getCustomerOptions, createCustomer, updateCustomer, deleteCustomer }
+    return { getCustomers, getCustomer, getCustomerDrinks, getCustomerOptions, createCustomer, updateCustomer, deleteCustomer }
   }, [api])
 }

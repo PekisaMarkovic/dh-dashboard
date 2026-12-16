@@ -9,6 +9,8 @@ import NotificationBell from '@/src/layouts/partials/NotificationBell'
 export const TOP_MENU_SLOT_ID = 'top-menu-slot'
 
 type Props = {
+  // instead of the name of the page, e.g. the name of a customer
+  title?: string
   backButton?: {
     onClick: () => void
   }
@@ -16,7 +18,7 @@ type Props = {
   onMenuClick?: () => void
 }
 
-const TopMenu = ({ backButton, onMenuClick }: Props) => {
+const TopMenu = ({ title, backButton, onMenuClick }: Props) => {
   const { t } = useTranslation(['static'])
   const { pathname } = useLocation()
   const splited = pathname.split('/')
@@ -44,7 +46,7 @@ const TopMenu = ({ backButton, onMenuClick }: Props) => {
               )
             }
             variant="1"
-            text={t(`static:navigation.leftSidePage.${page.replace('/', '')}`)}
+            text={title ?? t(`static:navigation.leftSidePage.${page.replace('/', '')}`)}
           />
         )}
       </div>

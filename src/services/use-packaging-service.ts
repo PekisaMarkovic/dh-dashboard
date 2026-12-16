@@ -1,7 +1,7 @@
 import { useMemo } from 'react'
 import PackagingApis from '@/src/api/packaging'
 import { useApi } from '@/src/hooks/use-api'
-import { IPackaging, IPackagingBalance, IPackagingFilters, PageParams, Paginated } from '@/src/interfaces'
+import { IPackaging, IPackagingBalance, IPackagingBuyer, IPackagingFilters, PageParams, Paginated } from '@/src/interfaces'
 
 export type BalanceParams = PageParams & { customerName?: string; drinkId?: string; customerId?: number }
 
@@ -18,6 +18,12 @@ export const usePackagingService = () => {
     // what each customer has to bring back
     const getBalances = async (params: BalanceParams) => {
       const { data } = await api.get<Paginated<IPackagingBalance>>(PackagingApis.getBalances(), { params })
+
+      return data
+    }
+
+    const getBuyers = async (params: BalanceParams) => {
+      const { data } = await api.get<Paginated<IPackagingBuyer>>(PackagingApis.getBuyers(), { params })
 
       return data
     }
@@ -47,6 +53,6 @@ export const usePackagingService = () => {
       await api.post(PackagingApis.createReturn(), body)
     }
 
-    return { getPackaging, getBalances, getBalanceFilters, getOptions, createPackaging, deletePackaging, createReturn }
+    return { getPackaging, getBalances, getBalanceFilters, getBuyers, getOptions, createPackaging, deletePackaging, createReturn }
   }, [api])
 }

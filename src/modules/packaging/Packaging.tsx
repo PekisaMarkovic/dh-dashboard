@@ -9,6 +9,7 @@ import customToast from '@/src/components/core/toast/CustomToast'
 import Heading from '@/src/components/core/typography/Heading'
 import Paragraph from '@/src/components/core/typography/Paragraph'
 import { ConfirmModalData } from '@/src/components/modal/ConfirmModal'
+import PackagingBuyers from '@/src/components/packaging/PackagingBuyers'
 import PackagingRow from '@/src/components/packaging/PackagingRow'
 import TableSkeleton from '@/src/components/skeleton/TableSkeleton'
 import { ModalEnums } from '@/src/enum'
@@ -31,7 +32,7 @@ const Packaging = () => {
   const { isAdmin } = useRoles()
   const { deletePackaging } = usePackagingService()
   const { afterPackagingChange } = useRefreshData()
-  const [tab, setTab] = useState<'owed' | 'drinks'>('owed')
+  const [tab, setTab] = useState<'owed' | 'buyers' | 'drinks'>('owed')
   const filterForm = useForm()
   // picking the selected option again clears a select, which means: everyone / every drink
   const customerName: string | undefined = useWatch({ control: filterForm.control, name: 'buyer' })?.value || undefined
@@ -105,6 +106,7 @@ const Packaging = () => {
             onChange={setTab}
             tabs={[
               { id: 'owed', label: t('drink:packaging.owedTitle') },
+              { id: 'buyers', label: t('drink:packaging.buyersTitle') },
               { id: 'drinks', label: t('drink:packaging.typesTitle') },
             ]}
           />
@@ -157,6 +159,18 @@ const Packaging = () => {
           ) : (
             <Paragraph text={t('drink:packaging.nothingOwed')} size="sm" />
           )
+        ) : tab === 'buyers' ? (
+          <FormProvider {...filterForm}>
+            <div className="w-full sm:w-72 mb-6">
+              <SingleSelect
+                name="buyer"
+                label={t('drink:packaging.customer')}
+                placeholder={t('drink:packaging.allCustomers')}
+                options={buyerOptions}
+              />
+            </div>
+            <PackagingBuyers customerName={customerName} onReturn={returnOptions} />
+          </FormProvider>
         ) : packaging.isPending ? (
           <TableSkeleton columns={[2, 1]} rows={3} />
         ) : packaging.data?.items.length ? (

@@ -66,6 +66,7 @@
     "tabs": "Packaging",
     "allCustomers": "All customers",
     "allDrinks": "All drinks",
-    "noResults": "Nothing owed for this filter."
+    "noResults": "Nothing owed for this filter.",
+    "buyersTitle": "By customer"
   }
 }

@@ -64,6 +64,9 @@
     "drink": "Piće",
     "drinkPlh": "Izaberite piće",
     "code": "Šifra",
-    "tabs": "Ambalaža"
+    "tabs": "Ambalaža",
+    "allCustomers": "Svi kupci",
+    "allDrinks": "Sva pića",
+    "noResults": "Nema dugovanja za izabrani filter."
   }
 }

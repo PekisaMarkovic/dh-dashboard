@@ -35,6 +35,12 @@ export interface IPackaging {
   name: string
 }
 
+// the options of the filters of what is owed
+export interface IPackagingFilters {
+  buyers: string[]
+  drinks: { drinkId: number; name: string }[]
+}
+
 // what a customer has to bring back
 export interface IPackagingBalance {
   // null: the buyer is not a saved customer, then the proforma owes and the name is the typed one or "-"

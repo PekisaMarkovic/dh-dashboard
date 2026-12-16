@@ -91,7 +91,7 @@ const Customers = () => {
         )}
       </div>
 
-      <div className="bg-white rounded-sm border-1 border-light-grey-alt border-solid p-6">
+      <div className="bg-white rounded-sm border-1 border-light-grey-alt border-solid p-3 md:p-6">
         {!isLoad ? (
           <TableSkeleton columns={[2, 1, 1, 1]} rows={8} />
         ) : customers.length ? (

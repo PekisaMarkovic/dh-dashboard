@@ -52,7 +52,7 @@ const DefaultTableRowContainer = ({
 
   return (
     <div
-      className={`relative pl-3 md:pl-4 pr-10 py-2.5 md:py-0 grid grid-cols-2 gap-x-3 md:gap-x-0 ${columnsClassName ?? COLUMNS_FROM_TABLET[cols]} border-b-1 border-b-light-grey-alt border-solid last:border-b-0 ${isCentered ? 'md:items-center' : ''} ${open ? 'z-4' : 'z-2 hover:z-3'} ${onRowClick ? 'cursor-pointer hover:bg-light-grey-transparent' : ''} ${className}`}
+      className={`relative pl-3 md:pl-4 pr-10 py-2.5 md:py-0 grid grid-cols-2 gap-x-3 md:gap-x-0 ${columnsClassName ?? COLUMNS_FROM_TABLET[cols]} border-b-1 border-b-light-grey-alt border-solid last:border-b-0 max-md:border-1 max-md:border-solid max-md:border-light-grey-alt max-md:rounded-sm max-md:mb-3 max-md:last:mb-0 max-md:last:border-b-1 ${isCentered ? 'md:items-center' : ''} ${open ? 'z-4' : 'z-2 hover:z-3'} ${onRowClick ? 'cursor-pointer hover:bg-light-grey-transparent' : ''} ${className}`}
       onClick={onRowClick}
     >
       {children}

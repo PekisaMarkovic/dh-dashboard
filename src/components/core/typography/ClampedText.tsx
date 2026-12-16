@@ -26,7 +26,7 @@ const ClampedText = ({ text }: { text: string }) => {
 
   const content = (
     <div ref={ref}>
-      <Paragraph text={text} size="sm" color="black" className="truncate min-w-0" />
+      <Paragraph text={text} size="sm" color="black" className="break-words md:truncate min-w-0" />
     </div>
   )
 

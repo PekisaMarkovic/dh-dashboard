@@ -15,7 +15,7 @@ type Props = {
  * and every value has the name of its column above it.
  */
 const TableCell = ({ label, className = '', isDense = false, isTitle = false, children }: PropsWithChildren<Props>) => (
-  <div className={`${isDense ? 'py-0.5 md:py-0' : 'py-1.5 md:py-3'} min-w-0 ${className}`}>
+  <div className={`${isDense ? 'py-0.5 md:py-0' : 'py-1.5 md:py-3'} min-w-0 ${isTitle ? 'max-md:[&_p]:font-medium' : ''} ${className}`}>
     {label && !isTitle && <span className="md:hidden block mb-0.5 font-poppins text-xs text-grey">{label}</span>}
     {children}
   </div>

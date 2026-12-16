@@ -63,6 +63,9 @@
     "drink": "Drink",
     "drinkPlh": "Pick a drink",
     "code": "Code",
-    "tabs": "Packaging"
+    "tabs": "Packaging",
+    "allCustomers": "All customers",
+    "allDrinks": "All drinks",
+    "noResults": "Nothing owed for this filter."
   }
 }

@@ -1,7 +1,10 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
+import { FormProvider, useForm, useWatch } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 import MainButton from '@/src/components/core/buttons/MainButton'
 import TabBar from '@/src/components/core/navigation/TabBar'
+import ListPagination from '@/src/components/core/paggination/ListPagination'
+import SingleSelect from '@/src/components/core/select/SingleSelect'
 import customToast from '@/src/components/core/toast/CustomToast'
 import Heading from '@/src/components/core/typography/Heading'
 import Paragraph from '@/src/components/core/typography/Paragraph'
@@ -9,9 +12,10 @@ import { ConfirmModalData } from '@/src/components/modal/ConfirmModal'
 import PackagingRow from '@/src/components/packaging/PackagingRow'
 import TableSkeleton from '@/src/components/skeleton/TableSkeleton'
 import { ModalEnums } from '@/src/enum'
-import { usePackagingBalancesQuery, usePackagingQuery } from '@/src/hooks/queries/use-packaging-queries'
+import { usePackagingBalancesQuery, usePackagingFiltersQuery, usePackagingQuery } from '@/src/hooks/queries/use-packaging-queries'
 import { useRefreshData } from '@/src/hooks/queries/use-refresh-data'
 import { useErrorToast } from '@/src/hooks/use-error-toast'
+import { usePageState } from '@/src/hooks/use-page-state'
 import { useRoles } from '@/src/hooks/use-roles'
 import { CustomDropdown, IPackaging, IPackagingBalance } from '@/src/interfaces'
 import { usePackagingService } from '@/src/services/use-packaging-service'
@@ -28,8 +32,25 @@ const Packaging = () => {
   const { deletePackaging } = usePackagingService()
   const { afterPackagingChange } = useRefreshData()
   const [tab, setTab] = useState<'owed' | 'drinks'>('owed')
-  const balances = usePackagingBalancesQuery()
-  const packaging = usePackagingQuery()
+  const filterForm = useForm()
+  // picking the selected option again clears a select, which means: everyone / every drink
+  const customerName: string | undefined = useWatch({ control: filterForm.control, name: 'buyer' })?.value || undefined
+  const drinkId: string | undefined = useWatch({ control: filterForm.control, name: 'drink' })?.value || undefined
+  const [owedPage, setOwedPage] = usePageState([customerName, drinkId])
+  const [drinksPage, setDrinksPage] = usePageState()
+  const balances = usePackagingBalancesQuery({ page: owedPage, customerName, drinkId })
+  const packaging = usePackagingQuery({ page: drinksPage })
+  const filters = usePackagingFiltersQuery().data
+  const buyerOptions = (filters?.buyers ?? []).map((name) => ({ id: name, name, value: name }))
+  const drinkOptions = (filters?.drinks ?? []).map((d) => ({ id: String(d.drinkId), name: d.name, value: String(d.drinkId) }))
+  const owedPages = balances.data?.meta.totalPages ?? 1
+  const drinksPages = packaging.data?.meta.totalPages ?? 1
+
+  // the last row of the last page is gone (returned, removed), so that page does not exist any more
+  useEffect(() => {
+    if (!balances.isPlaceholderData && owedPage > Math.max(owedPages, 1)) setOwedPage(Math.max(owedPages, 1))
+    if (!packaging.isPlaceholderData && drinksPage > Math.max(drinksPages, 1)) setDrinksPage(Math.max(drinksPages, 1))
+  }, [owedPage, owedPages, drinksPage, drinksPages])
 
   const handleAdd = () => dispatch(openModal({ modal: ModalEnums.PACKAGING }))
 
@@ -91,14 +112,35 @@ const Packaging = () => {
         {isAdmin && <MainButton text={t('drink:packaging.add')} variant="contained" size="medium" onClick={handleAdd} />}
       </div>
 
-      <div className="bg-white rounded-sm border-1 border-light-grey-alt border-solid p-6">
+      <div className="bg-white rounded-sm border-1 border-light-grey-alt border-solid p-3 md:p-6">
         {tab === 'owed' ? (
           balances.isPending ? (
             <TableSkeleton columns={[1, 1, 1]} rows={5} />
-          ) : balances.data?.length ? (
+          ) : balances.data?.items.length || customerName || drinkId ? (
             <div>
+              <FormProvider {...filterForm}>
+                <div className="flex flex-wrap gap-4 mb-6">
+                  <div className="w-full sm:w-72">
+                    <SingleSelect
+                      name="buyer"
+                      label={t('drink:packaging.customer')}
+                      placeholder={t('drink:packaging.allCustomers')}
+                      options={buyerOptions}
+                    />
+                  </div>
+                  <div className="w-full sm:w-72">
+                    <SingleSelect
+                      name="drink"
+                      label={t('drink:packaging.drink')}
+                      placeholder={t('drink:packaging.allDrinks')}
+                      options={drinkOptions}
+                    />
+                  </div>
+                </div>
+              </FormProvider>
+
               {tableHeader([t('drink:packaging.customer'), t('drink:packaging.drink'), t('drink:packaging.owed')])}
-              {balances.data.map((balance) => (
+              {balances.data?.items.map((balance) => (
                 <PackagingRow
                   key={`${balance.customerId}-${balance.proformaId}-${balance.drinkId}`}
                   cells={[
@@ -109,16 +151,18 @@ const Packaging = () => {
                   dropdownOptions={returnOptions(balance)}
                 />
               ))}
+              {!balances.data?.items.length && <Paragraph text={t('drink:packaging.noResults')} size="sm" className="mt-3" />}
+              <ListPagination page={owedPage} totalPages={owedPages} onPageChange={setOwedPage} />
             </div>
           ) : (
             <Paragraph text={t('drink:packaging.nothingOwed')} size="sm" />
           )
         ) : packaging.isPending ? (
           <TableSkeleton columns={[2, 1]} rows={3} />
-        ) : packaging.data?.length ? (
+        ) : packaging.data?.items.length ? (
           <div>
             {tableHeader([t('drink:packaging.drink'), t('drink:packaging.code')])}
-            {packaging.data.map((item) => (
+            {packaging.data.items.map((item) => (
               <PackagingRow
                 key={item.drinkId}
                 cells={[
@@ -128,6 +172,7 @@ const Packaging = () => {
                 dropdownOptions={typeOptions(item)}
               />
             ))}
+            <ListPagination page={drinksPage} totalPages={drinksPages} onPageChange={setDrinksPage} />
           </div>
         ) : (
           <Paragraph text={t('drink:packaging.empty')} size="sm" />

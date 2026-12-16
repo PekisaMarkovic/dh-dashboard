@@ -33,7 +33,7 @@ const CustomerDrinks = ({ drinks, isPending }: Props) => {
 
       {drinks.map((drink) => (
         <DefaultTableRowContainer key={`${drink.drinkId}-${drink.name}`} cols={3}>
-          <TableCell isTitle label={labels[0]}>
+          <TableCell isTitle label={labels[0]} className="col-span-2 md:col-span-1">
             <ClampedText text={drink.name} />
           </TableCell>
           <TableCell label={labels[1]}>

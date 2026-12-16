@@ -12,7 +12,7 @@ type Props = {
 const PackagingRow = ({ cells, dropdownOptions }: Props) => (
   <DefaultTableRowContainer cols={3} dropdownOptions={dropdownOptions}>
     {cells.map((cell, index) => (
-      <TableCell key={cell.label} isTitle={!index} label={cell.label}>
+      <TableCell key={cell.label} isTitle={!index} label={cell.label} className={index ? '' : 'col-span-2 md:col-span-1'}>
         <ClampedText text={cell.text} />
       </TableCell>
     ))}

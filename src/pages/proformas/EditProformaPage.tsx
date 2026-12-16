@@ -11,7 +11,8 @@ const EditProformaPage = () => {
 
   return (
     <GeneralLayout isBottomHidden backButton={{ onClick: handleBack }}>
-      <div className="h-full pb-6">
+      {/* the page is as high as the screen: only the middle of the card scrolls */}
+      <div className="h-full pb-3">
         <CreateProforma proformaId={Number(proformaId)} />
       </div>
     </GeneralLayout>

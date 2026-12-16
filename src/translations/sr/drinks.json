@@ -63,6 +63,7 @@
     "deleteConfirm": "Ukloniti ambalažu za „{{name}}“? Piće ostaje, a ono što kupci već duguju se i dalje vodi.",
     "drink": "Piće",
     "drinkPlh": "Izaberite piće",
-    "code": "Šifra"
+    "code": "Šifra",
+    "tabs": "Ambalaža"
   }
 }

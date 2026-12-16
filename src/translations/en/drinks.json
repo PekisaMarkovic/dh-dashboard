@@ -62,6 +62,7 @@
     "deleteConfirm": "Remove the packaging of “{{name}}”? The drink stays, and what customers already owe is still tracked.",
     "drink": "Drink",
     "drinkPlh": "Pick a drink",
-    "code": "Code"
+    "code": "Code",
+    "tabs": "Packaging"
   }
 }

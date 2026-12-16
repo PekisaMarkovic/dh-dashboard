@@ -17,7 +17,7 @@
   "table": {
     "name": "Piće",
     "inStock": "Na stanju",
-    "unitPrice": "Cena po komadu bez PDV",
+    "unitPrice": "Cena bez PDV",
     "quantity": "Količina",
     "lineTotal": "Ukupno bez PDV",
     "discount": "Rabat"

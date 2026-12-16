@@ -1,5 +1,7 @@
+import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import MainButton from '@/src/components/core/buttons/MainButton'
+import TabBar from '@/src/components/core/navigation/TabBar'
 import customToast from '@/src/components/core/toast/CustomToast'
 import Heading from '@/src/components/core/typography/Heading'
 import Paragraph from '@/src/components/core/typography/Paragraph'
@@ -24,6 +26,7 @@ const Packaging = () => {
   const { isAdmin } = useRoles()
   const { deletePackaging } = usePackagingService()
   const { afterPackagingChange } = useRefreshData()
+  const [tab, setTab] = useState<'owed' | 'drinks'>('owed')
   const balances = usePackagingBalancesQuery()
   const packaging = usePackagingQuery()
 
@@ -72,36 +75,44 @@ const Packaging = () => {
 
   return (
     <div className="pb-8 flex flex-col gap-y-4">
-      <Heading text={t('drink:packaging.owedTitle')} variant="2" size="base" color="grey" />
-      <div className="bg-white rounded-sm border-1 border-light-grey-alt border-solid p-6">
-        {balances.isPending ? (
-          <TableSkeleton columns={[1, 1, 1]} rows={5} />
-        ) : balances.data?.length ? (
-          <div>
-            {tableHeader([t('drink:packaging.customer'), t('drink:packaging.drink'), t('drink:packaging.owed')])}
-            {balances.data.map((balance) => (
-              <PackagingRow
-                key={`${balance.customerId}-${balance.drinkId}`}
-                cells={[
-                  { label: t('drink:packaging.customer'), text: balance.customerName },
-                  { label: t('drink:packaging.drink'), text: balance.drinkName },
-                  { label: t('drink:packaging.owed'), text: String(balance.quantity) },
-                ]}
-                dropdownOptions={returnOptions(balance)}
-              />
-            ))}
-          </div>
-        ) : (
-          <Paragraph text={t('drink:packaging.nothingOwed')} size="sm" />
-        )}
-      </div>
-
-      <div className="flex flex-wrap items-center justify-between gap-4 mt-4">
-        <Heading text={t('drink:packaging.typesTitle')} variant="2" size="base" color="grey" />
+      <div className="flex flex-wrap items-end justify-between gap-4">
+        <div className="min-w-0">
+          <TabBar
+            label={t('drink:packaging.tabs')}
+            active={tab}
+            onChange={setTab}
+            tabs={[
+              { id: 'owed', label: t('drink:packaging.owedTitle') },
+              { id: 'drinks', label: t('drink:packaging.typesTitle') },
+            ]}
+          />
+        </div>
         {isAdmin && <MainButton text={t('drink:packaging.add')} variant="contained" size="medium" onClick={handleAdd} />}
       </div>
+
       <div className="bg-white rounded-sm border-1 border-light-grey-alt border-solid p-6">
-        {packaging.isPending ? (
+        {tab === 'owed' ? (
+          balances.isPending ? (
+            <TableSkeleton columns={[1, 1, 1]} rows={5} />
+          ) : balances.data?.length ? (
+            <div>
+              {tableHeader([t('drink:packaging.customer'), t('drink:packaging.drink'), t('drink:packaging.owed')])}
+              {balances.data.map((balance) => (
+                <PackagingRow
+                  key={`${balance.customerId}-${balance.drinkId}`}
+                  cells={[
+                    { label: t('drink:packaging.customer'), text: balance.customerName },
+                    { label: t('drink:packaging.drink'), text: balance.drinkName },
+                    { label: t('drink:packaging.owed'), text: String(balance.quantity) },
+                  ]}
+                  dropdownOptions={returnOptions(balance)}
+                />
+              ))}
+            </div>
+          ) : (
+            <Paragraph text={t('drink:packaging.nothingOwed')} size="sm" />
+          )
+        ) : packaging.isPending ? (
           <TableSkeleton columns={[2, 1]} rows={3} />
         ) : packaging.data?.length ? (
           <div>

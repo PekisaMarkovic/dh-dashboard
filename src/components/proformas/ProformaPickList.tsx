@@ -20,7 +20,7 @@ const ProformaPickList = ({ drinks, quantities, priceOf, lineCentsOf, onQuantity
   return (
     <div>
       <div className="hidden md:block sticky top-0 z-2 bg-white border-b-1 border-b-light-grey-alt border-solid px-2 pb-3">
-        <div className="grid grid-cols-[minmax(0,1fr)_110px_110px_150px_110px] gap-x-4">
+        <div className="grid grid-cols-[minmax(0,1fr)_110px_130px_150px_140px] gap-x-4">
           <div>
             <Heading text={t('proforma:table.name')} variant="2" size="sm" color="grey" weight="medium" />
           </div>

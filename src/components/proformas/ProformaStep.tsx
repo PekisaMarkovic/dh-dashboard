@@ -23,7 +23,9 @@ const ProformaStep = ({ number, label, isDone, isCurrent, hasNext }: Props) => {
       >
         {isDone ? '✓' : number}
       </span>
-      <span className={`font-poppins text-sm ${isCurrent ? 'text-black font-medium whitespace-nowrap' : 'text-dark-grey'}`}>{t(label)}</span>
+      <span className={`hidden sm:inline font-poppins text-sm ${isCurrent ? 'text-black font-medium whitespace-nowrap' : 'text-dark-grey'}`}>
+        {t(label)}
+      </span>
       {hasNext && <span className={`h-px flex-1 ${isDone ? 'bg-green' : 'bg-light-grey-alt'}`} />}
     </li>
   )

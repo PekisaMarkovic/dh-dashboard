@@ -5,6 +5,9 @@ import { TOP_MENU_LINKS_FOR_TRANSLATIONS } from '@/src/constatns/navigation'
 import GeneralIcons from '@/src/icons/general'
 import NotificationBell from '@/src/layouts/partials/NotificationBell'
 
+// a page can put its own content here, e.g. the steps of a proforma (with a portal)
+export const TOP_MENU_SLOT_ID = 'top-menu-slot'
+
 type Props = {
   backButton?: {
     onClick: () => void
@@ -45,6 +48,7 @@ const TopMenu = ({ backButton, onMenuClick }: Props) => {
           />
         )}
       </div>
+      <div id={TOP_MENU_SLOT_ID} className="flex-1 min-w-0 md:px-6" />
       <div className="ml-auto shrink-0">
         <NotificationBell />
       </div>

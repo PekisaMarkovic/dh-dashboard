@@ -24,7 +24,7 @@ const ProformaPickRow = ({ drink, price, quantity, lineCents, onQuantityChange }
 
   return (
     <div
-      className={`grid grid-cols-2 gap-x-3 gap-y-2 md:grid-cols-[minmax(0,1fr)_110px_110px_150px_110px] md:gap-x-4 items-center px-2 py-3 md:py-2 border-b-1 border-b-light-grey-alt border-solid last:border-b-0 ${STOCK_ROW_CLASS[level]}`}
+      className={`grid grid-cols-2 gap-x-3 gap-y-2 md:grid-cols-[minmax(0,1fr)_110px_130px_150px_140px] md:gap-x-4 items-center px-2 py-3 md:py-1 border-b-1 border-b-light-grey-alt border-solid last:border-b-0 ${STOCK_ROW_CLASS[level]}`}
     >
       <TableCell isDense className="col-span-2 md:col-span-1">
         <div className="flex items-center gap-x-3">

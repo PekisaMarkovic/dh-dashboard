@@ -10,8 +10,8 @@ const CreateProformaPage = () => {
 
   return (
     <GeneralLayout isBottomHidden backButton={{ onClick: handleBack }}>
-      {/* the page is as high as the screen: the top and the bottom stay, only the middle of the card scrolls */}
-      <div className="h-full pb-6">
+      {/* the page is as high as the screen: only the middle of the card scrolls */}
+      <div className="h-full pb-3">
         <CreateProforma />
       </div>
     </GeneralLayout>

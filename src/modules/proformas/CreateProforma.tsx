@@ -1,9 +1,11 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
+import { createPortal } from 'react-dom'
 import { FormProvider, useForm, useWatch } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 import { useNavigate } from 'react-router-dom'
 import Skeleton from '@/src/components/skeleton/Skeleton'
 import TableSkeleton from '@/src/components/skeleton/TableSkeleton'
+import DrinkImage from '@/src/components/drinks/DrinkImage'
 import MainButton from '@/src/components/core/buttons/MainButton'
 import SingleSelect from '@/src/components/core/select/SingleSelect'
 import customToast from '@/src/components/core/toast/CustomToast'
@@ -16,6 +18,7 @@ import InputText from '@/src/components/core/input/InputText'
 import Heading from '@/src/components/core/typography/Heading'
 import Paragraph from '@/src/components/core/typography/Paragraph'
 import { ROUTE_NAMES } from '@/src/constatns/routes'
+import { TOP_MENU_SLOT_ID } from '@/src/layouts/partials/TopMenu'
 import { ModalEnums } from '@/src/enum'
 import { useCustomerOptionsQuery } from '@/src/hooks/queries/use-customer-queries'
 import { useDrinksQuery } from '@/src/hooks/queries/use-drink-queries'
@@ -37,6 +40,8 @@ import { lineCents, vatCents } from '@/src/utils/money'
 const NO_WAREHOUSES: IWarehouse[] = []
 const NO_CUSTOMERS: ICustomerOption[] = []
 const NO_DRINKS: IDrink[] = []
+// the list takes the whole height of the screen and scrolls, so a page holds more than the usual 10
+const DRINKS_PER_PAGE = 30
 
 type Quantities = Record<number, number>
 
@@ -96,6 +101,10 @@ const CreateProforma = ({ proformaId }: Props) => {
   const proformaQuery = useProformaQuery(proformaId)
   const proforma = proformaQuery.data
   const isFilled = useRef(false)
+  // the top bar is drawn in the same pass, so its slot is there only after the first one
+  const [headerSlot, setHeaderSlot] = useState<HTMLElement | null>(null)
+
+  useEffect(() => setHeaderSlot(document.getElementById(TOP_MENU_SLOT_ID)), [])
 
   useEffect(() => {
     if (!isEdit || isFilled.current || !proforma || !warehouses.length) return
@@ -150,7 +159,7 @@ const CreateProforma = ({ proformaId }: Props) => {
 
   // one page of the drinks of the warehouse in use (every page and search is cached; 30 seconds fresh because the stock changes often)
   const [pickPageNo, setPickPageNo] = usePageState([search, warehouseId])
-  const drinksQuery = useDrinksQuery({ page: pickPageNo, search, warehouseId }, !!warehouseId)
+  const drinksQuery = useDrinksQuery({ page: pickPageNo, limit: DRINKS_PER_PAGE, search, warehouseId }, !!warehouseId)
   // while another warehouse loads, the previous page stays in the query, but its drinks must not be shown
   const isOtherWarehouse = !!drinksQuery.data?.items.some((d) => d.warehouseId !== warehouseId)
   const drinks = (!isOtherWarehouse && drinksQuery.data?.items) || NO_DRINKS
@@ -198,7 +207,7 @@ const CreateProforma = ({ proformaId }: Props) => {
   // the search filters the added drinks too, the totals and the save always use all of them
   const needle = search.toLocaleLowerCase()
   const shown = needle ? added.filter((d) => `${d.name} ${d.code}`.toLocaleLowerCase().includes(needle)) : added
-  const linesPage = usePagedList(shown)
+  const linesPage = usePagedList(shown, [], DRINKS_PER_PAGE)
   const drafted = byIds(draft)
   const draftCents = drafted.reduce((sum, d) => sum + lineTotalCents(d, draft[d.drinkId] || 0), 0)
   const draftVatCents = drafted.reduce((sum, d) => sum + vatCents(lineTotalCents(d, draft[d.drinkId] || 0)), 0)
@@ -378,24 +387,27 @@ const CreateProforma = ({ proformaId }: Props) => {
   return (
     <FormProvider {...methods}>
       {/* three parts: the top and the bottom are always there, only the middle scrolls */}
-      <div className="flex flex-col md:h-full mb-6 md:mb-0 bg-white rounded-sm border-1 border-light-grey-alt border-solid p-4 md:p-6">
+      <div className="flex flex-col md:h-full mb-6 md:mb-0 bg-white rounded-sm border-1 border-light-grey-alt border-solid p-4">
         <div className="shrink-0">
-          <ProformaSteps step={isPick ? 1 : 2} />
-          <Heading
-            text={isPick ? t('proforma:pick.title') : isEdit ? t('proforma:edit.title') : t('proforma:createModal.title')}
-            variant="2"
-            size="base"
-            color="black"
-          />
-          <Paragraph
-            text={isPick ? t('proforma:pick.subtitle') : isEdit ? t('proforma:edit.subtitle') : t('proforma:createModal.subtitle')}
-            size="sm"
-            color="grey"
-            className="mt-1"
-          />
+          {headerSlot && createPortal(<ProformaSteps step={isPick ? 1 : 2} />, headerSlot)}
+          {/* on a bigger screen the steps say enough, the height goes to the drinks */}
+          <div className="md:hidden mb-4">
+            <Heading
+              text={isPick ? t('proforma:pick.title') : isEdit ? t('proforma:edit.title') : t('proforma:createModal.title')}
+              variant="2"
+              size="base"
+              color="black"
+            />
+            <Paragraph
+              text={isPick ? t('proforma:pick.subtitle') : isEdit ? t('proforma:edit.subtitle') : t('proforma:createModal.subtitle')}
+              size="sm"
+              color="grey"
+              className="mt-1"
+            />
+          </div>
 
           {/* the same filters on both steps: search, warehouse, customer */}
-          <div className="flex flex-wrap items-start gap-4 mt-6">
+          <div className="flex flex-wrap items-start gap-4">
             {(!isPick || drinks.length > 0 || search !== '') && (
               <div className="w-full sm:w-60">
                 <InputText name="search" label={t('g:search')} placeholder={t('drink:search')} />
@@ -424,18 +436,17 @@ const CreateProforma = ({ proformaId }: Props) => {
           </div>
         </div>
 
-        <div className="md:flex-1 md:min-h-0 md:overflow-y-auto mt-4">
+        {/* the key: another page starts from the top */}
+        <div key={isPick ? `pick-${pickPageNo}` : `review-${linesPage.page}`} className="md:flex-1 md:min-h-0 md:overflow-y-auto mt-3">
           {isPick && !drinksLoad ? (
             <TableSkeleton columns={[2, 1, 1, 1.4, 1]} rows={6} />
           ) : isPick ? (
             drinksLoad && !drinks.length && !search ? (
-              <div className="pt-2">
+              // in the middle of the empty card, so the eye goes to the button
+              <div className="h-full flex flex-col items-center justify-center gap-y-4 py-10 text-center">
+                <DrinkImage size="lg" alt="" />
                 <Paragraph text={isAdmin ? t('proforma:noDrinks') : t('proforma:noDrinksUser')} size="sm" color="grey" />
-                {isAdmin && (
-                  <div className="mt-4">
-                    <MainButton text={t('proforma:addDrinks')} variant="contained" size="medium" onClick={handleAddDrink} />
-                  </div>
-                )}
+                {isAdmin && <MainButton text={t('proforma:addDrinks')} variant="contained" size="medium" onClick={handleAddDrink} />}
               </div>
             ) : (
               <ProformaPickList
@@ -467,19 +478,19 @@ const CreateProforma = ({ proformaId }: Props) => {
           )}
         </div>
 
-        <div className="shrink-0 border-t-1 border-t-light-grey-alt border-solid">
-          {isPick ? (
-            <ListPagination page={pickPageNo} totalPages={pickTotalPages} onPageChange={setPickPageNo} />
-          ) : (
-            <ListPagination page={linesPage.page} totalPages={linesPage.totalPages} onPageChange={linesPage.setPage} />
-          )}
-
-          {/* the amounts on the far right; buttons in their own row */}
-          <div className="px-2 pt-4">
-            <ProformaTotals grossCents={isPick ? draftCents : totalCents} vatCents={isPick ? draftVatCents : totalVatCents} />
+        <div className="shrink-0 flex flex-wrap items-center justify-end gap-x-8 gap-y-3 pt-3 border-t-1 border-t-light-grey-alt border-solid">
+          {/* the pages keep to the left */}
+          <div className="mr-auto [&>div]:pt-0">
+            {isPick ? (
+              <ListPagination page={pickPageNo} totalPages={pickTotalPages} onPageChange={setPickPageNo} />
+            ) : (
+              <ListPagination page={linesPage.page} totalPages={linesPage.totalPages} onPageChange={linesPage.setPage} />
+            )}
           </div>
 
-          <div className="flex justify-end gap-x-4 pt-4">
+          <ProformaTotals grossCents={isPick ? draftCents : totalCents} vatCents={isPick ? draftVatCents : totalVatCents} />
+
+          <div className="flex justify-end gap-x-4">
             {isPick ? (
               <>
                 <MainButton text={t('g:button.cancel')} variant="alternative" size="medium" onClick={close} />

@@ -17,9 +17,9 @@
   "table": {
     "name": "Drink",
     "inStock": "In stock",
-    "unitPrice": "Price per unit (excl. VAT)",
+    "unitPrice": "Price excl. VAT",
     "quantity": "Quantity",
-    "lineTotal": "Total (excl. VAT)",
+    "lineTotal": "Total excl. VAT",
     "discount": "Discount"
   },
   "outOfStock": "Out of stock",

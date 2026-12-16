@@ -25,7 +25,7 @@ const TabItem = <T extends string>({ tab, isActive, onSelect }: TabItemProps<T>)
  * On a narrow screen the tabs scroll sideways.
  */
 const TabBar = <T extends string>({ tabs, active, onChange, label }: Props<T>) => (
-  <div role="tablist" aria-label={label} className="flex gap-x-1 overflow-x-auto border-b-1 border-b-light-grey-alt border-solid">
+  <div role="tablist" aria-label={label} className="flex gap-x-1 overflow-x-auto overflow-y-hidden border-b-1 border-b-light-grey-alt border-solid">
     {tabs.map((tab) => (
       <TabItem key={tab.id} tab={tab} isActive={tab.id === active} onSelect={onChange} />
     ))}

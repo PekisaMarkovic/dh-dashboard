@@ -11,7 +11,8 @@
       "proformas": "Proforma",
       "website": "Website",
       "categories": "Categories",
-      "orders": "Orders"
+      "orders": "Orders",
+      "packaging": "Packaging"
     },
     "leftSidePage": {
       "title": "navigation",
@@ -25,7 +26,8 @@
       "purchase-import": "Import goods",
       "categories": "Categories",
       "orders": "Orders",
-      "home": "Home"
+      "home": "Home",
+      "packaging": "Packaging"
     }
   },
   "welcome": "Welcome, {{name}}."

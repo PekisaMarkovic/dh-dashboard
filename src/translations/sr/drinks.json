@@ -47,5 +47,22 @@
     "deleteConfirm_one": "Obrisati kategoriju „{{name}}“? {{count}} piće ostaje, samo više nije u ovoj kategoriji.",
     "deleteConfirm_few": "Obrisati kategoriju „{{name}}“? {{count}} pića ostaju, samo više nisu u ovoj kategoriji.",
     "deleteConfirm_other": "Obrisati kategoriju „{{name}}“? Pića ({{count}}) ostaju, samo više nisu u ovoj kategoriji."
+  },
+  "packaging": {
+    "owedTitle": "Ko šta duguje",
+    "typesTitle": "Pića sa povratnom ambalažom",
+    "add": "Dodaj ambalažu",
+    "addTitle": "Dodaj ambalažu",
+    "customer": "Kupac",
+    "owed": "Za vratiti",
+    "nothingOwed": "Niko ne duguje ambalažu.",
+    "empty": "Još nijedno piće nema povratnu ambalažu.",
+    "return": "Evidentiraj vraćanje",
+    "returned": "Vraćeno komada",
+    "deleteTitle": "Uklanjanje ambalaže",
+    "deleteConfirm": "Ukloniti ambalažu za „{{name}}“? Piće ostaje, a ono što kupci već duguju se i dalje vodi.",
+    "drink": "Piće",
+    "drinkPlh": "Izaberite piće",
+    "code": "Šifra"
   }
 }

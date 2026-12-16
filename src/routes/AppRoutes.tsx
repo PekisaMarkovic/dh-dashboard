@@ -3,6 +3,7 @@ import { Route, Routes as Switch } from 'react-router-dom'
 import { ROUTE_NAMES } from '@/src/constatns/routes'
 import { RoleEnums } from '@/src/enum'
 import WarehousesPage from '@/src/pages/warehouses/WarehousesPage'
+import PackagingPage from '@/src/pages/packaging/PackagingPage'
 import PurchaseImportPage from '@/src/pages/purchase-import/PurchaseImportPage'
 import DrinksPage from '@/src/pages/drinks/DrinksPage'
 import CategoriesPage from '@/src/pages/categories/CategoriesPage'
@@ -82,6 +83,15 @@ const AppRoutes = () => {
       element: (
         <ProtectedRoute allowedRoles={ALL_ROLES}>
           <CategoriesPage />
+        </ProtectedRoute>
+      ),
+    },
+
+    {
+      path: ROUTE_NAMES.packaging,
+      element: (
+        <ProtectedRoute allowedRoles={ALL_ROLES}>
+          <PackagingPage />
         </ProtectedRoute>
       ),
     },

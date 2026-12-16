@@ -11,7 +11,8 @@
       "proformas": "Predračun",
       "website": "Web sajt",
       "categories": "Kategorije",
-      "orders": "Porudžbine"
+      "orders": "Porudžbine",
+      "packaging": "Ambalaža"
     },
     "leftSidePage": {
       "title": "navigacija",
@@ -25,7 +26,8 @@
       "purchase-import": "Uvoz robe",
       "categories": "Kategorije",
       "orders": "Porudžbine",
-      "home": "Početna"
+      "home": "Početna",
+      "packaging": "Ambalaža"
     }
   },
   "welcome": "Dobrodošli, {{name}}."

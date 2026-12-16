@@ -1,6 +1,7 @@
 import WarehouseIcon from '@/src/icons/navigation/WarehouseIcon'
 import DrinkIcon from '@/src/icons/navigation/DrinkIcon'
 import CategoryIcon from '@/src/icons/navigation/CategoryIcon'
+import PackagingIcon from '@/src/icons/navigation/PackagingIcon'
 import OrderIcon from '@/src/icons/navigation/OrderIcon'
 import ProformaIcon from '@/src/icons/navigation/ProformaIcon'
 import CompanyIcon from '@/src/icons/navigation/CompanyIcon'
@@ -9,7 +10,18 @@ import CustomerIcon from '@/src/icons/navigation/CustomerIcon'
 import WebsiteIcon from '@/src/icons/navigation/WebsiteIcon'
 import HomeIcon from '@/src/icons/navigation/HomeIcon'
 
-export type NavigationIconType = 'Warehouse' | 'Drink' | 'Category' | 'Order' | 'Customer' | 'Proforma' | 'Company' | 'Import' | 'Website' | 'Home'
+export type NavigationIconType =
+  | 'Warehouse'
+  | 'Drink'
+  | 'Category'
+  | 'Packaging'
+  | 'Order'
+  | 'Customer'
+  | 'Proforma'
+  | 'Company'
+  | 'Import'
+  | 'Website'
+  | 'Home'
 
 interface Props extends React.SVGProps<SVGSVGElement> {
   type: NavigationIconType
@@ -23,6 +35,8 @@ const NavigationIcons = ({ type, ...rest }: Props) => {
       return <DrinkIcon {...rest} />
     case 'Category':
       return <CategoryIcon {...rest} />
+    case 'Packaging':
+      return <PackagingIcon {...rest} />
     case 'Order':
       return <OrderIcon {...rest} />
     case 'Customer':

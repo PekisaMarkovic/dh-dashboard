@@ -18,6 +18,7 @@ export const LEFT_SIDE_MENU_LINKS: IMenuLink[] = [
   { text: 'proformas', icon: 'Proforma', link: ROUTE_NAMES.proformas },
   { text: 'orders', icon: 'Order', link: ROUTE_NAMES.orders, requiresOrdering: true },
   { text: 'drinks', icon: 'Drink', link: ROUTE_NAMES.drinks },
+  { text: 'packaging', icon: 'Packaging', link: ROUTE_NAMES.packaging },
   { text: 'categories', icon: 'Category', link: ROUTE_NAMES.categories },
   { text: 'purchaseImport', icon: 'Import', link: ROUTE_NAMES.purchaseImport, adminOnly: true },
   { text: 'customers', icon: 'Customer', link: ROUTE_NAMES.customers },

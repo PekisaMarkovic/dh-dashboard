@@ -28,6 +28,22 @@ export interface ICategory {
   drinksCount?: number
 }
 
+// a drink with returnable packaging, or one that can get it
+export interface IPackaging {
+  drinkId: number
+  code: string
+  name: string
+}
+
+// what a customer has to bring back
+export interface IPackagingBalance {
+  customerId: number
+  customerName: string
+  drinkId: number
+  drinkName: string
+  quantity: number
+}
+
 export interface IImage {
   imageId: number
   // public address of the file

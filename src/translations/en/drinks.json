@@ -46,5 +46,22 @@
     "deleteTitle": "Delete category",
     "deleteConfirm_one": "Delete the category “{{name}}”? {{count}} drink stays, it is only no longer in this category.",
     "deleteConfirm_other": "Delete the category “{{name}}”? The drinks ({{count}}) stay, they are only no longer in this category."
+  },
+  "packaging": {
+    "owedTitle": "Who owes what",
+    "typesTitle": "Drinks with returnable packaging",
+    "add": "Add packaging",
+    "addTitle": "Add packaging",
+    "customer": "Customer",
+    "owed": "To bring back",
+    "nothingOwed": "Nobody owes any packaging.",
+    "empty": "No drink has returnable packaging yet.",
+    "return": "Record a return",
+    "returned": "Pieces brought back",
+    "deleteTitle": "Remove packaging",
+    "deleteConfirm": "Remove the packaging of “{{name}}”? The drink stays, and what customers already owe is still tracked.",
+    "drink": "Drink",
+    "drinkPlh": "Pick a drink",
+    "code": "Code"
   }
 }

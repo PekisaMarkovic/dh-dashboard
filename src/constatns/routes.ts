@@ -4,6 +4,7 @@ export const ROUTE_NAMES = {
   warehouses: '/warehouses',
   drinks: '/drinks',
   categories: '/categories',
+  packaging: '/packaging',
   purchaseImport: '/purchase-import',
   customers: '/customers',
   proformas: '/proformas',

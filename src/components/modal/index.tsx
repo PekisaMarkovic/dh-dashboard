@@ -11,6 +11,8 @@ import CancelOrderModal from '@/src/components/modal/orders/CancelOrderModal'
 import PurchaseImportModal from '@/src/components/modal/purchase-import/PurchaseImportModal'
 import DrinkModal from '@/src/components/modal/drinks/DrinkModal'
 import CategoryModal from '@/src/components/modal/categories/CategoryModal'
+import PackagingModal from '@/src/components/modal/packaging/PackagingModal'
+import PackagingReturnModal from '@/src/components/modal/packaging/PackagingReturnModal'
 import CustomerModal from '@/src/components/modal/customers/CustomerModal'
 import CompanyModal from '@/src/components/modal/company/CompanyModal'
 
@@ -31,6 +33,12 @@ const MainModal = ({ variant }: Props) => {
 
       case ModalEnums.CATEGORY:
         return <CategoryModal />
+
+      case ModalEnums.PACKAGING:
+        return <PackagingModal />
+
+      case ModalEnums.PACKAGING_RETURN:
+        return <PackagingReturnModal />
 
       case ModalEnums.COMPANY:
         return <CompanyModal />

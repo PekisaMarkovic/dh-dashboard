@@ -199,7 +199,8 @@ const CreateProforma = ({ proformaId }: Props) => {
     Object.keys(quantities)
       .map((id) => known[Number(id)])
       .filter((d): d is IDrink => !!d && (quantities[d.drinkId] || 0) > 0)
-      .sort((a, b) => a.name.localeCompare(b.name))
+      // newest first, the same as the list they are picked from (a bigger id is a newer drink)
+      .sort((a, b) => b.drinkId - a.drinkId)
 
   const added = byIds(lines)
   const totalCents = added.reduce((sum, d) => sum + lineTotalCents(d, lines[d.drinkId]), 0)

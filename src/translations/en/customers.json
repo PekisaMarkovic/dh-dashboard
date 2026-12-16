@@ -32,6 +32,8 @@
     "drink": "Drink",
     "quantity": "Quantity",
     "amount": "Amount (with VAT)",
-    "noDrinks": "No drinks for the selected status."
+    "noDrinks": "No drinks for the selected status.",
+    "packaging": "Packaging",
+    "noPackaging": "The customer owes no packaging."
   }
 }

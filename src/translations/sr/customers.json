@@ -32,6 +32,8 @@
     "drink": "Piće",
     "quantity": "Količina",
     "amount": "Iznos (sa PDV)",
-    "noDrinks": "Nema pića za izabrani status."
+    "noDrinks": "Nema pića za izabrani status.",
+    "packaging": "Ambalaža",
+    "noPackaging": "Kupac ne duguje ambalažu."
   }
 }

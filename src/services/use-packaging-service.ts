@@ -3,7 +3,7 @@ import PackagingApis from '@/src/api/packaging'
 import { useApi } from '@/src/hooks/use-api'
 import { IPackaging, IPackagingBalance, IPackagingFilters, PageParams, Paginated } from '@/src/interfaces'
 
-export type BalanceParams = PageParams & { customerName?: string; drinkId?: string }
+export type BalanceParams = PageParams & { customerName?: string; drinkId?: string; customerId?: number }
 
 export const usePackagingService = () => {
   const api = useApi()

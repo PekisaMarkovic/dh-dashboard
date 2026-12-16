@@ -40,12 +40,14 @@ const TopMenu = ({ title, backButton, onMenuClick }: Props) => {
           <Heading
             leftIcon={
               backButton && (
-                <p onClick={backButton.onClick} className="rounded-full border-1 border-lighy-grey border-solid p-3 cursor-pointer">
+                <p onClick={backButton.onClick} className="shrink-0 rounded-full border-1 border-lighy-grey border-solid p-3 cursor-pointer">
                   <GeneralIcons type="ArrowBack" />
                 </p>
               )
             }
             variant="1"
+            isTruncated
+            className="min-w-0"
             text={title ?? t(`static:navigation.leftSidePage.${page.replace('/', '')}`)}
           />
         )}

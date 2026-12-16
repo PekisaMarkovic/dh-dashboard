@@ -1,4 +1,4 @@
-import Paragraph from '@/src/components/core/typography/Paragraph'
+import ClampedText from '@/src/components/core/typography/ClampedText'
 import DefaultTableRowContainer from '@/src/components/table/DefaultTableRowContainer'
 import TableCell from '@/src/components/table/TableCell'
 import { CustomDropdown } from '@/src/interfaces'
@@ -13,7 +13,7 @@ const PackagingRow = ({ cells, dropdownOptions }: Props) => (
   <DefaultTableRowContainer cols={3} dropdownOptions={dropdownOptions}>
     {cells.map((cell, index) => (
       <TableCell key={cell.label} isTitle={!index} label={cell.label}>
-        <Paragraph text={cell.text} size="sm" color="black" />
+        <ClampedText text={cell.text} />
       </TableCell>
     ))}
   </DefaultTableRowContainer>

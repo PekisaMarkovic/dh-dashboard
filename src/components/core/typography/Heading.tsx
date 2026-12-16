@@ -16,6 +16,8 @@ type Props = {
   pl?: Spacing
   pr?: Spacing
   textTransform?: 'uppercase' | 'lowercase'
+  // one line with "…", only for variant 1
+  isTruncated?: boolean
 }
 
 const Heading = ({
@@ -31,6 +33,7 @@ const Heading = ({
   pl,
   pr,
   textTransform,
+  isTruncated,
 }: Props) => {
   const textSize = `text-${size}`
   const textColor = `text-${color}`
@@ -47,7 +50,13 @@ const Heading = ({
             className={`font-${fontFamily} ${paddingLeft} ${paddingRight} ${txtTransform} ${fontWeight} ${textSize} ${textColor} flex gap-x-3 items-center ${className}`}
           >
             {leftIcon}
-            {text}
+            {isTruncated ? (
+              <span className="truncate min-w-0" title={text}>
+                {text}
+              </span>
+            ) : (
+              text
+            )}
             {rightIcon}
           </h1>
         )

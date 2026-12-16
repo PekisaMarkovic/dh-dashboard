@@ -2,6 +2,7 @@ import { useCallback } from 'react'
 import { useTranslation } from 'react-i18next'
 import DrinkImage from '@/src/components/drinks/DrinkImage'
 import Paragraph from '@/src/components/core/typography/Paragraph'
+import ClampedText from '@/src/components/core/typography/ClampedText'
 import QuantityInput from '@/src/components/core/input/QuantityInput'
 import TableCell from '@/src/components/table/TableCell'
 import { IDrink } from '@/src/interfaces'
@@ -29,7 +30,7 @@ const ProformaPickRow = ({ drink, price, quantity, lineCents, onQuantityChange }
       <TableCell isDense className="col-span-2 md:col-span-1">
         <div className="flex items-center gap-x-3">
           <DrinkImage src={drink.image?.url} alt={drink.image?.altText || drink.name} />
-          <Paragraph text={drink.name} size="sm" color="black" />
+          <ClampedText text={drink.name} />
         </div>
       </TableCell>
       <TableCell isDense label={t('proforma:table.inStock')}>

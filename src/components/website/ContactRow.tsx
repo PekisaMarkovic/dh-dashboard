@@ -1,5 +1,6 @@
 import { useTranslation } from 'react-i18next'
 import Paragraph from '@/src/components/core/typography/Paragraph'
+import ClampedText from '@/src/components/core/typography/ClampedText'
 import DefaultTableRowContainer from '@/src/components/table/DefaultTableRowContainer'
 import TableCell from '@/src/components/table/TableCell'
 import { IWebsiteContact } from '@/src/interfaces'
@@ -15,7 +16,7 @@ const ContactRow = ({ contact }: { contact: IWebsiteContact }) => {
         <Paragraph text={formatDate(contact.createdAt)} size="sm" color="black" noWrap />
       </TableCell>
       <TableCell isTitle label={t('website:contacts.name')} className="order-first md:order-none">
-        <Paragraph text={contact.name} size="sm" color="black" />
+        <ClampedText text={contact.name} />
       </TableCell>
       <TableCell label={t('website:contacts.phone')}>
         <a href={`tel:${contact.phone.replace(/\s+/g, '')}`} className="font-poppins text-sm text-green hover:underline">

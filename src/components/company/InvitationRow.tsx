@@ -1,5 +1,6 @@
 import { useTranslation } from 'react-i18next'
 import Paragraph from '@/src/components/core/typography/Paragraph'
+import ClampedText from '@/src/components/core/typography/ClampedText'
 import DefaultTableRowContainer from '@/src/components/table/DefaultTableRowContainer'
 import TableCell from '@/src/components/table/TableCell'
 import { CustomDropdown, IInvitation } from '@/src/interfaces'
@@ -19,7 +20,7 @@ const InvitationRow = ({ invitation, dropdownOptions }: Props) => {
   return (
     <DefaultTableRowContainer cols={5} dropdownOptions={dropdownOptions}>
       <TableCell isTitle label={t('company:invitations.email')} className="col-span-2 md:col-span-1 md:pr-4">
-        <Paragraph text={invitation.email} size="sm" color="black" />
+        <ClampedText text={invitation.email} />
       </TableCell>
       {/* status and dates in one row on a phone, on a tablet and up they are columns of the table */}
       <div className="col-span-2 grid grid-cols-3 gap-x-3 md:contents">

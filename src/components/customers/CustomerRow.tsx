@@ -1,5 +1,6 @@
 import { useTranslation } from 'react-i18next'
 import Paragraph from '@/src/components/core/typography/Paragraph'
+import ClampedText from '@/src/components/core/typography/ClampedText'
 import DefaultTableRowContainer from '@/src/components/table/DefaultTableRowContainer'
 import TableCell from '@/src/components/table/TableCell'
 import { CustomDropdown, ICustomer } from '@/src/interfaces'
@@ -18,7 +19,7 @@ const CustomerRow = ({ customer, dropdownOptions, onClick }: Props) => {
   return (
     <DefaultTableRowContainer cols={5} dropdownOptions={dropdownOptions} onRowClick={onClick}>
       <TableCell isTitle label={t('customer:table.name')} className="col-span-2">
-        <Paragraph text={customer.name} size="sm" color="black" />
+        <ClampedText text={customer.name} />
       </TableCell>
       <TableCell label={t('customer:table.createdAt')}>
         <Paragraph text={formatDate(customer.createdAt)} size="sm" color="black" noWrap />

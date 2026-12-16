@@ -1,5 +1,6 @@
 import { useTranslation } from 'react-i18next'
 import Paragraph from '@/src/components/core/typography/Paragraph'
+import ClampedText from '@/src/components/core/typography/ClampedText'
 import PurchaseImportStatusPill from '@/src/components/purchase-import/PurchaseImportStatusPill'
 import DefaultTableRowContainer from '@/src/components/table/DefaultTableRowContainer'
 import TableCell from '@/src/components/table/TableCell'
@@ -20,7 +21,7 @@ const PurchaseImportRow = ({ item, onOpen, dropdownOptions }: Props) => {
   return (
     <DefaultTableRowContainer cols={5} onRowClick={onOpen} dropdownOptions={dropdownOptions}>
       <TableCell isTitle label={t('purchase:history.table.document')} className="col-span-2 order-first md:order-none">
-        <Paragraph text={getImportName(item)} size="sm" color="black" />
+        <ClampedText text={getImportName(item)} />
         <Paragraph text={`${item.warehouseName} · ${item.userName}`} size="xs" noWrap className="mt-0.5" />
       </TableCell>
 

@@ -2,6 +2,7 @@ import { useTranslation } from 'react-i18next'
 import DrinkImage from '@/src/components/drinks/DrinkImage'
 import Badge from '@/src/components/core/indicators/Badge'
 import Paragraph from '@/src/components/core/typography/Paragraph'
+import ClampedText from '@/src/components/core/typography/ClampedText'
 import DefaultTableRowContainer from '@/src/components/table/DefaultTableRowContainer'
 import TableCell from '@/src/components/table/TableCell'
 import { CustomDropdown, IDrink } from '@/src/interfaces'
@@ -29,7 +30,7 @@ const DrinkRow = ({ drink, warehouseName, dropdownOptions }: Props) => {
         </div>
       </TableCell>
       <TableCell isTitle label={t('drink:table.name')} className="col-span-2 order-first md:order-none">
-        <Paragraph text={drink.name} size="sm" color="black" />
+        <ClampedText text={drink.name} />
         {drink.isHiddenOnWeb && <Badge text={t('drink:hiddenOnWeb')} tone="grey" />}
         {!!drink.categories?.length && (
           <div className="mt-1 flex flex-wrap gap-1">

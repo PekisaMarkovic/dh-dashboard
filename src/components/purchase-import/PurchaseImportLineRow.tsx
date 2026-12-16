@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next'
 import MainButton from '@/src/components/core/buttons/MainButton'
 import SingleSelectFormless from '@/src/components/core/select/SingleSelectFormless'
 import Paragraph from '@/src/components/core/typography/Paragraph'
+import ClampedText from '@/src/components/core/typography/ClampedText'
 import { SelectOption } from '@/src/interfaces'
 
 // one line of a purchase document, as the modal edits it
@@ -42,7 +43,7 @@ const PurchaseImportLineRow = ({ row, options, onChange }: Props) => {
       }`}
     >
       <div className={`col-span-2 md:col-span-1 min-w-0 break-words ${row.skip ? 'opacity-50' : ''}`}>
-        <Paragraph text={row.name} size="sm" color="black" />
+        <ClampedText text={row.name} />
       </div>
 
       {row.isAdded ? (

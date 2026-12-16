@@ -1,6 +1,7 @@
 import { useTranslation } from 'react-i18next'
 import Heading from '@/src/components/core/typography/Heading'
 import Paragraph from '@/src/components/core/typography/Paragraph'
+import ClampedText from '@/src/components/core/typography/ClampedText'
 import TableSkeleton from '@/src/components/skeleton/TableSkeleton'
 import DefaultTableRowContainer from '@/src/components/table/DefaultTableRowContainer'
 import TableCell from '@/src/components/table/TableCell'
@@ -33,7 +34,7 @@ const CustomerDrinks = ({ drinks, isPending }: Props) => {
       {drinks.map((drink) => (
         <DefaultTableRowContainer key={`${drink.drinkId}-${drink.name}`} cols={3}>
           <TableCell isTitle label={labels[0]}>
-            <Paragraph text={drink.name} size="sm" color="black" />
+            <ClampedText text={drink.name} />
           </TableCell>
           <TableCell label={labels[1]}>
             <Paragraph text={String(drink.quantity)} size="sm" color="black" />

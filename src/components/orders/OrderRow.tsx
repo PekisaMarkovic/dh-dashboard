@@ -1,5 +1,6 @@
 import { useTranslation } from 'react-i18next'
 import Paragraph from '@/src/components/core/typography/Paragraph'
+import ClampedText from '@/src/components/core/typography/ClampedText'
 import OrderStatusPill from '@/src/components/orders/OrderStatusPill'
 import DefaultTableRowContainer from '@/src/components/table/DefaultTableRowContainer'
 import TableCell from '@/src/components/table/TableCell'
@@ -22,7 +23,7 @@ const OrderRow = ({ order, dropdownOptions, onClick }: Props) => {
         <Paragraph text={`#${order.orderId}`} size="sm" color="black" />
       </TableCell>
       <TableCell label={t('order:table.buyer')} className="col-span-2 md:col-span-1">
-        <Paragraph text={order.fullName} size="sm" color="black" />
+        <ClampedText text={order.fullName} />
         <Paragraph text={order.phone} size="xs" color="grey" />
       </TableCell>
       <TableCell label={t('order:table.pickupDate')}>

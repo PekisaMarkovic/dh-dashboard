@@ -1,5 +1,6 @@
 import { useTranslation } from 'react-i18next'
 import Paragraph from '@/src/components/core/typography/Paragraph'
+import ClampedText from '@/src/components/core/typography/ClampedText'
 import TableCell from '@/src/components/table/TableCell'
 import { IProformaItem } from '@/src/interfaces'
 import { formatMoney, formatPrice } from '@/src/utils/money'
@@ -14,7 +15,7 @@ const ProformaItemRow = ({ item }: Props) => {
   return (
     <div className="grid grid-cols-2 md:grid-cols-6 gap-x-4 gap-y-1 py-2.5 border-b-1 border-b-light-grey-alt border-solid last:border-b-0">
       <div className="col-span-2">
-        <Paragraph text={item.name} size="sm" color="black" />
+        <ClampedText text={item.name} />
       </div>
       <TableCell isDense label={t('proforma:table.quantity')}>
         <Paragraph text={`${item.quantity}`} size="sm" color="black" />

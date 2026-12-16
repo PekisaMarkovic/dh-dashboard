@@ -4,6 +4,7 @@ import DecimalInput from '@/src/components/core/input/DecimalInput'
 import QuantityInput from '@/src/components/core/input/QuantityInput'
 import DrinkImage from '@/src/components/drinks/DrinkImage'
 import Paragraph from '@/src/components/core/typography/Paragraph'
+import ClampedText from '@/src/components/core/typography/ClampedText'
 import TableCell from '@/src/components/table/TableCell'
 import { IDrink } from '@/src/interfaces'
 import { formatCents } from '@/src/utils/money'
@@ -37,7 +38,7 @@ const ProformaLineRow = ({ drink, quantity, price, discount, lineCents, onQuanti
       <TableCell isDense className="col-span-2 md:col-span-1">
         <div className="flex items-center gap-x-3">
           <DrinkImage src={drink.image?.url} alt={drink.image?.altText || drink.name} />
-          <Paragraph text={drink.name} size="sm" color="black" />
+          <ClampedText text={drink.name} />
         </div>
       </TableCell>
       <TableCell isDense label={t('proforma:table.quantity')}>

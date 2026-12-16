@@ -3,7 +3,7 @@ import Paragraph from '@/src/components/core/typography/Paragraph'
 import Tooltip from '@/src/components/core/tooltip/Tooltip'
 
 /**
- * A text of at most two lines, a longer one ends with "…" and shows the whole text in a tooltip.
+ * A text of one line, a longer one ends with "…" and shows the whole text in a tooltip.
  * The tooltip is there only when the text really is cut (it depends on the width of the column).
  */
 const ClampedText = ({ text }: { text: string }) => {
@@ -16,7 +16,7 @@ const ClampedText = ({ text }: { text: string }) => {
     const paragraph = ref.current?.querySelector('p')
     if (!paragraph) return
 
-    const check = () => setIsClamped(paragraph.scrollHeight > paragraph.clientHeight + 1)
+    const check = () => setIsClamped(paragraph.scrollWidth > paragraph.clientWidth)
     check()
     const observer = new ResizeObserver(check)
     observer.observe(paragraph)
@@ -26,11 +26,16 @@ const ClampedText = ({ text }: { text: string }) => {
 
   const content = (
     <div ref={ref}>
-      <Paragraph text={text} size="sm" color="black" className="line-clamp-2 break-words" />
+      <Paragraph text={text} size="sm" color="black" className="truncate min-w-0" />
     </div>
   )
 
-  return isClamped ? <Tooltip text={text} icon={content} isFullWidth position="tooltip__container tooltip__container--below" /> : content
+  // min-w-0: next to an image the text has to shrink, not push the cell wider
+  return (
+    <div className="w-full min-w-0 md:pr-4">
+      {isClamped ? <Tooltip text={text} icon={content} isFullWidth position="tooltip__container tooltip__container--below" /> : content}
+    </div>
+  )
 }
 
 export default ClampedText

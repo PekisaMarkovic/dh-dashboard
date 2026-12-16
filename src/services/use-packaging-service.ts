@@ -35,7 +35,7 @@ export const usePackagingService = () => {
       await api.delete(PackagingApis.deletePackaging(drinkId))
     }
 
-    const createReturn = async (body: { customerId: number; drinkId: number; quantity: number }) => {
+    const createReturn = async (body: { customerId: number | null; proformaId: number | null; drinkId: number; quantity: number }) => {
       await api.post(PackagingApis.createReturn(), body)
     }
 

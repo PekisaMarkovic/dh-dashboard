@@ -37,7 +37,9 @@ export interface IPackaging {
 
 // what a customer has to bring back
 export interface IPackagingBalance {
-  customerId: number
+  // null: the buyer is not a saved customer, then the proforma owes and the name is the typed one or "-"
+  customerId: number | null
+  proformaId: number | null
   customerName: string
   drinkId: number
   drinkName: string

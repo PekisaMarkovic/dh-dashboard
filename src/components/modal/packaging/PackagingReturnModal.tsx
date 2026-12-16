@@ -9,6 +9,7 @@ import { useRefreshData } from '@/src/hooks/queries/use-refresh-data'
 import { useErrorToast } from '@/src/hooks/use-error-toast'
 import { IPackagingBalance } from '@/src/interfaces'
 import { usePackagingService } from '@/src/services/use-packaging-service'
+import { packagingBuyer } from '@/src/utils/packaging'
 import { useAppDispatch, useAppSelector } from '@/src/state/redux-hooks/reduxHooks'
 import { removeModal, selectModal } from '@/src/state/shared/modal'
 import { packagingReturnValidation } from '@/src/validations/inventory/packaging'
@@ -29,7 +30,12 @@ const PackagingReturnModal = () => {
 
   const onSubmit: SubmitHandler<FieldValues> = async (values) => {
     try {
-      await createReturn({ customerId: balance.customerId, drinkId: balance.drinkId, quantity: Number(values.quantity) })
+      await createReturn({
+        customerId: balance.customerId,
+        proformaId: balance.proformaId,
+        drinkId: balance.drinkId,
+        quantity: Number(values.quantity),
+      })
       afterPackagingChange()
       customToast.success(t('g:saved'))
       dispatch(removeModal())
@@ -42,7 +48,7 @@ const PackagingReturnModal = () => {
     <FormProvider {...methods}>
       <div className="w-[480px] max-w-full">
         <Heading text={t('drink:packaging.return')} variant="2" size="base" color="grey" />
-        <Paragraph text={`${balance.customerName} · ${balance.drinkName}: ${balance.quantity}`} size="sm" color="black" />
+        <Paragraph text={`${packagingBuyer(balance)} · ${balance.drinkName}: ${balance.quantity}`} size="sm" color="black" />
         <form onSubmit={methods.handleSubmit(onSubmit)} className="flex flex-col gap-y-4 mt-6">
           <InputText isRequired name="quantity" initValue={String(balance.quantity)} label={t('drink:packaging.returned')} />
 

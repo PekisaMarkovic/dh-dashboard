@@ -15,6 +15,7 @@ import { useErrorToast } from '@/src/hooks/use-error-toast'
 import { useRoles } from '@/src/hooks/use-roles'
 import { CustomDropdown, IPackaging, IPackagingBalance } from '@/src/interfaces'
 import { usePackagingService } from '@/src/services/use-packaging-service'
+import { packagingBuyer } from '@/src/utils/packaging'
 import { useAppDispatch } from '@/src/state/redux-hooks/reduxHooks'
 import { openModal } from '@/src/state/shared/modal'
 
@@ -99,9 +100,9 @@ const Packaging = () => {
               {tableHeader([t('drink:packaging.customer'), t('drink:packaging.drink'), t('drink:packaging.owed')])}
               {balances.data.map((balance) => (
                 <PackagingRow
-                  key={`${balance.customerId}-${balance.drinkId}`}
+                  key={`${balance.customerId}-${balance.proformaId}-${balance.drinkId}`}
                   cells={[
-                    { label: t('drink:packaging.customer'), text: balance.customerName },
+                    { label: t('drink:packaging.customer'), text: packagingBuyer(balance) },
                     { label: t('drink:packaging.drink'), text: balance.drinkName },
                     { label: t('drink:packaging.owed'), text: String(balance.quantity) },
                   ]}

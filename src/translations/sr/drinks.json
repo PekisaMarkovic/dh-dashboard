@@ -67,7 +67,6 @@
     "tabs": "Ambalaža",
     "allCustomers": "Svi kupci",
     "allDrinks": "Sva pića",
-    "noResults": "Nema dugovanja za izabrani filter.",
-    "buyersTitle": "Po kupcima"
+    "noResults": "Nema dugovanja za izabrani filter."
   }
 }

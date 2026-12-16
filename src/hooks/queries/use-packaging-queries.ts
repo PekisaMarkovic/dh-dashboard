@@ -23,16 +23,6 @@ export const usePackagingBalancesQuery = (params: BalanceParams) => {
   })
 }
 
-export const usePackagingBuyersQuery = (params: BalanceParams) => {
-  const { getBuyers } = usePackagingService()
-
-  return useQuery({
-    queryKey: [...QUERY_KEYS.packagingBalances, 'buyers', params],
-    queryFn: () => getBuyers(params),
-    placeholderData: keepPreviousData,
-  })
-}
-
 export const usePackagingFiltersQuery = () => {
   const { getBalanceFilters } = usePackagingService()
 

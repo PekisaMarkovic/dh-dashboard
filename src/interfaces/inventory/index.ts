@@ -41,14 +41,6 @@ export interface IPackagingFilters {
   drinks: { drinkId: number; name: string }[]
 }
 
-// a buyer with everything it has to bring back
-export interface IPackagingBuyer {
-  customerId: number | null
-  proformaId: number | null
-  customerName: string
-  drinks: { drinkId: number; drinkName: string; drinkCode: string | null; quantity: number }[]
-}
-
 // what a customer has to bring back
 export interface IPackagingBalance {
   // null: the buyer is not a saved customer, then the proforma owes and the name is the typed one or "-"
@@ -57,7 +49,6 @@ export interface IPackagingBalance {
   customerName: string
   drinkId: number
   drinkName: string
-  drinkCode: string | null
   quantity: number
 }
 

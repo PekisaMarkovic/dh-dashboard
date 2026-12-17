@@ -14,6 +14,8 @@ import SalesTrend from '@/src/modules/home/partials/SalesTrend'
 import TopDrinks from '@/src/modules/home/partials/TopDrinks'
 import TopDebtors from '@/src/modules/home/partials/TopDebtors'
 import LowStock from '@/src/modules/home/partials/LowStock'
+import { FeatureEnum } from '@/src/enum'
+import { useFeatures } from '@/src/hooks/use-features'
 
 dayjs.extend(isoWeek)
 
@@ -61,6 +63,8 @@ const PresetButton = ({ presetKey, range, from, to, defaults }: PresetButtonProp
 const Home = () => {
   const { t } = useTranslation(['home'])
   const { user } = useAppSelector(selectAuthUser)
+  const { hasFeature } = useFeatures()
+  const hasProformas = hasFeature(FeatureEnum.PROFORMAS)
   const companyCreatedAt = useCompanyQuery(user?.companyId).data?.createdAt
   // everything from the day the company was made until today; until the company is loaded, this month
   const defaults = useMemo(
@@ -73,34 +77,39 @@ const Home = () => {
   const enabled = isValidDateText(from) && isValidDateText(to)
   const range: DateRange = { from: enabled ? formatToIsoDate(from) : '', to: enabled ? formatToIsoDate(to) : '', enabled }
 
+  // only the cards of what the company has: the sales come from the proformas, the days pick only the sales
   return (
     <>
-      <FormProvider {...methods}>
-        <div className="mt-4 grid grid-cols-2 gap-3 sm:flex sm:gap-4">
-          <div className="min-w-0 sm:w-44">
-            <DateSelect name="from" label={t('home:range.from')} />
-          </div>
-          <div className="min-w-0 sm:w-44">
-            <DateSelect name="to" label={t('home:range.to')} />
-          </div>
-        </div>
+      {hasProformas && (
+        <>
+          <FormProvider {...methods}>
+            <div className="mt-4 grid grid-cols-2 gap-3 sm:flex sm:gap-4">
+              <div className="min-w-0 sm:w-44">
+                <DateSelect name="from" label={t('home:range.from')} />
+              </div>
+              <div className="min-w-0 sm:w-44">
+                <DateSelect name="to" label={t('home:range.to')} />
+              </div>
+            </div>
 
-        <div className="mt-3 flex flex-wrap gap-2">
-          {PRESETS.map(({ key, range }) => (
-            <PresetButton key={key} presetKey={key} range={range} from={from} to={to} defaults={defaults} />
-          ))}
-        </div>
-      </FormProvider>
+            <div className="mt-3 flex flex-wrap gap-2">
+              {PRESETS.map(({ key, range }) => (
+                <PresetButton key={key} presetKey={key} range={range} from={from} to={to} defaults={defaults} />
+              ))}
+            </div>
+          </FormProvider>
 
-      <ProformaMoney {...range} />
-      <SalesTrend {...range} />
+          <ProformaMoney {...range} />
+          <SalesTrend {...range} />
+        </>
+      )}
 
       <div className="grid grid-cols-1 gap-x-4 xl:grid-cols-2">
-        <TopDrinks {...range} />
-        <LowStock />
+        {hasProformas && <TopDrinks {...range} />}
+        {hasFeature(FeatureEnum.DRINKS) && <LowStock />}
       </div>
 
-      <TopDebtors {...range} />
+      {hasProformas && <TopDebtors {...range} />}
     </>
   )
 }

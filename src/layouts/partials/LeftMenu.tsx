@@ -15,8 +15,7 @@ import Logo from '@/src/icons/Logo'
 import LanguageSelect from '@/src/layouts/partials/LanguageSelect'
 import { useRoles } from '@/src/hooks/use-roles'
 import { useErrorToast } from '@/src/hooks/use-error-toast'
-import { useHasWebsite } from '@/src/hooks/use-has-website'
-import { useOrdersEnabledQuery } from '@/src/hooks/queries/use-order-queries'
+import { useFeatures } from '@/src/hooks/use-features'
 import { useProfileQuery } from '@/src/hooks/queries/use-user-queries'
 import { useAuthService } from '@/src/services/use-auth-service'
 import { queryClient } from '@/src/state/query-client'
@@ -31,16 +30,14 @@ const LeftMenu = () => {
   const showError = useErrorToast()
   const { logOut } = useAuthService()
   const { isAdmin } = useRoles()
-  const hasWebsite = useHasWebsite()
-  const isOrderingAllowed = useOrdersEnabledQuery().data === true
+  const { hasFeature } = useFeatures()
   const { user } = useAppSelector(selectAuthUser)
   const { data: profile } = useProfileQuery()
   const fullName = user ? `${user.firstName} ${user.lastName}` : ''
 
   const visibleLinks = LEFT_SIDE_MENU_LINKS.filter((link) => {
     if (link.adminOnly && !isAdmin) return false
-    if (link.requiresWebsite && !hasWebsite) return false
-    if (link.requiresOrdering && !isOrderingAllowed) return false
+    if (link.feature && !hasFeature(link.feature)) return false
 
     return true
   })

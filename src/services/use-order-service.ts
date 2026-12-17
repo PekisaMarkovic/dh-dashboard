@@ -30,13 +30,6 @@ export const useOrderService = () => {
       return data
     }
 
-    // true when the website of the company lets the visitors order: the menu item "Porudžbine" is shown only then
-    const getOrdersEnabled = async () => {
-      const { data } = await api.get<{ isOrderingAllowed: boolean }>(OrderApis.getOrdersEnabled())
-
-      return data.isOrderingAllowed
-    }
-
-    return { getOrders, getOrder, updateOrderStatus, getOrdersEnabled }
+    return { getOrders, getOrder, updateOrderStatus }
   }, [api])
 }

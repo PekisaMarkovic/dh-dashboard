@@ -2,6 +2,7 @@
 // invalidating QUERY_KEYS.drinks reloads every list of drinks, of every warehouse.
 export const QUERY_KEYS = {
   profile: ['profile'] as const,
+  features: ['features'] as const,
   notifications: ['notifications'] as const,
   company: ['company'] as const,
   companyUsers: ['company-users'] as const,
@@ -17,7 +18,6 @@ export const QUERY_KEYS = {
   proforma: ['proforma'] as const,
   orders: ['orders'] as const,
   order: ['order'] as const,
-  ordersEnabled: ['orders-enabled'] as const,
   purchaseImports: ['purchase-imports'] as const,
   website: ['website'] as const,
   websiteContacts: ['website-contacts'] as const,

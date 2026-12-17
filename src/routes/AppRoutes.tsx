@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react'
 import { Route, Routes as Switch } from 'react-router-dom'
 import { ROUTE_NAMES } from '@/src/constatns/routes'
-import { RoleEnums } from '@/src/enum'
+import { FeatureEnum, RoleEnums } from '@/src/enum'
 import WarehousesPage from '@/src/pages/warehouses/WarehousesPage'
 import PackagingPage from '@/src/pages/packaging/PackagingPage'
 import PurchaseImportPage from '@/src/pages/purchase-import/PurchaseImportPage'
@@ -64,7 +64,7 @@ const AppRoutes = () => {
     {
       path: ROUTE_NAMES.warehouses,
       element: (
-        <ProtectedRoute allowedRoles={ALL_ROLES}>
+        <ProtectedRoute allowedRoles={ALL_ROLES} feature={FeatureEnum.WAREHOUSES}>
           <WarehousesPage />
         </ProtectedRoute>
       ),
@@ -73,7 +73,7 @@ const AppRoutes = () => {
     {
       path: ROUTE_NAMES.drinks,
       element: (
-        <ProtectedRoute allowedRoles={ALL_ROLES}>
+        <ProtectedRoute allowedRoles={ALL_ROLES} feature={FeatureEnum.DRINKS}>
           <DrinksPage />
         </ProtectedRoute>
       ),
@@ -82,7 +82,7 @@ const AppRoutes = () => {
     {
       path: ROUTE_NAMES.categories,
       element: (
-        <ProtectedRoute allowedRoles={ALL_ROLES}>
+        <ProtectedRoute allowedRoles={ALL_ROLES} feature={FeatureEnum.CATEGORIES}>
           <CategoriesPage />
         </ProtectedRoute>
       ),
@@ -91,7 +91,7 @@ const AppRoutes = () => {
     {
       path: ROUTE_NAMES.packaging,
       element: (
-        <ProtectedRoute allowedRoles={ALL_ROLES}>
+        <ProtectedRoute allowedRoles={ALL_ROLES} feature={FeatureEnum.PACKAGING}>
           <PackagingPage />
         </ProtectedRoute>
       ),
@@ -100,7 +100,7 @@ const AppRoutes = () => {
     {
       path: ROUTE_NAMES.purchaseImport,
       element: (
-        <ProtectedRoute allowedRoles={ADMIN_ROLES}>
+        <ProtectedRoute allowedRoles={ADMIN_ROLES} feature={FeatureEnum.PURCHASE_IMPORT}>
           <PurchaseImportPage />
         </ProtectedRoute>
       ),
@@ -109,7 +109,7 @@ const AppRoutes = () => {
     {
       path: ROUTE_NAMES.orders,
       element: (
-        <ProtectedRoute allowedRoles={ALL_ROLES}>
+        <ProtectedRoute allowedRoles={ALL_ROLES} feature={FeatureEnum.ORDERS}>
           <OrdersPage />
         </ProtectedRoute>
       ),
@@ -118,7 +118,7 @@ const AppRoutes = () => {
     {
       path: ROUTE_NAMES.customers,
       element: (
-        <ProtectedRoute allowedRoles={ALL_ROLES}>
+        <ProtectedRoute allowedRoles={ALL_ROLES} feature={FeatureEnum.PROFORMAS}>
           <CustomersPage />
         </ProtectedRoute>
       ),
@@ -127,7 +127,7 @@ const AppRoutes = () => {
     {
       path: ROUTE_NAMES.customer,
       element: (
-        <ProtectedRoute allowedRoles={ALL_ROLES}>
+        <ProtectedRoute allowedRoles={ALL_ROLES} feature={FeatureEnum.PROFORMAS}>
           <CustomerPage />
         </ProtectedRoute>
       ),
@@ -136,7 +136,7 @@ const AppRoutes = () => {
     {
       path: ROUTE_NAMES.createProforma,
       element: (
-        <ProtectedRoute allowedRoles={ALL_ROLES}>
+        <ProtectedRoute allowedRoles={ALL_ROLES} feature={FeatureEnum.PROFORMAS}>
           <CreateProformaPage />
         </ProtectedRoute>
       ),
@@ -145,7 +145,7 @@ const AppRoutes = () => {
     {
       path: ROUTE_NAMES.editProforma,
       element: (
-        <ProtectedRoute allowedRoles={ADMIN_ROLES}>
+        <ProtectedRoute allowedRoles={ADMIN_ROLES} feature={FeatureEnum.PROFORMAS}>
           <EditProformaPage />
         </ProtectedRoute>
       ),
@@ -154,7 +154,7 @@ const AppRoutes = () => {
     {
       path: ROUTE_NAMES.proformas,
       element: (
-        <ProtectedRoute allowedRoles={ALL_ROLES}>
+        <ProtectedRoute allowedRoles={ALL_ROLES} feature={FeatureEnum.PROFORMAS}>
           <ProformasPage />
         </ProtectedRoute>
       ),
@@ -163,7 +163,7 @@ const AppRoutes = () => {
     {
       path: ROUTE_NAMES.website,
       element: (
-        <ProtectedRoute allowedRoles={ADMIN_ROLES}>
+        <ProtectedRoute allowedRoles={ADMIN_ROLES} feature={FeatureEnum.WEBSITE}>
           <WebsitePage />
         </ProtectedRoute>
       ),

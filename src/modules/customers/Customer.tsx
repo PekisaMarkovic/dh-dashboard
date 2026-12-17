@@ -6,6 +6,8 @@ import TabBar from '@/src/components/core/navigation/TabBar'
 import Paragraph from '@/src/components/core/typography/Paragraph'
 import CustomerDrinks from '@/src/components/customers/CustomerDrinks'
 import CustomerPackaging from '@/src/components/customers/CustomerPackaging'
+import { FeatureEnum } from '@/src/enum'
+import { useFeatures } from '@/src/hooks/use-features'
 import { useCustomerDrinksQuery } from '@/src/hooks/queries/use-customer-queries'
 import { ProformaStatus } from '@/src/interfaces/proforma'
 import SavedProformas from '@/src/modules/proformas/SavedProformas'
@@ -16,6 +18,7 @@ const STATUSES: ProformaStatus[] = ['active', 'paid', 'returned']
 // The proformas of one customer and the drinks on them, the issued (unpaid) ones first: that is what is owed
 const Customer = ({ customerId }: { customerId: number }) => {
   const { t } = useTranslation(['customer', 'proforma'])
+  const { hasFeature } = useFeatures()
   const [tab, setTab] = useState<'proformas' | 'drinks' | 'packaging'>('proformas')
   const toOption = (s: ProformaStatus) => ({ id: s, name: t(`proforma:status.${s}`), value: s })
   const filterForm = useForm({ defaultValues: { status: toOption('active') } })
@@ -35,7 +38,7 @@ const Customer = ({ customerId }: { customerId: number }) => {
         tabs={[
           { id: 'proformas', label: t('customer:detail.proformas') },
           { id: 'drinks', label: t('customer:detail.drinks') },
-          { id: 'packaging', label: t('customer:detail.packaging') },
+          ...(hasFeature(FeatureEnum.PACKAGING) ? [{ id: 'packaging' as const, label: t('customer:detail.packaging') }] : []),
         ]}
       />
 

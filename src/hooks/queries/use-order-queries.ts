@@ -25,14 +25,3 @@ export const useOrderQuery = (orderId?: number) => {
     staleTime: STALE_TIMES.stock,
   })
 }
-
-/** True when the website of the company lets the visitors order (every employee can ask) */
-export const useOrdersEnabledQuery = () => {
-  const { getOrdersEnabled } = useOrderService()
-
-  return useQuery({
-    queryKey: QUERY_KEYS.ordersEnabled,
-    queryFn: getOrdersEnabled,
-    staleTime: STALE_TIMES.rarelyChanges,
-  })
-}

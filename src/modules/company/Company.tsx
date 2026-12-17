@@ -9,6 +9,7 @@ import Heading from '@/src/components/core/typography/Heading'
 import Paragraph from '@/src/components/core/typography/Paragraph'
 import ListPagination from '@/src/components/core/paggination/ListPagination'
 import { usePageState } from '@/src/hooks/use-page-state'
+import CompanyLogo from '@/src/components/company/CompanyLogo'
 import CompanyInfoItem from '@/src/components/company/CompanyInfoItem'
 import CompanyUserRow from '@/src/components/company/CompanyUserRow'
 import InvitationRow from '@/src/components/company/InvitationRow'
@@ -84,6 +85,12 @@ const Company = () => {
   return (
     <div className="pb-8 flex flex-col">
       <TabBar label={t('company:tabs.label')} active={tab} onChange={handleTab} tabs={TABS.map((id) => ({ id, label: t(`company:tabs.${id}`) }))} />
+
+      {tab === 'info' && company && (
+        <div className="mt-4">
+          <CompanyLogo company={company} />
+        </div>
+      )}
 
       {tab === 'info' && (
         <DataSection

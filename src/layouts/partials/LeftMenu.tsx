@@ -14,6 +14,7 @@ import { checkIsLinkActiv } from '@/src/utils/route'
 import { clearLocalStorageTokens } from '@/src/utils/token'
 import NavigationIcons from '@/src/icons/navigation'
 import Logo from '@/src/icons/Logo'
+import { useCompanyQuery } from '@/src/hooks/queries/use-company-queries'
 import LanguageSelect from '@/src/layouts/partials/LanguageSelect'
 import { useRoles } from '@/src/hooks/use-roles'
 import { useErrorToast } from '@/src/hooks/use-error-toast'
@@ -35,6 +36,7 @@ const LeftMenu = () => {
   const { hasFeature } = useFeatures()
   const { user } = useAppSelector(selectAuthUser)
   const { data: profile } = useProfileQuery()
+  const { data: company } = useCompanyQuery(user?.companyId)
   const fullName = user ? `${user.firstName} ${user.lastName}` : ''
 
   const visibleLinks = LEFT_SIDE_MENU_LINKS.filter((link) => {
@@ -78,7 +80,7 @@ const LeftMenu = () => {
     <div className="flex flex-col border-r-1 border-r-lighy-grey border-solid h-full w-full">
       <div className="py-8 px-5 flex flex-col gap-y-8 flex-1 overflow-y-auto">
         <div className="px-0.5 flex items-baseline">
-          <Logo type="DARK" />
+          <Logo name={company?.name ?? ''} src={company?.logoImage?.url} />
         </div>
         <div className="px-0.5 flex flex-col gap-y-6">
           <Heading text={t('static:navigation.leftSide.title')} variant="2" size="base" color="grey" />

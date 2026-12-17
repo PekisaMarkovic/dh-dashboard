@@ -40,6 +40,21 @@ export const useCompanyService = () => {
       return data
     }
 
-    return { getCompany, getCompanyUsers, updateCompany }
+    const uploadLogo = async (companyId: number, file: File) => {
+      const body = new FormData()
+      body.append('file', file)
+      // the api sends json by default, which would turn the form data into json and lose the file
+      const { data } = await api.put<ICompany>(CompanyApis.companyLogo(companyId), body, { headers: { 'Content-Type': 'multipart/form-data' } })
+
+      return data
+    }
+
+    const deleteLogo = async (companyId: number) => {
+      const { data } = await api.delete<ICompany>(CompanyApis.companyLogo(companyId))
+
+      return data
+    }
+
+    return { getCompany, getCompanyUsers, updateCompany, uploadLogo, deleteLogo }
   }, [api])
 }

@@ -1,4 +1,10 @@
 {
+  "logo": {
+    "title": "Logo",
+    "subtitle": "Shown in the menu and in the browser tab.",
+    "uploaded": "The logo was saved.",
+    "removed": "The logo was removed."
+  },
   "info": {
     "title": "Company",
     "subtitle": "Company information, it is printed on the proforma.",

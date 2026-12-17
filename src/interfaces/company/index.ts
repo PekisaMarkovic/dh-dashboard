@@ -12,6 +12,7 @@ export interface ICompany {
   // printed on the proforma PDF as the issuer, the employee name is used when empty
   invoiceName: string | null
   bankAccount: string
+  logoImage?: { url: string } | null
   createdAt: string
 }
 

@@ -1,4 +1,10 @@
 {
+  "logo": {
+    "title": "Logo",
+    "subtitle": "Prikazuje se u meniju i u tabu browsera.",
+    "uploaded": "Logo je sačuvan.",
+    "removed": "Logo je obrisan."
+  },
   "info": {
     "title": "Kompanija",
     "subtitle": "Podaci o firmi, štampaju se na predračunu.",

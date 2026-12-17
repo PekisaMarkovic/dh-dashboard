@@ -33,7 +33,7 @@ const UserInfo = () => {
 
           <InputText name="phoneNumber" label={t('user:info.fields.phone')} placeholder={t('user:info.fields.phonePlh')} typeHtml="text" />
 
-          <DateSelect name="dateOfBirth" label={t('user:info.fields.dateOfBirth')} placeholder={t('user:info.fields.dateOfBirthPlh')} />
+          <DateSelect name="dateOfBirth" label={t('user:info.fields.dateOfBirth')} placeholder={t('user:info.fields.dateOfBirthPlh')} clearable />
 
           <SingleSelect
             name="language"

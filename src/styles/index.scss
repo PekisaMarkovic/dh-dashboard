@@ -52,3 +52,27 @@
     text-decoration: underline;
   }
 }
+
+// the calendar of DateSelect (react-day-picker) in the colors of the app
+.date-picker {
+  --rdp-accent-color: theme('colors.green');
+  --rdp-accent-background-color: theme('colors.green-transparent');
+  --rdp-day-width: 36px;
+  --rdp-day-height: 36px;
+  --rdp-day_button-width: 34px;
+  --rdp-day_button-height: 34px;
+
+  .rdp-selected .rdp-day_button {
+    background-color: var(--rdp-accent-color);
+    color: #fff;
+  }
+
+  .rdp-selected {
+    font-size: inherit;
+  }
+
+  // the list of months and years that the browser opens
+  option {
+    @apply bg-white text-black;
+  }
+}

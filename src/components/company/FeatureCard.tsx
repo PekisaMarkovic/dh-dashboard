@@ -20,6 +20,7 @@ const FEATURE_ICONS: Record<FeatureEnum, NavigationIconType> = {
   [FeatureEnum.PURCHASE_IMPORT]: 'Import',
   [FeatureEnum.WEBSITE]: 'Website',
   [FeatureEnum.ORDERS]: 'Order',
+  [FeatureEnum.PROFORMA_PDF]: 'Proforma',
 }
 
 type Props = {

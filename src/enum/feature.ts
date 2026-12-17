@@ -10,4 +10,5 @@ export enum FeatureEnum {
   PURCHASE_IMPORT = 'purchaseImport',
   WEBSITE = 'website',
   ORDERS = 'orders',
+  PROFORMA_PDF = 'proformaPdf',
 }

@@ -1,3 +1,4 @@
+import { useFeatures } from '@/src/hooks/use-features'
 import { useCallback } from 'react'
 import { FormProvider, useForm, useWatch } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
@@ -13,7 +14,7 @@ import { useDebouncedValue } from '@/src/hooks/use-debounced-value'
 import ListPagination from '@/src/components/core/paggination/ListPagination'
 import { usePageState } from '@/src/hooks/use-page-state'
 import TableSkeleton from '@/src/components/skeleton/TableSkeleton'
-import { ModalEnums } from '@/src/enum'
+import { FeatureEnum, ModalEnums } from '@/src/enum'
 import { ConfirmModalData } from '@/src/components/modal/ConfirmModal'
 import { useProformasQuery } from '@/src/hooks/queries/use-proforma-queries'
 import { useRefreshData } from '@/src/hooks/queries/use-refresh-data'
@@ -40,6 +41,7 @@ const SavedProformas = ({ customerId, status }: Props) => {
   const { returnProforma, payProforma } = useProformaService()
   const downloadProforma = useProformaDownload()
   const printProforma = useProformaPrint()
+  const hasPdf = useFeatures().hasFeature(FeatureEnum.PROFORMA_PDF)
   const dispatch = useAppDispatch()
   const navigate = useNavigate()
   const { isAdmin } = useRoles()
@@ -126,8 +128,12 @@ const SavedProformas = ({ customerId, status }: Props) => {
   const handleEdit = (proforma: IProforma) => () => navigate(ROUTE_NAMES.editProforma.replace(':proformaId', String(proforma.proformaId)))
 
   const options = (proforma: IProforma): CustomDropdown[] => [
-    { content: { type: 'button', text: t('proforma:print'), onClick: handlePrint(proforma) } },
-    { content: { type: 'button', text: t('proforma:download'), onClick: handleDownload(proforma) } },
+    ...(hasPdf
+      ? [
+          { content: { type: 'button', text: t('proforma:print'), onClick: handlePrint(proforma) } } satisfies CustomDropdown,
+          { content: { type: 'button', text: t('proforma:download'), onClick: handleDownload(proforma) } } satisfies CustomDropdown,
+        ]
+      : []),
     // only admins, and only while the products are still taken off the stock
     ...(isAdmin && proforma.status === 'active'
       ? [

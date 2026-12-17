@@ -19,7 +19,7 @@ import Heading from '@/src/components/core/typography/Heading'
 import Paragraph from '@/src/components/core/typography/Paragraph'
 import { ROUTE_NAMES } from '@/src/constatns/routes'
 import { TOP_MENU_SLOT_ID } from '@/src/layouts/partials/TopMenu'
-import { ModalEnums } from '@/src/enum'
+import { FeatureEnum, ModalEnums } from '@/src/enum'
 import { useCustomerOptionsQuery } from '@/src/hooks/queries/use-customer-queries'
 import { useProductsQuery } from '@/src/hooks/queries/use-product-queries'
 import { useProformaQuery } from '@/src/hooks/queries/use-proforma-queries'
@@ -31,6 +31,7 @@ import { ICustomerOption, IProduct, IWarehouse, SelectOption } from '@/src/inter
 import { useAppDispatch } from '@/src/state/redux-hooks/reduxHooks'
 import { openModal } from '@/src/state/shared/modal'
 import { openPdfTab } from '@/src/utils/files'
+import { useFeatures } from '@/src/hooks/use-features'
 import ProformaTotals from '@/src/components/proformas/ProformaTotals'
 import ProformaSteps from '@/src/components/proformas/ProformaSteps'
 import ProformaPickList from '@/src/components/proformas/ProformaPickList'
@@ -66,6 +67,7 @@ const CreateProforma = ({ proformaId }: Props) => {
   const isEdit = !!proformaId
   const { t } = useTranslation(['proforma', 'g'])
   const showError = useErrorToast()
+  const hasPdf = useFeatures().hasFeature(FeatureEnum.PROFORMA_PDF)
   const { createProforma, updateProforma, getProformaPdf } = useProformaService()
   const dispatch = useAppDispatch()
   const navigate = useNavigate()
@@ -234,7 +236,7 @@ const CreateProforma = ({ proformaId }: Props) => {
     }
 
     // the tab for the PDF has to be opened right in the click, before waiting for the api
-    const pdfTab = openPdfTab()
+    const pdfTab = hasPdf ? openPdfTab() : null
 
     setIsSaving(true)
 
@@ -259,6 +261,8 @@ const CreateProforma = ({ proformaId }: Props) => {
 
       // the proforma is made, so it opens in a new tab together with the print dialog.
       // If that fails, it can be printed or downloaded later from the list
+      if (!hasPdf) return
+
       if (!pdfTab) {
         customToast.error(t('proforma:popupBlocked'))
         return
@@ -284,7 +288,7 @@ const CreateProforma = ({ proformaId }: Props) => {
     }
 
     // the tab for the PDF has to be opened right in the click, before waiting for the api
-    const pdfTab = openPdfTab()
+    const pdfTab = hasPdf ? openPdfTab() : null
 
     setIsSaving(true)
 
@@ -306,6 +310,8 @@ const CreateProforma = ({ proformaId }: Props) => {
       navigate(ROUTE_NAMES.proformas)
 
       // the changed proforma opens again in a new tab together with the print dialog
+      if (!hasPdf) return
+
       if (!pdfTab) {
         customToast.error(t('proforma:popupBlocked'))
         return

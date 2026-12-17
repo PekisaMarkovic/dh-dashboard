@@ -20,8 +20,6 @@
     "down": "Pomeri dole",
     "remove": "Ukloni pitanje"
   },
-  "title": "Web sajt",
-  "subtitle": "Ovde upravljate sadržajem svog web sajta. Izmene se na sajtu vide u roku od minut.",
   "notEnabled": "Vaša kompanija nema web sajt.",
   "tabs": {
     "label": "Stranice sajta",

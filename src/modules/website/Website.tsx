@@ -2,8 +2,6 @@ import { useCallback } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import EmptyComponent from '@/src/components/core/empty/EmptyComponent'
-import Heading from '@/src/components/core/typography/Heading'
-import Paragraph from '@/src/components/core/typography/Paragraph'
 import InfoGridSkeleton from '@/src/components/skeleton/InfoGridSkeleton'
 import ContactsTab from '@/src/components/website/ContactsTab'
 import GeneralTab from '@/src/components/website/GeneralTab'
@@ -22,7 +20,6 @@ const oneOf = <T extends string>(values: readonly T[], value: string | null, fal
   values.includes(value as T) ? (value as T) : fallback
 
 const WebsiteView = ({ website }: { website: IWebsite }) => {
-  const { t } = useTranslation(['website'])
   const [params, setParams] = useSearchParams()
 
   // without a page in the address the settings of the site are open
@@ -61,11 +58,6 @@ const WebsiteView = ({ website }: { website: IWebsite }) => {
 
   return (
     <div className="pb-8">
-      <div className="mb-4">
-        <Heading variant="3" text={t('website:title')} size="base" color="black" />
-        <Paragraph text={t('website:subtitle')} className="mt-2.5" />
-      </div>
-
       <div className="grid grid-cols-1 gap-6 md:grid-cols-[240px_1fr]">
         <div>
           <PagesSidebar

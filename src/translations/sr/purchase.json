@@ -1,6 +1,4 @@
 {
-  "title": "Uvoz robe iz dokumenta",
-  "description": "Otpremite sliku ili PDF računa sa kupljenim pićima. Čitaju se samo nazivi i količine, a vi sve proveravate pre nego što se doda na stanje.",
   "warehouse": "Magacin",
   "warehousePlh": "Izaberite magacin",
   "upload": "Upload dokument",

@@ -1,6 +1,4 @@
 {
-  "title": "Orders",
-  "subtitle": "The orders from your website, the newest first. Click an order to see the drinks and change the status (In progress when the courier takes it, Delivered when it is handed over).",
   "filterStatus": "Status",
   "allStatuses": "All statuses",
   "empty": "No orders.",

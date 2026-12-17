@@ -20,8 +20,6 @@
     "down": "Move down",
     "remove": "Remove the question"
   },
-  "title": "Website",
-  "subtitle": "Manage the content of your website here. Changes show on the site within a minute.",
   "notEnabled": "Your company has no website.",
   "tabs": {
     "label": "Pages of the site",

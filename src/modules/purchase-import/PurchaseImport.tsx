@@ -127,13 +127,10 @@ const PurchaseImport = () => {
   return (
     <div className="pb-8">
       <div className="rounded-xs-plus border-1 border-solid border-light-grey-alt bg-white p-5 md:p-6">
-        <Heading text={t('purchase:title')} variant="2" size="base" color="black" />
-        {!hasUploads && <Paragraph text={t('purchase:description')} size="sm" color="grey" className="mt-1" />}
-
         <input ref={fileInput} type="file" accept={ACCEPTED_FILES} onChange={handleFile} className="hidden" />
 
         {hasUploads ? (
-          <div className="mt-5 flex flex-col md:flex-row md:items-end gap-4">
+          <div className="flex flex-col md:flex-row md:items-end gap-4">
             <FormProvider {...methods}>
               <div className="w-full md:w-72">{warehouseSelect}</div>
             </FormProvider>
@@ -153,7 +150,7 @@ const PurchaseImport = () => {
         ) : (
           <>
             <FormProvider {...methods}>
-              <div className="mt-6 w-full md:w-72">{warehouseSelect}</div>
+              <div className="w-full md:w-72">{warehouseSelect}</div>
             </FormProvider>
 
             {/* the box of the first upload: a click on the button, or a file dropped on it, starts reading the document */}

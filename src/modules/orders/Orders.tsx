@@ -5,7 +5,6 @@ import SingleSelect from '@/src/components/core/select/SingleSelect'
 import Heading from '@/src/components/core/typography/Heading'
 import Paragraph from '@/src/components/core/typography/Paragraph'
 import OrderRow from '@/src/components/orders/OrderRow'
-import DataSection from '@/src/components/section/DataSection'
 import TableSkeleton from '@/src/components/skeleton/TableSkeleton'
 import { ModalEnums } from '@/src/enum'
 import customToast from '@/src/components/core/toast/CustomToast'
@@ -72,9 +71,9 @@ const Orders = () => {
   ]
 
   return (
-    <DataSection title={t('order:title')} subtitle={t('order:subtitle')}>
+    <div className="pb-8 flex flex-col gap-y-4">
       <FormProvider {...filterForm}>
-        <div className="w-full sm:w-64 mb-6">
+        <div className="w-full sm:w-64">
           <SingleSelect
             name="status"
             label={t('order:filterStatus')}
@@ -84,30 +83,32 @@ const Orders = () => {
         </div>
       </FormProvider>
 
-      {isPending ? (
-        <TableSkeleton columns={[0.5, 1, 1, 1, 1, 1]} rows={8} />
-      ) : orders.length ? (
-        <div>
-          <div className="hidden md:block border-b-1 border-b-light-grey-alt border-solid pl-4 pr-10 pb-3 pt-2">
-            <div className="grid grid-cols-6">
-              <Heading text={t('order:table.number')} variant="2" size="sm" color="grey" weight="medium" />
-              <Heading text={t('order:table.buyer')} variant="2" size="sm" color="grey" weight="medium" />
-              <Heading text={t('order:table.pickupDate')} variant="2" size="sm" color="grey" weight="medium" />
-              <Heading text={t('order:table.createdAt')} variant="2" size="sm" color="grey" weight="medium" />
-              <Heading text={t('order:table.total')} variant="2" size="sm" color="grey" weight="medium" />
-              <Heading text={t('order:table.status')} variant="2" size="sm" color="grey" weight="medium" />
+      <div className="bg-white rounded-sm border-1 border-light-grey-alt border-solid p-3 md:p-6">
+        {isPending ? (
+          <TableSkeleton columns={[0.5, 1, 1, 1, 1, 1]} rows={8} />
+        ) : orders.length ? (
+          <div>
+            <div className="hidden md:block border-b-1 border-b-light-grey-alt border-solid pl-4 pr-10 pb-3 pt-2">
+              <div className="grid grid-cols-6">
+                <Heading text={t('order:table.number')} variant="2" size="sm" color="grey" weight="medium" />
+                <Heading text={t('order:table.buyer')} variant="2" size="sm" color="grey" weight="medium" />
+                <Heading text={t('order:table.pickupDate')} variant="2" size="sm" color="grey" weight="medium" />
+                <Heading text={t('order:table.createdAt')} variant="2" size="sm" color="grey" weight="medium" />
+                <Heading text={t('order:table.total')} variant="2" size="sm" color="grey" weight="medium" />
+                <Heading text={t('order:table.status')} variant="2" size="sm" color="grey" weight="medium" />
+              </div>
             </div>
-          </div>
 
-          {orders.map((order) => (
-            <OrderRow key={order.orderId} order={order} onClick={handleOpen(order)} dropdownOptions={options(order)} />
-          ))}
-        </div>
-      ) : (
-        <Paragraph text={t('order:empty')} size="sm" />
-      )}
-      {!isPending && <ListPagination page={page} totalPages={data?.meta.totalPages ?? 1} onPageChange={setPage} />}
-    </DataSection>
+            {orders.map((order) => (
+              <OrderRow key={order.orderId} order={order} onClick={handleOpen(order)} dropdownOptions={options(order)} />
+            ))}
+          </div>
+        ) : (
+          <Paragraph text={t('order:empty')} size="sm" />
+        )}
+        {!isPending && <ListPagination page={page} totalPages={data?.meta.totalPages ?? 1} onPageChange={setPage} />}
+      </div>
+    </div>
   )
 }
 

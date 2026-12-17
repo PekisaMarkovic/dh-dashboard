@@ -13,7 +13,6 @@ import { useDebouncedValue } from '@/src/hooks/use-debounced-value'
 import ListPagination from '@/src/components/core/paggination/ListPagination'
 import { usePageState } from '@/src/hooks/use-page-state'
 import TableSkeleton from '@/src/components/skeleton/TableSkeleton'
-import DataSection from '@/src/components/section/DataSection'
 import { ModalEnums } from '@/src/enum'
 import { ConfirmModalData } from '@/src/components/modal/ConfirmModal'
 import { useProformasQuery } from '@/src/hooks/queries/use-proforma-queries'
@@ -174,22 +173,20 @@ const SavedProformas = ({ customerId, status }: Props) => {
   if (customerId) return table
 
   return (
-    <DataSection
-      title={t('proforma:saved.title')}
-      subtitle={t('proforma:saved.subtitle')}
-      element={
-        <div className="mb-6 flex flex-wrap items-end gap-4">
-          <FormProvider {...searchForm}>
-            <div className="w-full sm:w-72">
-              <InputText name="search" label={t('g:search')} placeholder={t('proforma:saved.search')} />
-            </div>
-          </FormProvider>
+    <div className="pb-8 flex flex-col gap-y-4">
+      <div className="flex flex-wrap items-center gap-4">
+        <FormProvider {...searchForm}>
+          <div className="w-full sm:w-72">
+            <InputText name="search" label={t('g:search')} placeholder={t('proforma:saved.search')} />
+          </div>
+        </FormProvider>
+        <div className="ml-auto">
           <MainButton text={t('proforma:create')} variant="contained" size="medium" onClick={handleCreate} />
         </div>
-      }
-    >
-      {table}
-    </DataSection>
+      </div>
+
+      <div className="bg-white rounded-sm border-1 border-light-grey-alt border-solid p-3 md:p-6">{table}</div>
+    </div>
   )
 }
 

@@ -28,8 +28,6 @@
   "created": "Predračun {{number}} je napravljen.",
   "addAtLeastOne": "Prvo dodajte bar jedno piće.",
   "saved": {
-    "title": "Predračuni",
-    "subtitle": "Kliknite na predračun da vidite stavke.",
     "customer": "Kupac",
     "date": "Datum",
     "createdBy": "Napravio",
@@ -47,23 +45,15 @@
   "remove": "Ukloni",
   "edit": {
     "option": "Izmeni",
-    "title": "Izmeni predračun",
-    "subtitle": "Promenite stavke, količinu, cenu ili popust i sačuvajte. Stanje se koriguje za razliku.",
     "save": "Sačuvaj izmene",
     "updated": "Predračun {{number}} je izmenjen."
   },
   "createModal": {
-    "title": "Napravi predračun",
-    "subtitle": "Proverite stavke, po potrebi promenite količinu, cenu ili rabat, izaberite kupca i napravite predračun. Pića se skidaju sa stanja.",
     "noItems": "Još nema pića na predračunu. Kliknite \"Nazad\" da ih izaberete."
   },
   "steps": {
     "pick": "Pića",
     "review": "Pregled"
-  },
-  "pick": {
-    "title": "Dodaj pića",
-    "subtitle": "Izaberite magacin i unesite količinu za svako piće koje želite na predračunu. Zatim kliknite Dalje."
   },
   "download": "Preuzmi",
   "status": {

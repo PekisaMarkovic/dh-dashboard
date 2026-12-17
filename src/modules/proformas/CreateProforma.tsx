@@ -391,22 +391,6 @@ const CreateProforma = ({ proformaId }: Props) => {
       <div className="flex flex-col md:h-full mb-6 md:mb-0 bg-white rounded-sm border-1 border-light-grey-alt border-solid p-4">
         <div className="shrink-0">
           {headerSlot && createPortal(<ProformaSteps step={isPick ? 1 : 2} />, headerSlot)}
-          {/* on a bigger screen the steps say enough, the height goes to the products */}
-          <div className="md:hidden mb-4">
-            <Heading
-              text={isPick ? t('proforma:pick.title') : isEdit ? t('proforma:edit.title') : t('proforma:createModal.title')}
-              variant="2"
-              size="base"
-              color="black"
-            />
-            <Paragraph
-              text={isPick ? t('proforma:pick.subtitle') : isEdit ? t('proforma:edit.subtitle') : t('proforma:createModal.subtitle')}
-              size="sm"
-              color="grey"
-              className="mt-1"
-            />
-          </div>
-
           {/* the same filters on both steps: search, warehouse, customer */}
           <div className="flex flex-wrap items-start gap-4">
             {(!isPick || products.length > 0 || search !== '') && (

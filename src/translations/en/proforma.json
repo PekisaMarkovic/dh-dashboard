@@ -28,8 +28,6 @@
   "created": "Proforma {{number}} created.",
   "addAtLeastOne": "Add at least one drink first.",
   "saved": {
-    "title": "Proformas",
-    "subtitle": "Click a proforma to see its items.",
     "customer": "Customer",
     "date": "Date",
     "createdBy": "Created by",
@@ -47,23 +45,15 @@
   "remove": "Remove",
   "edit": {
     "option": "Edit",
-    "title": "Edit proforma",
-    "subtitle": "Change the items, quantity, price or discount and save. The stock is corrected by the difference.",
     "save": "Save changes",
     "updated": "Proforma {{number}} was changed."
   },
   "createModal": {
-    "title": "Create proforma",
-    "subtitle": "Check the items, change the quantity, price or discount if needed, pick a customer and create the proforma. The drinks are taken off the stock.",
     "noItems": "No drinks on the proforma yet. Click \"Back\" to choose them."
   },
   "steps": {
     "pick": "Drinks",
     "review": "Review"
-  },
-  "pick": {
-    "title": "Add drinks",
-    "subtitle": "Pick a warehouse and set the quantity for every drink you want on the proforma. Then click Next."
   },
   "download": "Download",
   "status": {

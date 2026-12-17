@@ -1,6 +1,4 @@
 {
-  "title": "Import goods from a document",
-  "description": "Upload an image or a PDF of an invoice with the bought drinks. Only the names and quantities are read, and you check everything before it is added to the stock.",
   "warehouse": "Warehouse",
   "warehousePlh": "Select a warehouse",
   "upload": "Upload document",

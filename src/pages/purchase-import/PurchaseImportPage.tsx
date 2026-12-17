@@ -1,9 +1,9 @@
 import GeneralLayout from '@/src/layouts/GeneralLayout'
-import PurchaseImport from '@/src/modules/purchase-import/PurchaseImport'
+import PurchaseImportHistory from '@/src/modules/purchase-import/PurchaseImportHistory'
 
 const PurchaseImportPage = () => (
   <GeneralLayout isBottomHidden>
-    <PurchaseImport />
+    <PurchaseImportHistory />
   </GeneralLayout>
 )
 

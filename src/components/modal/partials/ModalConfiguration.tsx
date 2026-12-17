@@ -69,7 +69,7 @@ const ModalConfiguration = ({ variant = 'old', onClose, children }: PropsWithChi
   const { modal } = useAppSelector(selectModal)
   const styles = getCustomStyles(variant, isPhone)
   // a short modal with a select: the open list goes over the edge instead of being cut off
-  const isOverflowVisible = modal === ModalEnums.VARIANT
+  const isOverflowVisible = modal === ModalEnums.VARIANT || modal === ModalEnums.PURCHASE_UPLOAD
 
   const handleClose = useCallback(() => {
     if (onClose) onClose()

@@ -8,6 +8,7 @@ import InviteModal from '@/src/components/modal/company/InviteModal'
 import ProformaDetailModal from '@/src/components/modal/proformas/ProformaDetailModal'
 import OrderDetailModal from '@/src/components/modal/orders/OrderDetailModal'
 import CancelOrderModal from '@/src/components/modal/orders/CancelOrderModal'
+import PurchaseUploadModal from '@/src/components/modal/purchase-import/PurchaseUploadModal'
 import PurchaseImportModal from '@/src/components/modal/purchase-import/PurchaseImportModal'
 import ProductModal from '@/src/components/modal/products/ProductModal'
 import CategoryModal from '@/src/components/modal/categories/CategoryModal'
@@ -57,6 +58,9 @@ const MainModal = ({ variant }: Props) => {
 
       case ModalEnums.PURCHASE_IMPORT:
         return <PurchaseImportModal />
+
+      case ModalEnums.PURCHASE_UPLOAD:
+        return <PurchaseUploadModal />
 
       case ModalEnums.INVITE:
         return <InviteModal />

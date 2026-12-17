@@ -23,7 +23,6 @@
     "added_toast": "Added to stock: {{count}}"
   },
   "history": {
-    "title": "Import history",
     "empty": "No documents were uploaded yet.",
     "lines": "Added {{applied}} of {{count}} lines",
     "review": "Review",
@@ -46,10 +45,12 @@
     "deleteTitle": "Delete the document",
     "deleteConfirm": "Are you sure you want to remove \"{{name}}\" from the history? The quantities that were already added to the stock stay."
   },
-  "dropTitle": "Upload a document",
-  "dropPhone": "Choose a file or take a photo of the document",
-  "dropDesktop": "Drop a file here or choose it",
   "formats": "PDF, JPG or PNG up to 5 MB",
   "tooBig": "The document is bigger than {{maxMb}} MB.",
-  "wrongType": "Only PDF, JPG, PNG and WEBP are allowed."
+  "wrongType": "Only PDF, JPG, PNG and WEBP are allowed.",
+  "file": "Document",
+  "chooseFile": "Choose document",
+  "changeFile": "Change",
+  "removeFile": "Remove",
+  "fileRequired": "Choose a document."
 }

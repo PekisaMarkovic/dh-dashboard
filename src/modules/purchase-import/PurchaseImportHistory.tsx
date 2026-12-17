@@ -1,5 +1,6 @@
 import { FormProvider, useForm, useWatch } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
+import MainButton from '@/src/components/core/buttons/MainButton'
 import InputText from '@/src/components/core/input/InputText'
 import ListPagination from '@/src/components/core/paggination/ListPagination'
 import Heading from '@/src/components/core/typography/Heading'
@@ -10,6 +11,7 @@ import { ModalEnums } from '@/src/enum'
 import { useDebouncedValue } from '@/src/hooks/use-debounced-value'
 import { usePageState } from '@/src/hooks/use-page-state'
 import { usePurchaseImportsQuery } from '@/src/hooks/queries/use-purchase-import-queries'
+import { useWarehousesQuery } from '@/src/hooks/queries/use-warehouse-queries'
 import { ConfirmModalData } from '@/src/components/modal/ConfirmModal'
 import { useErrorToast } from '@/src/hooks/use-error-toast'
 import { useRefreshData } from '@/src/hooks/queries/use-refresh-data'
@@ -22,7 +24,7 @@ import customToast from '@/src/components/core/toast/CustomToast'
 
 const NO_IMPORTS: IPurchaseImport[] = []
 
-// every uploaded document: a click opens it, to check it again or to add the lines that were left out
+// the page of the import: a new document is uploaded in a window, and every uploaded one is listed: a click opens it, to check it again or to add the lines that were left out
 const PurchaseImportHistory = () => {
   const { t } = useTranslation(['purchase', 'g'])
   const dispatch = useAppDispatch()
@@ -30,12 +32,23 @@ const PurchaseImportHistory = () => {
   const { deleteImport } = usePurchaseImportService()
   const { afterPurchaseImport } = useRefreshData()
   const filterForm = useForm()
+  const warehouses = useWarehousesQuery()
   // the search waits for a pause in typing, then the api returns the matching page
   const search = useDebouncedValue((useWatch({ control: filterForm.control, name: 'search' }) || '').trim())
   const [page, setPage] = usePageState([search])
   // every page and search is cached: the page before stays visible while the next one loads
   const { data, isPending } = usePurchaseImportsQuery({ page, search })
   const imports = data?.items ?? NO_IMPORTS
+
+  const handleUpload = () => {
+    if (!warehouses.data?.length) {
+      customToast.error(t('purchase:noWarehouses'))
+
+      return
+    }
+
+    dispatch(openModal({ modal: ModalEnums.PURCHASE_UPLOAD }))
+  }
 
   const handleOpen = (purchaseImportId: number) => () => dispatch(openModal({ modal: ModalEnums.PURCHASE_IMPORT, data: { purchaseImportId } }))
 
@@ -79,15 +92,16 @@ const PurchaseImportHistory = () => {
   }
 
   return (
-    <div className="mt-8">
-      <div className="flex flex-wrap items-center justify-between gap-4 mb-3">
-        <Heading text={t('purchase:history.title')} variant="2" size="base" color="grey" />
-
+    <div className="pb-8">
+      <div className="flex flex-wrap items-center gap-4 mb-4">
         <FormProvider {...filterForm}>
           <div className="w-full sm:w-72">
             <InputText name="search" label={t('g:search')} placeholder={t('purchase:history.search')} />
           </div>
         </FormProvider>
+        <div className="ml-auto">
+          <MainButton text={t('purchase:upload')} variant="contained" size="medium" onClick={handleUpload} isInactive={warehouses.isPending} />
+        </div>
       </div>
 
       <div className="bg-white rounded-sm border-1 border-light-grey-alt border-solid p-6">

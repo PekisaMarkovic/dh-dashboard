@@ -67,5 +67,88 @@
     "invoiceName": "Name on the invoice",
     "invoiceNamePlh": "Milutin Milutinovic",
     "saved": "Company data saved."
+  },
+  "tabs": {
+    "label": "Parts of the company page",
+    "info": "Company",
+    "users": "Users",
+    "invitations": "Invitations",
+    "features": "Features"
+  },
+  "features": {
+    "title": "Your plan",
+    "subtitle": "Take only what you need and add the rest when you need it.",
+    "includes": "You also get: {{names}}",
+    "active": "Active",
+    "requested": "Request sent",
+    "upgrade": "Request upgrade",
+    "sent": "The upgrade request was sent.",
+    "names": {
+      "warehouses": "Warehouses",
+      "categories": "Categories",
+      "drinks": "Drinks",
+      "proformas": "Proformas and customers",
+      "packaging": "Packaging",
+      "purchaseImport": "Purchase import",
+      "website": "Website",
+      "orders": "Orders"
+    },
+    "descriptions": {
+      "warehouses": "Stock per warehouse.",
+      "categories": "Grouping drinks into categories.",
+      "drinks": "The list of drinks, prices, stock and warnings.",
+      "proformas": "Proformas, customers and sales statistics.",
+      "packaging": "Returnable packaging owed by customers.",
+      "purchaseImport": "Entering a purchase from a file or a photo with AI.",
+      "website": "Your website with the drinks menu.",
+      "orders": "Visitors of the site can order."
+    },
+    "allActive": "You use everything we offer.",
+    "count": "{{active}} of {{total}} active",
+    "available": "Available to add",
+    "yours": "Your features",
+    "requestedHint": "The request was sent, we will get back to you.",
+    "highlights": {
+      "warehouses": [
+        "Several warehouses in one company",
+        "A default warehouse for faster entry",
+        "Stock kept per warehouse"
+      ],
+      "categories": [
+        "A clear list by kind",
+        "A filter in the drinks menu of the site",
+        "One drink in several categories"
+      ],
+      "drinks": [
+        "Prices, codes and pictures",
+        "Warnings when stock runs low",
+        "A daily email of what is running out"
+      ],
+      "proformas": [
+        "A PDF proforma in a few clicks",
+        "Stock goes down by itself",
+        "Who paid and who owes you"
+      ],
+      "packaging": [
+        "How much packaging each customer owes",
+        "A record of returned packaging",
+        "The debt is counted from proformas"
+      ],
+      "purchaseImport": [
+        "Take a photo of the supplier invoice",
+        "AI reads the items and quantities",
+        "Check and save with one click"
+      ],
+      "website": [
+        "You edit the pages and sections",
+        "The drinks menu fills from your list",
+        "Settings for Google (SEO)"
+      ],
+      "orders": [
+        "Customers order on your site",
+        "An email to you and the buyer",
+        "Statuses from received to delivered"
+      ]
+    }
   }
 }

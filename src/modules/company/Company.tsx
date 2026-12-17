@@ -1,4 +1,7 @@
 import { useTranslation } from 'react-i18next'
+import { useSearchParams } from 'react-router-dom'
+import TabBar from '@/src/components/core/navigation/TabBar'
+import CompanyFeatures from '@/src/components/company/CompanyFeatures'
 import MainButton from '@/src/components/core/buttons/MainButton'
 import customToast from '@/src/components/core/toast/CustomToast'
 import { useErrorToast } from '@/src/hooks/use-error-toast'
@@ -26,6 +29,8 @@ import { formatDate } from '@/src/utils/date'
 const NO_USERS: ICompanyUser[] = []
 const NO_INVITATIONS: IInvitation[] = []
 
+const TABS = ['info', 'users', 'invitations', 'features'] as const
+
 const Company = () => {
   const { t } = useTranslation(['company', 'g'])
   const showError = useErrorToast()
@@ -33,6 +38,10 @@ const Company = () => {
   const { afterInvitationChange } = useRefreshData()
   const dispatch = useAppDispatch()
   const { user } = useAppSelector(selectAuthUser)
+  // the open tab is in the address, a refresh opens the same one
+  const [params, setParams] = useSearchParams()
+  const tab = TABS.find((id) => id === params.get('tab')) ?? 'info'
+  const handleTab = (id: (typeof TABS)[number]) => setParams({ tab: id }, { replace: true })
   const companyId = user?.companyId
   // everything is cached: a visit after the first one shows it right away
   const companyQuery = useCompanyQuery(companyId)
@@ -73,100 +82,110 @@ const Company = () => {
       : [{ content: { type: 'button', text: t('company:invitations.resend'), onClick: handleResend(invitation) } }]
 
   return (
-    <div className="pb-8">
-      <DataSection
-        title={t('company:info.title')}
-        subtitle={t('company:info.subtitle')}
-        element={
-          <div className="mb-6">
-            <button
-              type="button"
-              title={t('company:info.edit')}
-              aria-label={t('company:info.edit')}
-              disabled={!company}
-              onClick={handleEdit}
-              className="flex items-center justify-center h-10 w-10 rounded-full border-1 border-solid border-light-grey-alt hover:bg-light-grey-transparent disabled:cursor-not-allowed disabled:opacity-50"
-            >
-              <GeneralIcons type="Edit" />
-            </button>
-          </div>
-        }
-      >
-        {!isLoad ? (
-          <InfoGridSkeleton items={8} />
-        ) : (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 gap-y-6">
-            {[
-              { label: t('company:info.name'), value: company?.name },
-              { label: t('company:info.street'), value: company?.street },
-              { label: t('company:info.city'), value: company?.city },
-              { label: t('company:info.pib'), value: company?.pib },
-              { label: t('company:info.registrationNumber'), value: company?.registrationNumber },
-              { label: t('company:info.phone'), value: company?.phone || t('company:info.noPhone') },
-              { label: t('company:info.invoiceName'), value: company?.invoiceName || t('company:info.noInvoiceName') },
-              { label: t('company:info.bankAccount'), value: company?.bankAccount },
-              { label: t('company:info.created'), value: company ? formatDate(company.createdAt) : '' },
-            ].map(({ label, value }) => (
-              <CompanyInfoItem key={label} label={label} value={value} />
-            ))}
-          </div>
-        )}
-      </DataSection>
+    <div className="pb-8 flex flex-col">
+      <TabBar label={t('company:tabs.label')} active={tab} onChange={handleTab} tabs={TABS.map((id) => ({ id, label: t(`company:tabs.${id}`) }))} />
 
-      <DataSection
-        title={t('company:users.title')}
-        subtitle={t('company:users.subtitle')}
-        element={
-          <div className="mb-6">
-            <MainButton text={t('company:users.addEmployee')} variant="contained" size="medium" onClick={handleInvite} />
-          </div>
-        }
-      >
-        {!isLoad ? (
-          <TableSkeleton columns={[1, 1, 1, 1]} rows={4} />
-        ) : (
-          <>
-            <div className="hidden md:block border-b-1 border-b-light-grey-alt border-solid px-4 pb-3 pt-2">
-              <div className="grid grid-cols-4">
-                <Heading text={t('company:users.name')} variant="2" size="sm" color="grey" weight="medium" />
-                <Heading text={t('company:users.email')} variant="2" size="sm" color="grey" weight="medium" />
-                <Heading text={t('company:users.role')} variant="2" size="sm" color="grey" weight="medium" />
-                <Heading text={t('company:users.joined')} variant="2" size="sm" color="grey" weight="medium" />
-              </div>
+      {tab === 'info' && (
+        <DataSection
+          title={t('company:info.title')}
+          subtitle={t('company:info.subtitle')}
+          element={
+            <div className="mb-6">
+              <button
+                type="button"
+                title={t('company:info.edit')}
+                aria-label={t('company:info.edit')}
+                disabled={!company}
+                onClick={handleEdit}
+                className="flex items-center justify-center h-10 w-10 rounded-full border-1 border-solid border-light-grey-alt hover:bg-light-grey-transparent disabled:cursor-not-allowed disabled:opacity-50"
+              >
+                <GeneralIcons type="Edit" />
+              </button>
             </div>
-            {users.map((u) => (
-              <CompanyUserRow key={u.userId} user={u} />
-            ))}
-            {!users.length && <Paragraph text={t('company:users.empty')} size="sm" className="mt-3" />}
-            <ListPagination page={usersPage} totalPages={usersQuery.data?.meta.totalPages ?? 1} onPageChange={setUsersPage} />
-          </>
-        )}
-      </DataSection>
-
-      <DataSection title={t('company:invitations.title')} subtitle={t('company:invitations.subtitle')}>
-        {!isLoad ? (
-          <TableSkeleton columns={[1, 1, 1, 1, 0.4]} rows={3} />
-        ) : (
-          <>
-            <div className="hidden md:block border-b-1 border-b-light-grey-alt border-solid pl-4 pr-10 pb-3 pt-2">
-              <div className="grid grid-cols-5">
-                <Heading text={t('company:invitations.email')} variant="2" size="sm" color="grey" weight="medium" />
-                <Heading text={t('company:invitations.status')} variant="2" size="sm" color="grey" weight="medium" />
-                <Heading text={t('company:invitations.sentAt')} variant="2" size="sm" color="grey" weight="medium" />
-                <Heading text={t('company:invitations.expiresAt')} variant="2" size="sm" color="grey" weight="medium" />
-                <span />
-              </div>
-            </div>
-            <div>
-              {invitations.map((i) => (
-                <InvitationRow key={i.invitationId} invitation={i} dropdownOptions={invitationOptions(i)} />
+          }
+        >
+          {!isLoad ? (
+            <InfoGridSkeleton items={8} />
+          ) : (
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 gap-y-6">
+              {[
+                { label: t('company:info.name'), value: company?.name },
+                { label: t('company:info.street'), value: company?.street },
+                { label: t('company:info.city'), value: company?.city },
+                { label: t('company:info.pib'), value: company?.pib },
+                { label: t('company:info.registrationNumber'), value: company?.registrationNumber },
+                { label: t('company:info.phone'), value: company?.phone || t('company:info.noPhone') },
+                { label: t('company:info.invoiceName'), value: company?.invoiceName || t('company:info.noInvoiceName') },
+                { label: t('company:info.bankAccount'), value: company?.bankAccount },
+                { label: t('company:info.created'), value: company ? formatDate(company.createdAt) : '' },
+              ].map(({ label, value }) => (
+                <CompanyInfoItem key={label} label={label} value={value} />
               ))}
             </div>
-            {!invitations.length && <Paragraph text={t('company:invitations.empty')} size="sm" className="mt-3" />}
-            <ListPagination page={invitationsPage} totalPages={invitationsQuery.data?.meta.totalPages ?? 1} onPageChange={setInvitationsPage} />
-          </>
-        )}
-      </DataSection>
+          )}
+        </DataSection>
+      )}
+
+      {tab === 'users' && (
+        <DataSection
+          title={t('company:users.title')}
+          subtitle={t('company:users.subtitle')}
+          element={
+            <div className="mb-6">
+              <MainButton text={t('company:users.addEmployee')} variant="contained" size="medium" onClick={handleInvite} />
+            </div>
+          }
+        >
+          {!isLoad ? (
+            <TableSkeleton columns={[1, 1, 1, 1]} rows={4} />
+          ) : (
+            <>
+              <div className="hidden md:block border-b-1 border-b-light-grey-alt border-solid px-4 pb-3 pt-2">
+                <div className="grid grid-cols-4">
+                  <Heading text={t('company:users.name')} variant="2" size="sm" color="grey" weight="medium" />
+                  <Heading text={t('company:users.email')} variant="2" size="sm" color="grey" weight="medium" />
+                  <Heading text={t('company:users.role')} variant="2" size="sm" color="grey" weight="medium" />
+                  <Heading text={t('company:users.joined')} variant="2" size="sm" color="grey" weight="medium" />
+                </div>
+              </div>
+              {users.map((u) => (
+                <CompanyUserRow key={u.userId} user={u} />
+              ))}
+              {!users.length && <Paragraph text={t('company:users.empty')} size="sm" className="mt-3" />}
+              <ListPagination page={usersPage} totalPages={usersQuery.data?.meta.totalPages ?? 1} onPageChange={setUsersPage} />
+            </>
+          )}
+        </DataSection>
+      )}
+
+      {tab === 'invitations' && (
+        <DataSection title={t('company:invitations.title')} subtitle={t('company:invitations.subtitle')}>
+          {!isLoad ? (
+            <TableSkeleton columns={[1, 1, 1, 1, 0.4]} rows={3} />
+          ) : (
+            <>
+              <div className="hidden md:block border-b-1 border-b-light-grey-alt border-solid pl-4 pr-10 pb-3 pt-2">
+                <div className="grid grid-cols-5">
+                  <Heading text={t('company:invitations.email')} variant="2" size="sm" color="grey" weight="medium" />
+                  <Heading text={t('company:invitations.status')} variant="2" size="sm" color="grey" weight="medium" />
+                  <Heading text={t('company:invitations.sentAt')} variant="2" size="sm" color="grey" weight="medium" />
+                  <Heading text={t('company:invitations.expiresAt')} variant="2" size="sm" color="grey" weight="medium" />
+                  <span />
+                </div>
+              </div>
+              <div>
+                {invitations.map((i) => (
+                  <InvitationRow key={i.invitationId} invitation={i} dropdownOptions={invitationOptions(i)} />
+                ))}
+              </div>
+              {!invitations.length && <Paragraph text={t('company:invitations.empty')} size="sm" className="mt-3" />}
+              <ListPagination page={invitationsPage} totalPages={invitationsQuery.data?.meta.totalPages ?? 1} onPageChange={setInvitationsPage} />
+            </>
+          )}
+        </DataSection>
+      )}
+
+      {tab === 'features' && <CompanyFeatures />}
     </div>
   )
 }

@@ -67,5 +67,88 @@
     "invoiceName": "Ime na fakturi",
     "invoiceNamePlh": "Milutin Milutinović",
     "saved": "Podaci o firmi su sačuvani."
+  },
+  "tabs": {
+    "label": "Delovi stranice firme",
+    "info": "Kompanija",
+    "users": "Korisnici",
+    "invitations": "Pozivnice",
+    "features": "Funkcionalnosti"
+  },
+  "features": {
+    "title": "Vaš paket",
+    "subtitle": "Uzmite samo ono što vam treba, a ostalo dodajte kad zatreba.",
+    "includes": "Uz ovo dobijate i: {{names}}",
+    "active": "Aktivno",
+    "requested": "Zahtev poslat",
+    "upgrade": "Zatraži nadogradnju",
+    "sent": "Zahtev za nadogradnju je poslat.",
+    "names": {
+      "warehouses": "Magacini",
+      "categories": "Kategorije",
+      "drinks": "Pića",
+      "proformas": "Predračuni i kupci",
+      "packaging": "Ambalaža",
+      "purchaseImport": "Uvoz nabavke",
+      "website": "Web sajt",
+      "orders": "Porudžbine"
+    },
+    "descriptions": {
+      "warehouses": "Zalihe po magacinima.",
+      "categories": "Grupisanje pića po kategorijama.",
+      "drinks": "Lista pića, cene, zalihe i upozorenja.",
+      "proformas": "Predračuni, kupci i statistika prodaje.",
+      "packaging": "Praćenje povratne ambalaže po kupcima.",
+      "purchaseImport": "Unos nabavke iz fajla ili slike uz pomoć AI.",
+      "website": "Vaš sajt sa kartom pića.",
+      "orders": "Posetioci sajta mogu da naruče."
+    },
+    "allActive": "Koristite sve što nudimo.",
+    "count": "Aktivno {{active}} od {{total}}",
+    "available": "Dostupno za nadogradnju",
+    "yours": "Vaše funkcionalnosti",
+    "requestedHint": "Zahtev je poslat, javićemo vam se.",
+    "highlights": {
+      "warehouses": [
+        "Više magacina za jednu firmu",
+        "Podrazumevani magacin za brži unos",
+        "Zalihe odvojene po magacinu"
+      ],
+      "categories": [
+        "Pregledna lista po vrstama",
+        "Filter na karti pića na sajtu",
+        "Jedno piće u više kategorija"
+      ],
+      "drinks": [
+        "Cene, šifre i slike artikala",
+        "Upozorenja kad zaliha padne",
+        "Dnevni mejl sa onim što ponestaje"
+      ],
+      "proformas": [
+        "Predračun u PDF-u za par klikova",
+        "Zalihe se same umanjuju",
+        "Ko je platio, a ko vam duguje"
+      ],
+      "packaging": [
+        "Koliko ambalaže duguje koji kupac",
+        "Evidencija vraćene ambalaže",
+        "Dug se računa sam iz predračuna"
+      ],
+      "purchaseImport": [
+        "Slikajte račun dobavljača",
+        "AI prepoznaje artikle i količine",
+        "Proverite pa jednim klikom upišite"
+      ],
+      "website": [
+        "Stranice i sekcije uređujete sami",
+        "Karta pića se puni iz vaše liste",
+        "Podešavanja za Google (SEO)"
+      ],
+      "orders": [
+        "Kupci naručuju preko sajta",
+        "Mejl vama i kupcu za svaku porudžbinu",
+        "Statusi od prijema do isporuke"
+      ]
+    }
   }
 }

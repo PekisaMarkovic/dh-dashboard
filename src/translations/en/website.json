@@ -3,7 +3,7 @@
     "picked": "Picked categories",
     "empty": "Add at least one category.",
     "none": "You have no categories. Create one, then add it here.",
-    "noDrinks": "No drinks, not shown on the site",
+    "noProducts": "No drinks, not shown on the site",
     "titlePlaceholder": "e.g. Pick a category",
     "up": "Move up",
     "down": "Move down",
@@ -74,7 +74,7 @@
     "pickedRequired": "Pick at least one featured drink.",
     "added": "Added",
     "loading": "Loading…",
-    "firstDrinks": "The first drinks of the menu, type to search",
+    "firstProducts": "The first drinks of the menu, type to search",
     "pickedOdd": "The number of drinks has to be even (2, 4, 6, 8 or 10) because the site shows them in pairs: add one more or remove one."
   },
   "image": {
@@ -158,7 +158,7 @@
       "paragraph1": "First paragraph",
       "paragraph2": "Second paragraph",
       "image": "Picture",
-      "drinks": "At least one recommended drink",
+      "products": "At least one recommended drink",
       "html": "Text"
     }
   },

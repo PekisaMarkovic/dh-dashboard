@@ -5,7 +5,7 @@ import { useTranslation } from 'react-i18next'
 import { useNavigate } from 'react-router-dom'
 import Skeleton from '@/src/components/skeleton/Skeleton'
 import TableSkeleton from '@/src/components/skeleton/TableSkeleton'
-import DrinkImage from '@/src/components/drinks/DrinkImage'
+import ProductImage from '@/src/components/products/ProductImage'
 import MainButton from '@/src/components/core/buttons/MainButton'
 import SingleSelect from '@/src/components/core/select/SingleSelect'
 import customToast from '@/src/components/core/toast/CustomToast'
@@ -21,13 +21,13 @@ import { ROUTE_NAMES } from '@/src/constatns/routes'
 import { TOP_MENU_SLOT_ID } from '@/src/layouts/partials/TopMenu'
 import { ModalEnums } from '@/src/enum'
 import { useCustomerOptionsQuery } from '@/src/hooks/queries/use-customer-queries'
-import { useDrinksQuery } from '@/src/hooks/queries/use-drink-queries'
+import { useProductsQuery } from '@/src/hooks/queries/use-product-queries'
 import { useProformaQuery } from '@/src/hooks/queries/use-proforma-queries'
 import { useWarehousesQuery } from '@/src/hooks/queries/use-warehouse-queries'
 import { useRefreshData } from '@/src/hooks/queries/use-refresh-data'
 import { useProformaService } from '@/src/services/use-proforma-service'
 import { useRoles } from '@/src/hooks/use-roles'
-import { ICustomerOption, IDrink, IWarehouse, SelectOption } from '@/src/interfaces'
+import { ICustomerOption, IProduct, IWarehouse, SelectOption } from '@/src/interfaces'
 import { useAppDispatch } from '@/src/state/redux-hooks/reduxHooks'
 import { openModal } from '@/src/state/shared/modal'
 import { openPdfTab } from '@/src/utils/files'
@@ -39,9 +39,9 @@ import { lineCents, vatCents } from '@/src/utils/money'
 
 const NO_WAREHOUSES: IWarehouse[] = []
 const NO_CUSTOMERS: ICustomerOption[] = []
-const NO_DRINKS: IDrink[] = []
+const NO_PRODUCTS: IProduct[] = []
 // the list takes the whole height of the screen and scrolls, so a page holds more than the usual 10
-const DRINKS_PER_PAGE = 30
+const PRODUCTS_PER_PAGE = 30
 
 type Quantities = Record<number, number>
 
@@ -75,7 +75,7 @@ const CreateProforma = ({ proformaId }: Props) => {
     defaultValues: { warehouse: undefined, customer: undefined, search: '' },
   })
   const selected = useWatch({ control: methods.control, name: 'warehouse' })
-  // the search waits for a pause in typing, then the api returns the matching page of drinks
+  // the search waits for a pause in typing, then the api returns the matching page of products
   const search = useDebouncedValue((useWatch({ control: methods.control, name: 'search' }) || '').trim())
   const customer = useWatch({ control: methods.control, name: 'customer' })
   // the lists come from the cache: a visit after the first one shows them right away
@@ -84,10 +84,10 @@ const CreateProforma = ({ proformaId }: Props) => {
   const warehouses = warehousesQuery.data ?? NO_WAREHOUSES
   const customers = customersQuery.data ?? NO_CUSTOMERS
   const isLoad = !warehousesQuery.isPending
-  // what is on the proforma, and what is being edited in the "add drinks" view
+  // what is on the proforma, and what is being edited in the "add products" view
   const [lines, setLines] = useState<Quantities>({})
   const [draft, setDraft] = useState<Quantities>({})
-  // the price (for this proforma only) and the discount in percent of the added drinks
+  // the price (for this proforma only) and the discount in percent of the added products
   const [prices, setPrices] = useState<Quantities>({})
   const [discounts, setDiscounts] = useState<Quantities>({})
   const [view, setView] = useState<'pick' | 'review'>('pick')
@@ -110,8 +110,8 @@ const CreateProforma = ({ proformaId }: Props) => {
     if (!isEdit || isFilled.current || !proforma || !warehouses.length) return
 
     const warehouse = warehouses.find((w) => w.warehouseId === proforma.warehouseId)
-    // lines of drinks that were deleted can not be edited
-    const items = (proforma.items ?? []).filter((item) => item.drinkId != null)
+    // lines of products that were deleted can not be edited
+    const items = (proforma.items ?? []).filter((item) => item.productId != null)
 
     isFilled.current = true
     if (warehouse) methods.setValue('warehouse', toOption(warehouse))
@@ -126,13 +126,13 @@ const CreateProforma = ({ proformaId }: Props) => {
       methods.setValue('customer', { id: '', name: proforma.customerName, value: '' })
     }
 
-    // the drinks are known by what was on the proforma, the real ones replace them when a page of the warehouse loads
+    // the products are known by what was on the proforma, the real ones replace them when a page of the warehouse loads
     setKnown((prev) => ({
       ...Object.fromEntries(
         items.map((i) => [
-          i.drinkId as number,
+          i.productId as number,
           {
-            drinkId: i.drinkId as number,
+            productId: i.productId as number,
             code: i.code || '',
             name: i.name,
             price: i.unitPrice,
@@ -146,9 +146,9 @@ const CreateProforma = ({ proformaId }: Props) => {
       ),
       ...prev,
     }))
-    setLines(Object.fromEntries(items.map((i) => [i.drinkId as number, i.quantity])))
-    setPrices(Object.fromEntries(items.map((i) => [i.drinkId as number, i.unitPrice])))
-    setDiscounts(Object.fromEntries(items.map((i) => [i.drinkId as number, i.discountPercent])))
+    setLines(Object.fromEntries(items.map((i) => [i.productId as number, i.quantity])))
+    setPrices(Object.fromEntries(items.map((i) => [i.productId as number, i.unitPrice])))
+    setDiscounts(Object.fromEntries(items.map((i) => [i.productId as number, i.discountPercent])))
     setView('review')
   }, [proforma, warehouses, customers])
 
@@ -157,18 +157,18 @@ const CreateProforma = ({ proformaId }: Props) => {
     if (!isEdit && warehouses.length && !methods.getValues('warehouse')?.value) methods.setValue('warehouse', toOption(defaultWarehouse))
   }, [warehouses])
 
-  // one page of the drinks of the warehouse in use (every page and search is cached; 30 seconds fresh because the stock changes often)
+  // one page of the products of the warehouse in use (every page and search is cached; 30 seconds fresh because the stock changes often)
   const [pickPageNo, setPickPageNo] = usePageState([search, warehouseId])
-  const drinksQuery = useDrinksQuery({ page: pickPageNo, limit: DRINKS_PER_PAGE, search, warehouseId }, !!warehouseId)
-  // while another warehouse loads, the previous page stays in the query, but its drinks must not be shown
-  const isOtherWarehouse = !!drinksQuery.data?.items.some((d) => d.warehouseId !== warehouseId)
-  const drinks = (!isOtherWarehouse && drinksQuery.data?.items) || NO_DRINKS
-  const drinksLoad = !isOtherWarehouse && (drinksQuery.isSuccess || drinksQuery.isError)
-  const pickTotalPages = drinksQuery.data?.meta.totalPages ?? 1
-  // the drinks that were on a page, so the amounts of the chosen ones stay known on other pages
-  const [known, setKnown] = useState<Record<number, IDrink>>({})
+  const productsQuery = useProductsQuery({ page: pickPageNo, limit: PRODUCTS_PER_PAGE, search, warehouseId }, !!warehouseId)
+  // while another warehouse loads, the previous page stays in the query, but its products must not be shown
+  const isOtherWarehouse = !!productsQuery.data?.items.some((d) => d.warehouseId !== warehouseId)
+  const products = (!isOtherWarehouse && productsQuery.data?.items) || NO_PRODUCTS
+  const productsLoad = !isOtherWarehouse && (productsQuery.isSuccess || productsQuery.isError)
+  const pickTotalPages = productsQuery.data?.meta.totalPages ?? 1
+  // the products that were on a page, so the amounts of the chosen ones stay known on other pages
+  const [known, setKnown] = useState<Record<number, IProduct>>({})
 
-  // another warehouse means other drinks, so the proforma starts again
+  // another warehouse means other products, so the proforma starts again
   useEffect(() => {
     // editing: the warehouse of the proforma never changes
     if (isEdit) return
@@ -178,49 +178,49 @@ const CreateProforma = ({ proformaId }: Props) => {
     setDraft({})
     setPrices({})
     setDiscounts({})
-    // the proforma always starts at choosing the drinks
+    // the proforma always starts at choosing the products
     setView('pick')
     methods.setValue('search', '')
   }, [warehouseId])
 
   // runs after the reset above, so a page that is already cached is not wiped when the warehouse changes
   useEffect(() => {
-    if (isOtherWarehouse || !drinksQuery.data) return
+    if (isOtherWarehouse || !productsQuery.data) return
 
-    setKnown((prev) => ({ ...prev, ...Object.fromEntries(drinksQuery.data.items.map((d) => [d.drinkId, d])) }))
-  }, [drinksQuery.data, isOtherWarehouse])
+    setKnown((prev) => ({ ...prev, ...Object.fromEntries(productsQuery.data.items.map((d) => [d.productId, d])) }))
+  }, [productsQuery.data, isOtherWarehouse])
 
-  // the changed price of this proforma, or the price of the drink
-  const priceOf = (drink: IDrink) => prices[drink.drinkId] ?? drink.price
-  const discountOf = (drink: IDrink) => discounts[drink.drinkId] ?? 0
-  const lineTotalCents = (drink: IDrink, quantity: number) => lineCents(priceOf(drink), quantity, discountOf(drink))
+  // the changed price of this proforma, or the price of the product
+  const priceOf = (product: IProduct) => prices[product.productId] ?? product.price
+  const discountOf = (product: IProduct) => discounts[product.productId] ?? 0
+  const lineTotalCents = (product: IProduct, quantity: number) => lineCents(priceOf(product), quantity, discountOf(product))
 
   const byIds = (quantities: Quantities) =>
     Object.keys(quantities)
       .map((id) => known[Number(id)])
-      .filter((d): d is IDrink => !!d && (quantities[d.drinkId] || 0) > 0)
-      // newest first, the same as the list they are picked from (a bigger id is a newer drink)
-      .sort((a, b) => b.drinkId - a.drinkId)
+      .filter((d): d is IProduct => !!d && (quantities[d.productId] || 0) > 0)
+      // newest first, the same as the list they are picked from (a bigger id is a newer product)
+      .sort((a, b) => b.productId - a.productId)
 
   const added = byIds(lines)
-  const totalCents = added.reduce((sum, d) => sum + lineTotalCents(d, lines[d.drinkId]), 0)
-  const totalVatCents = added.reduce((sum, d) => sum + vatCents(lineTotalCents(d, lines[d.drinkId])), 0)
-  // the search filters the added drinks too, the totals and the save always use all of them
+  const totalCents = added.reduce((sum, d) => sum + lineTotalCents(d, lines[d.productId]), 0)
+  const totalVatCents = added.reduce((sum, d) => sum + vatCents(lineTotalCents(d, lines[d.productId])), 0)
+  // the search filters the added products too, the totals and the save always use all of them
   const needle = search.toLocaleLowerCase()
   const shown = needle ? added.filter((d) => `${d.name} ${d.code}`.toLocaleLowerCase().includes(needle)) : added
-  const linesPage = usePagedList(shown, [], DRINKS_PER_PAGE)
+  const linesPage = usePagedList(shown, [], PRODUCTS_PER_PAGE)
   const drafted = byIds(draft)
-  const draftCents = drafted.reduce((sum, d) => sum + lineTotalCents(d, draft[d.drinkId] || 0), 0)
-  const draftVatCents = drafted.reduce((sum, d) => sum + vatCents(lineTotalCents(d, draft[d.drinkId] || 0)), 0)
+  const draftCents = drafted.reduce((sum, d) => sum + lineTotalCents(d, draft[d.productId] || 0), 0)
+  const draftVatCents = drafted.reduce((sum, d) => sum + vatCents(lineTotalCents(d, draft[d.productId] || 0)), 0)
 
-  // step 1 -> step 2: the chosen drinks go on the proforma
+  // step 1 -> step 2: the chosen products go on the proforma
   const handleNext = () => {
     setLines(Object.fromEntries(Object.entries(draft).filter(([, quantity]) => quantity > 0)))
     methods.setValue('search', '')
     setView('review')
   }
 
-  // step 2 -> step 1: the drinks of the proforma are chosen again, with their quantities
+  // step 2 -> step 1: the products of the proforma are chosen again, with their quantities
   const handleBack = () => {
     methods.setValue('search', '')
     setDraft({ ...lines })
@@ -244,16 +244,16 @@ const CreateProforma = ({ proformaId }: Props) => {
         // a picked customer, or a name typed by hand
         ...(customer?.value ? { customerId: Number(customer.value) } : customer?.name && { customerName: customer.name }),
         items: added.map((d) => ({
-          drinkId: d.drinkId,
-          quantity: lines[d.drinkId],
+          productId: d.productId,
+          quantity: lines[d.productId],
           // the price is sent only when it was changed
-          ...(prices[d.drinkId] !== undefined && { unitPrice: prices[d.drinkId] }),
+          ...(prices[d.productId] !== undefined && { unitPrice: prices[d.productId] }),
           discountPercent: discountOf(d),
         })),
       })
 
       customToast.success(t('proforma:created', { number: proforma.number }))
-      // the proformas and the stock of the drinks changed (not awaited: the page is left right away)
+      // the proformas and the stock of the products changed (not awaited: the page is left right away)
       void afterProformaChange()
       navigate(ROUTE_NAMES.proformas)
 
@@ -294,8 +294,8 @@ const CreateProforma = ({ proformaId }: Props) => {
         customerId: customer?.value ? Number(customer.value) : null,
         customerName: customer?.value ? undefined : customer?.name || null,
         items: added.map((d) => ({
-          drinkId: d.drinkId,
-          quantity: lines[d.drinkId],
+          productId: d.productId,
+          quantity: lines[d.productId],
           unitPrice: priceOf(d),
           discountPercent: discountOf(d),
         })),
@@ -328,26 +328,26 @@ const CreateProforma = ({ proformaId }: Props) => {
 
   const handleAddWarehouse = () => dispatch(openModal({ modal: ModalEnums.WAREHOUSE }))
 
-  const handleAddDrink = () => dispatch(openModal({ modal: ModalEnums.DRINK, data: { warehouseId } }))
+  const handleAddProduct = () => dispatch(openModal({ modal: ModalEnums.PRODUCT, data: { warehouseId } }))
 
-  // one handler for every "remove" in the list: it takes the drink off the proforma
-  const handleRemoveLine = (drinkId: number) => {
-    // the last drink was removed: back to choosing the drinks
-    if (added.length === 1 && added[0].drinkId === drinkId) {
+  // one handler for every "remove" in the list: it takes the product off the proforma
+  const handleRemoveLine = (productId: number) => {
+    // the last product was removed: back to choosing the products
+    if (added.length === 1 && added[0].productId === productId) {
       setDraft({})
       methods.setValue('search', '')
       setView('pick')
     }
 
-    setLines((prev) => withoutKey(prev, drinkId))
-    setPrices((prev) => withoutKey(prev, drinkId))
-    setDiscounts((prev) => withoutKey(prev, drinkId))
+    setLines((prev) => withoutKey(prev, productId))
+    setPrices((prev) => withoutKey(prev, productId))
+    setDiscounts((prev) => withoutKey(prev, productId))
   }
 
-  const handleDraftQuantity = useCallback((drinkId: number, value: number) => setDraft((prev) => ({ ...prev, [drinkId]: value })), [])
-  const handleLineQuantity = useCallback((drinkId: number, value: number) => setLines((prev) => ({ ...prev, [drinkId]: value })), [])
-  const handlePrice = useCallback((drinkId: number, value: number) => setPrices((prev) => ({ ...prev, [drinkId]: value })), [])
-  const handleDiscount = useCallback((drinkId: number, value: number) => setDiscounts((prev) => ({ ...prev, [drinkId]: value })), [])
+  const handleDraftQuantity = useCallback((productId: number, value: number) => setDraft((prev) => ({ ...prev, [productId]: value })), [])
+  const handleLineQuantity = useCallback((productId: number, value: number) => setLines((prev) => ({ ...prev, [productId]: value })), [])
+  const handlePrice = useCallback((productId: number, value: number) => setPrices((prev) => ({ ...prev, [productId]: value })), [])
+  const handleDiscount = useCallback((productId: number, value: number) => setDiscounts((prev) => ({ ...prev, [productId]: value })), [])
   const customerAddLabel = useCallback((name: string) => t('proforma:builder.customerAdd', { name }), [t])
 
   if (!isLoad || (isEdit && !isFilled.current && !proformaQuery.isError)) {
@@ -367,7 +367,7 @@ const CreateProforma = ({ proformaId }: Props) => {
     )
   }
 
-  // a proforma is made of the drinks of a warehouse, so a warehouse comes first
+  // a proforma is made of the products of a warehouse, so a warehouse comes first
   if (!warehouses.length) {
     return (
       <div className="bg-white rounded-sm border-1 border-light-grey-alt border-solid p-4 md:p-6 max-w-xl">
@@ -391,7 +391,7 @@ const CreateProforma = ({ proformaId }: Props) => {
       <div className="flex flex-col md:h-full mb-6 md:mb-0 bg-white rounded-sm border-1 border-light-grey-alt border-solid p-4">
         <div className="shrink-0">
           {headerSlot && createPortal(<ProformaSteps step={isPick ? 1 : 2} />, headerSlot)}
-          {/* on a bigger screen the steps say enough, the height goes to the drinks */}
+          {/* on a bigger screen the steps say enough, the height goes to the products */}
           <div className="md:hidden mb-4">
             <Heading
               text={isPick ? t('proforma:pick.title') : isEdit ? t('proforma:edit.title') : t('proforma:createModal.title')}
@@ -409,9 +409,9 @@ const CreateProforma = ({ proformaId }: Props) => {
 
           {/* the same filters on both steps: search, warehouse, customer */}
           <div className="flex flex-wrap items-start gap-4">
-            {(!isPick || drinks.length > 0 || search !== '') && (
+            {(!isPick || products.length > 0 || search !== '') && (
               <div className="w-full sm:w-60">
-                <InputText name="search" label={t('g:search')} placeholder={t('drink:search')} />
+                <InputText name="search" label={t('g:search')} placeholder={t('product:search')} />
               </div>
             )}
 
@@ -439,19 +439,19 @@ const CreateProforma = ({ proformaId }: Props) => {
 
         {/* the key: another page starts from the top */}
         <div key={isPick ? `pick-${pickPageNo}` : `review-${linesPage.page}`} className="md:flex-1 md:min-h-0 md:overflow-y-auto mt-3">
-          {isPick && !drinksLoad ? (
+          {isPick && !productsLoad ? (
             <TableSkeleton columns={[2, 1, 1, 1.4, 1]} rows={6} />
           ) : isPick ? (
-            drinksLoad && !drinks.length && !search ? (
+            productsLoad && !products.length && !search ? (
               // in the middle of the empty card, so the eye goes to the button
               <div className="h-full flex flex-col items-center justify-center gap-y-4 py-10 text-center">
-                <DrinkImage size="lg" alt="" />
-                <Paragraph text={isAdmin ? t('proforma:noDrinks') : t('proforma:noDrinksUser')} size="sm" color="grey" />
-                {isAdmin && <MainButton text={t('proforma:addDrinks')} variant="contained" size="medium" onClick={handleAddDrink} />}
+                <ProductImage size="lg" alt="" />
+                <Paragraph text={isAdmin ? t('proforma:noProducts') : t('proforma:noProductsUser')} size="sm" color="grey" />
+                {isAdmin && <MainButton text={t('proforma:addProducts')} variant="contained" size="medium" onClick={handleAddProduct} />}
               </div>
             ) : (
               <ProformaPickList
-                drinks={drinks}
+                products={products}
                 quantities={draft}
                 priceOf={priceOf}
                 lineCentsOf={lineTotalCents}
@@ -462,7 +462,7 @@ const CreateProforma = ({ proformaId }: Props) => {
             <div>
               {shown.length ? (
                 <ProformaLinesList
-                  drinks={linesPage.pageItems}
+                  products={linesPage.pageItems}
                   quantities={lines}
                   priceOf={priceOf}
                   discountOf={discountOf}

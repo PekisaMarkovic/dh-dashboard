@@ -1,7 +1,7 @@
 export interface IProformaItem {
   proformaItemId: number
-  // empty when the drink was deleted after the proforma was made
-  drinkId?: number | null
+  // empty when the product was deleted after the proforma was made
+  productId?: number | null
   code?: string | null
   name: string
   unitPrice: number
@@ -29,13 +29,13 @@ export interface ISalesTrend {
   previousIssued: number
 }
 
-export interface ITopDrink {
+export interface ITopProduct {
   name: string
   quantity: number
   amount: number
 }
 
-export interface ILowStockDrink {
+export interface ILowStockProduct {
   name: string
   code: string
   warehouseName: string
@@ -45,8 +45,8 @@ export interface ILowStockDrink {
 }
 
 export interface ILowStock {
-  critical: ILowStockDrink[]
-  warning: ILowStockDrink[]
+  critical: ILowStockProduct[]
+  warning: ILowStockProduct[]
 }
 
 export interface IProforma {

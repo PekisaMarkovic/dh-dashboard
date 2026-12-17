@@ -28,11 +28,11 @@
     },
     "tabs": "Prikaz kupca",
     "proformas": "Predračuni",
-    "drinks": "Pića",
-    "drink": "Piće",
+    "products": "Pića",
+    "product": "Piće",
     "quantity": "Količina",
     "amount": "Iznos (sa PDV)",
-    "noDrinks": "Nema pića za izabrani status.",
+    "noProducts": "Nema pića za izabrani status.",
     "packaging": "Ambalaža",
     "noPackaging": "Kupac ne duguje ambalažu."
   }

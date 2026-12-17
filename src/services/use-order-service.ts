@@ -16,7 +16,7 @@ export const useOrderService = () => {
       return data
     }
 
-    // an order with its drinks
+    // an order with its products
     const getOrder = async (orderId: number) => {
       const { data } = await api.get<IOrder>(OrderApis.getOrder(orderId))
 

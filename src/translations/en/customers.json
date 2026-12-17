@@ -28,11 +28,11 @@
     },
     "tabs": "Customer view",
     "proformas": "Proformas",
-    "drinks": "Drinks",
-    "drink": "Drink",
+    "products": "Drinks",
+    "product": "Drink",
     "quantity": "Quantity",
     "amount": "Amount (with VAT)",
-    "noDrinks": "No drinks for the selected status.",
+    "noProducts": "No drinks for the selected status.",
     "packaging": "Packaging",
     "noPackaging": "The customer owes no packaging."
   }

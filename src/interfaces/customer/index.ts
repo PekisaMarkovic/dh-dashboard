@@ -11,9 +11,9 @@ export interface ICustomer {
   paid?: number
 }
 
-// a drink summed over the proformas of a customer, the amount is with VAT
-export interface ICustomerDrink {
-  drinkId: number | null
+// a product summed over the proformas of a customer, the amount is with VAT
+export interface ICustomerProduct {
+  productId: number | null
   name: string
   quantity: number
   amount: number

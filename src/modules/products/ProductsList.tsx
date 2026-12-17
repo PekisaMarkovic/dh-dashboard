@@ -3,29 +3,29 @@ import { useTranslation } from 'react-i18next'
 import { useErrorToast } from '@/src/hooks/use-error-toast'
 import Heading from '@/src/components/core/typography/Heading'
 import SortableHeading, { SortDirection } from '@/src/components/core/table/SortableHeading'
-import DrinkRow from '@/src/components/drinks/DrinkRow'
+import ProductRow from '@/src/components/products/ProductRow'
 import { ConfirmModalData } from '@/src/components/modal/ConfirmModal'
 import { ModalEnums } from '@/src/enum'
 import { useRefreshData } from '@/src/hooks/queries/use-refresh-data'
-import { DrinkSort, useDrinkService } from '@/src/services/use-drink-service'
+import { ProductSort, useProductService } from '@/src/services/use-product-service'
 import { useRoles } from '@/src/hooks/use-roles'
-import { CustomDropdown, IDrink, IWarehouse } from '@/src/interfaces'
+import { CustomDropdown, IProduct, IWarehouse } from '@/src/interfaces'
 import { useAppDispatch } from '@/src/state/redux-hooks/reduxHooks'
 import { openModal } from '@/src/state/shared/modal'
 import customToast from '@/src/components/core/toast/CustomToast'
 
 type Props = {
-  drinks: IDrink[]
+  products: IProduct[]
   warehouses: IWarehouse[]
-  sort?: DrinkSort
-  onSortChange: (sort?: DrinkSort) => void
+  sort?: ProductSort
+  onSortChange: (sort?: ProductSort) => void
 }
 
-const DrinksList = ({ drinks, warehouses, sort, onSortChange }: Props) => {
-  const { t } = useTranslation(['drink', 'warehouse', 'g'])
+const ProductsList = ({ products, warehouses, sort, onSortChange }: Props) => {
+  const { t } = useTranslation(['product', 'warehouse', 'g'])
   const showError = useErrorToast()
-  const { deleteDrink } = useDrinkService()
-  const { afterDrinkChange } = useRefreshData()
+  const { deleteProduct } = useProductService()
+  const { afterProductChange } = useRefreshData()
   const dispatch = useAppDispatch()
   const { isAdmin } = useRoles()
 
@@ -33,20 +33,21 @@ const DrinksList = ({ drinks, warehouses, sort, onSortChange }: Props) => {
 
   const handleSortChange = useCallback((direction?: SortDirection) => onSortChange(direction && `price_${direction}`), [onSortChange])
 
-  const handleEdit = (drink: IDrink) => () => dispatch(openModal({ modal: ModalEnums.DRINK, data: { drink, warehouseId: drink.warehouseId } }))
+  const handleEdit = (product: IProduct) => () =>
+    dispatch(openModal({ modal: ModalEnums.PRODUCT, data: { product, warehouseId: product.warehouseId } }))
 
-  const handleDelete = (drink: IDrink) => () => {
+  const handleDelete = (product: IProduct) => () => {
     dispatch(
       openModal({
         modal: ModalEnums.CONFIRM,
         data: {
-          title: t('warehouse:deleteDrinkTitle'),
-          message: t('warehouse:deleteDrinkConfirm', { name: drink.name }),
+          title: t('warehouse:deleteProductTitle'),
+          message: t('warehouse:deleteProductConfirm', { name: product.name }),
           confirmText: t('g:button.delete'),
           onConfirm: async () => {
             try {
-              await deleteDrink(drink.drinkId)
-              await afterDrinkChange()
+              await deleteProduct(product.productId)
+              await afterProductChange()
               customToast.success(t('g:deleted'))
             } catch (error) {
               showError(error)
@@ -57,9 +58,9 @@ const DrinksList = ({ drinks, warehouses, sort, onSortChange }: Props) => {
     )
   }
 
-  const options = (drink: IDrink): CustomDropdown[] => [
-    { content: { type: 'button', text: t('g:button.edit'), onClick: handleEdit(drink) } },
-    { content: { type: 'button', text: t('g:button.delete'), onClick: handleDelete(drink) }, textColor: 'red' },
+  const options = (product: IProduct): CustomDropdown[] => [
+    { content: { type: 'button', text: t('g:button.edit'), onClick: handleEdit(product) } },
+    { content: { type: 'button', text: t('g:button.delete'), onClick: handleDelete(product) }, textColor: 'red' },
   ]
 
   return (
@@ -67,31 +68,31 @@ const DrinksList = ({ drinks, warehouses, sort, onSortChange }: Props) => {
       <div className="hidden md:block border-b-1 border-b-light-grey-alt border-solid pl-4 pr-10 pb-3 pt-2">
         <div className="grid grid-cols-6">
           <div className="pl-[52px]">
-            <Heading text={t('drink:table.code')} variant="2" size="sm" color="grey" weight="medium" />
+            <Heading text={t('product:table.code')} variant="2" size="sm" color="grey" weight="medium" />
           </div>
           <div className="col-span-2">
-            <Heading text={t('drink:table.name')} variant="2" size="sm" color="grey" weight="medium" />
+            <Heading text={t('product:table.name')} variant="2" size="sm" color="grey" weight="medium" />
           </div>
-          <Heading text={t('drink:table.warehouse')} variant="2" size="sm" color="grey" weight="medium" />
+          <Heading text={t('product:table.warehouse')} variant="2" size="sm" color="grey" weight="medium" />
           <SortableHeading
-            text={t('drink:table.price')}
+            text={t('product:table.price')}
             direction={sort === 'price_asc' ? 'asc' : sort === 'price_desc' ? 'desc' : undefined}
             onChange={handleSortChange}
           />
-          <Heading text={t('drink:table.quantity')} variant="2" size="sm" color="grey" weight="medium" />
+          <Heading text={t('product:table.quantity')} variant="2" size="sm" color="grey" weight="medium" />
         </div>
       </div>
 
-      {drinks.map((drink) => (
-        <DrinkRow
-          key={drink.drinkId}
-          drink={drink}
-          warehouseName={warehouseName(drink.warehouseId)}
-          dropdownOptions={isAdmin ? options(drink) : []}
+      {products.map((product) => (
+        <ProductRow
+          key={product.productId}
+          product={product}
+          warehouseName={warehouseName(product.warehouseId)}
+          dropdownOptions={isAdmin ? options(product) : []}
         />
       ))}
     </div>
   )
 }
 
-export default DrinksList
+export default ProductsList

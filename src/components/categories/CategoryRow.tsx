@@ -11,15 +11,15 @@ type Props = {
 }
 
 const CategoryRow = ({ category, dropdownOptions }: Props) => {
-  const { t } = useTranslation(['drink'])
+  const { t } = useTranslation(['product'])
 
   return (
     <DefaultTableRowContainer cols={3} dropdownOptions={dropdownOptions}>
-      <TableCell isTitle label={t('drink:categories.table.name')} className="col-span-2">
+      <TableCell isTitle label={t('product:categories.table.name')} className="col-span-2">
         <ClampedText text={category.name} />
       </TableCell>
-      <TableCell label={t('drink:categories.table.drinks')}>
-        <Paragraph text={String(category.drinksCount ?? 0)} size="sm" color="black" noWrap />
+      <TableCell label={t('product:categories.table.products')}>
+        <Paragraph text={String(category.productsCount ?? 0)} size="sm" color="black" noWrap />
       </TableCell>
     </DefaultTableRowContainer>
   )

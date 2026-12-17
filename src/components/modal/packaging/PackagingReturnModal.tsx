@@ -16,7 +16,7 @@ import { packagingReturnValidation } from '@/src/validations/inventory/packaging
 
 // a customer brought packaging back
 const PackagingReturnModal = () => {
-  const { t } = useTranslation(['drink', 'g'])
+  const { t } = useTranslation(['product', 'g'])
   const showError = useErrorToast()
   const { data } = useAppSelector(selectModal)
   const { balance } = data as { balance: IPackagingBalance }
@@ -33,7 +33,7 @@ const PackagingReturnModal = () => {
       await createReturn({
         customerId: balance.customerId,
         proformaId: balance.proformaId,
-        drinkId: balance.drinkId,
+        productId: balance.productId,
         quantity: Number(values.quantity),
       })
       afterPackagingChange()
@@ -47,10 +47,10 @@ const PackagingReturnModal = () => {
   return (
     <FormProvider {...methods}>
       <div className="w-[480px] max-w-full">
-        <Heading text={t('drink:packaging.return')} variant="2" size="base" color="grey" />
-        <Paragraph text={`${packagingBuyer(balance)} · ${balance.drinkName}: ${balance.quantity}`} size="sm" color="black" />
+        <Heading text={t('product:packaging.return')} variant="2" size="base" color="grey" />
+        <Paragraph text={`${packagingBuyer(balance)} · ${balance.productName}: ${balance.quantity}`} size="sm" color="black" />
         <form onSubmit={methods.handleSubmit(onSubmit)} className="flex flex-col gap-y-4 mt-6">
-          <InputText isRequired name="quantity" initValue={String(balance.quantity)} label={t('drink:packaging.returned')} />
+          <InputText isRequired name="quantity" initValue={String(balance.quantity)} label={t('product:packaging.returned')} />
 
           <div className="flex justify-center">
             <MainButton text={t('g:button.submit')} variant="contained" size="medium" htmlType="submit" />

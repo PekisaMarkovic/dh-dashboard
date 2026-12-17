@@ -14,7 +14,7 @@ import { useRoles } from '@/src/hooks/use-roles'
 import { CustomDropdown, IWarehouse } from '@/src/interfaces'
 import { useAppDispatch } from '@/src/state/redux-hooks/reduxHooks'
 import { openModal } from '@/src/state/shared/modal'
-import DrinksTable from '@/src/modules/warehouses/DrinksTable'
+import ProductsTable from '@/src/modules/warehouses/ProductsTable'
 
 type Props = {
   warehouse: IWarehouse
@@ -28,7 +28,7 @@ const WarehouseCard = ({ warehouse }: Props) => {
   const { afterWarehouseChange } = useRefreshData()
   const { isAdmin } = useRoles()
 
-  const { drinksCount, totalValueCents } = warehouse
+  const { productsCount, totalValueCents } = warehouse
 
   const deleteWarehouse = async () => {
     try {
@@ -36,7 +36,7 @@ const WarehouseCard = ({ warehouse }: Props) => {
       await afterWarehouseChange()
       customToast.success(t('g:deleted'))
     } catch (error) {
-      // 409: somebody added a drink in the meantime
+      // 409: somebody added a product in the meantime
       if (axios.isAxiosError(error) && error.response?.status === 409) {
         customToast.error(t('warehouse:notEmptyTitle'))
       } else {
@@ -49,11 +49,11 @@ const WarehouseCard = ({ warehouse }: Props) => {
 
   const handleDelete = () => {
     // a warehouse must be emptied first, so only explain why it can not be deleted yet
-    if (drinksCount) {
+    if (productsCount) {
       dispatch(
         openModal({
           modal: ModalEnums.CONFIRM,
-          data: { title: t('warehouse:notEmptyTitle'), message: t('warehouse:notEmptyMessage', { count: drinksCount }) } satisfies ConfirmModalData,
+          data: { title: t('warehouse:notEmptyTitle'), message: t('warehouse:notEmptyMessage', { count: productsCount }) } satisfies ConfirmModalData,
         }),
       )
       return
@@ -74,7 +74,7 @@ const WarehouseCard = ({ warehouse }: Props) => {
 
   const handleEdit = () => dispatch(openModal({ modal: ModalEnums.WAREHOUSE, data: { warehouse } }))
 
-  const handleAddDrink = () => dispatch(openModal({ modal: ModalEnums.DRINK, data: { warehouseId: warehouse.warehouseId } }))
+  const handleAddProduct = () => dispatch(openModal({ modal: ModalEnums.PRODUCT, data: { warehouseId: warehouse.warehouseId } }))
 
   const options: CustomDropdown[] = [
     { content: { type: 'button', text: t('g:button.edit'), onClick: handleEdit } },
@@ -89,12 +89,12 @@ const WarehouseCard = ({ warehouse }: Props) => {
       element={
         isAdmin ? (
           <div className="mb-6 mr-8">
-            <MainButton text={t('warehouse:addDrink')} variant="outlined" size="small" onClick={handleAddDrink} />
+            <MainButton text={t('warehouse:addProduct')} variant="outlined" size="small" onClick={handleAddProduct} />
           </div>
         ) : undefined
       }
     >
-      {drinksCount ? <DrinksTable warehouseId={warehouse.warehouseId} /> : <Paragraph text={t('warehouse:noDrinks')} size="sm" />}
+      {productsCount ? <ProductsTable warehouseId={warehouse.warehouseId} /> : <Paragraph text={t('warehouse:noProducts')} size="sm" />}
     </DataSection>
   )
 }

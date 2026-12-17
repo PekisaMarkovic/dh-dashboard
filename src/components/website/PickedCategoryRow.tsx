@@ -8,7 +8,7 @@ import Paragraph from '@/src/components/core/typography/Paragraph'
 type Props = {
   categoryId: number
   name: string
-  // a category without drinks is not shown on the site
+  // a category without products is not shown on the site
   isEmpty: boolean
   index: number
   isFirst: boolean
@@ -29,7 +29,7 @@ const PickedCategoryRow = ({ categoryId, name, isEmpty, index, isFirst, isLast, 
       <Badge text={String(index + 1)} tone="green" />
       <div className="min-w-0 flex-1">
         <Paragraph text={name} size="sm" color="black" weight="medium" noWrap />
-        {isEmpty && <Paragraph text={t('website:categories.noDrinks')} color="red" />}
+        {isEmpty && <Paragraph text={t('website:categories.noProducts')} color="red" />}
       </div>
       <span className="flex shrink-0 items-center gap-1.5">
         <IconButton label={t('website:categories.up')} icon={ICONS.up} disabled={isFirst} onClick={handleUp} />

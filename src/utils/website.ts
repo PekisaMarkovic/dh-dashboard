@@ -8,7 +8,7 @@ export type PageTab = (typeof PAGE_TABS)[number]
 // the most pages in the main menu of the site (the same as the api, MAX_MENU_PAGES)
 export const MAX_MENU_PAGES = 5
 
-// the home page and the drinks menu: every site has them, they keep their address and stay published (the same as the api)
+// the home page and the products menu: every site has them, they keep their address and stay published (the same as the api)
 export const isSystemPage = (page: IWebsitePage) => page.slug === '' || page.slug === 'karta-pica'
 
 // what is missing that starts with this prefix, e.g. `section.7.`
@@ -27,7 +27,12 @@ export const pagesOfSection = (website: IWebsite, sectionId: number) =>
 // how a section is called in the dashboard: its title, its kind until it has one
 export const sectionLabel = (section: IWebsiteSection, t: TFunction) => {
   // a text section has no title: the start of its text
-  const start = section.content.html?.replace(/<[^>]*>/g, ' ').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 40)
+  const start = section.content.html
+    ?.replace(/<[^>]*>/g, ' ')
+    .replace(/&nbsp;/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .slice(0, 40)
 
   return section.content.title?.trim() || start || t(`website:types.${section.type}`)
 }

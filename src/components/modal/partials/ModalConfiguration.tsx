@@ -58,20 +58,23 @@ const getCustomStyles = (variant: ModalVariant, isPhone: boolean) => ({
 
 type Props = {
   variant?: ModalVariant
+  // for a window opened over another one: closes only itself, not the one in the store
+  onClose?: () => void
 }
 
-const ModalConfiguration = ({ variant = 'old', children }: PropsWithChildren<Props>) => {
+const ModalConfiguration = ({ variant = 'old', onClose, children }: PropsWithChildren<Props>) => {
   const dispatch = useAppDispatch()
   const { t } = useTranslation(['g'])
   const isPhone = useMediaQuery('(max-width: 767px)')
   const { modal } = useAppSelector(selectModal)
   const styles = getCustomStyles(variant, isPhone)
   // a short modal with a select: the open list goes over the edge instead of being cut off
-  const isOverflowVisible = modal === ModalEnums.PACKAGING
+  const isOverflowVisible = modal === ModalEnums.VARIANT
 
   const handleClose = useCallback(() => {
-    dispatch(removeModal())
-  }, [])
+    if (onClose) onClose()
+    else dispatch(removeModal())
+  }, [onClose])
 
   Modal.setAppElement('#root')
   return (

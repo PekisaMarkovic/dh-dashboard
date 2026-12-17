@@ -29,7 +29,7 @@ type Props = {
   // a switch (on by default) that shows its fields; off, they are hidden, not required and not sent (e.g. "show the button")
   toggle?: { name: string; label: string; fields: string[] }
   validation: unknown
-  // more content under the fields (e.g. the picked drinks)
+  // more content under the fields (e.g. the picked products)
   children?: ReactNode
 }
 

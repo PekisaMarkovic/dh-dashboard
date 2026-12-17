@@ -1,36 +1,41 @@
-export interface IDrink {
-  drinkId: number
+import { IVariant } from '@/src/interfaces/variant'
+export interface IProduct {
+  productTypeId: number
+  // the name without the variants, null = never taken apart
+  baseName: string | null
+  variants?: IVariant[]
+  productId: number
   code: string
   name: string
-  // a short text for the detail of the drink on the site (at most 150 characters)
+  // a short text for the detail of the product on the site (at most 150 characters)
   description: string | null
   price: number
   quantity: number
-  // below this quantity the drink is orange (0 = off)
+  // below this quantity the product is orange (0 = off)
   warningQuantity: number
-  // below this quantity the drink has to be bought again and is red (0 = off)
+  // below this quantity the product has to be bought again and is red (0 = off)
   criticalQuantity: number
   warehouseId: number
   companyId: number
   // not shown on the site
   isHiddenOnWeb: boolean
-  // the image of the drink (WebP, at most 1200x1200), null = no image
+  // the image of the product (WebP, at most 1200x1200), null = no image
   image: IImage | null
-  // the categories of the drink (the lists and the detail load them)
+  // the categories of the product (the lists and the detail load them)
   categories?: ICategory[]
 }
 
-// a category of drinks of the company (Pivo, Vino...), a drink can be in several
+// a category of products of the company (Pivo, Vino...), a product can be in several
 export interface ICategory {
   categoryId: number
   name: string
-  // only in the list of the categories: how many drinks are in it
-  drinksCount?: number
+  // only in the list of the categories: how many products are in it
+  productsCount?: number
 }
 
-// a drink with returnable packaging, or one that can get it
+// a product with returnable packaging, or one that can get it
 export interface IPackaging {
-  drinkId: number
+  productId: number
   code: string
   name: string
 }
@@ -38,7 +43,7 @@ export interface IPackaging {
 // the options of the filters of what is owed
 export interface IPackagingFilters {
   buyers: string[]
-  drinks: { drinkId: number; name: string }[]
+  products: { productId: number; name: string }[]
 }
 
 // what a customer has to bring back
@@ -47,8 +52,8 @@ export interface IPackagingBalance {
   customerId: number | null
   proformaId: number | null
   customerName: string
-  drinkId: number
-  drinkName: string
+  productId: number
+  productName: string
   quantity: number
 }
 
@@ -70,7 +75,7 @@ export interface IWarehouse {
   companyId: number
   // the preselected warehouse of the company, only one is default
   isDefault: boolean
-  // how many drinks it has and what they are worth in cents, calculated by the api
-  drinksCount: number
+  // how many products it has and what they are worth in cents, calculated by the api
+  productsCount: number
   totalValueCents: number
 }

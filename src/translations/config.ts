@@ -6,7 +6,7 @@ import enErrors from './en/errors.json'
 import enStatic from './en/static.json'
 import enWarehouses from './en/warehouses.json'
 import enCompany from './en/company.json'
-import enDrinks from './en/drinks.json'
+import enProducts from './en/products.json'
 import enCustomers from './en/customers.json'
 import enPurchase from './en/purchase.json'
 import enProforma from './en/proforma.json'
@@ -18,7 +18,7 @@ import srLogIn from './sr/log-in.json'
 import srErrors from './sr/errors.json'
 import srStatic from './sr/static.json'
 import srWarehouses from './sr/warehouses.json'
-import srDrinks from './sr/drinks.json'
+import srProducts from './sr/products.json'
 import srCustomers from './sr/customers.json'
 import srCompany from './sr/company.json'
 import srPurchase from './sr/purchase.json'
@@ -40,7 +40,7 @@ export const resources = {
     er: enErrors,
     user: profile,
     warehouse: enWarehouses,
-    drink: enDrinks,
+    product: enProducts,
     customer: enCustomers,
     company: enCompany,
     proforma: enProforma,
@@ -56,7 +56,7 @@ export const resources = {
     er: srErrors,
     user: srProfile,
     warehouse: srWarehouses,
-    drink: srDrinks,
+    product: srProducts,
     customer: srCustomers,
     company: srCompany,
     proforma: srProforma,

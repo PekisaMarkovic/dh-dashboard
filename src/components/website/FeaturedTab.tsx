@@ -9,24 +9,24 @@ import InputText from '@/src/components/core/input/InputText'
 import FieldTitle from '@/src/components/core/typography/FieldTitle'
 import Paragraph from '@/src/components/core/typography/Paragraph'
 import DataSection from '@/src/components/section/DataSection'
-import { useDrinksQuery } from '@/src/hooks/queries/use-drink-queries'
+import { useProductsQuery } from '@/src/hooks/queries/use-product-queries'
 import { useDebouncedValue } from '@/src/hooks/use-debounced-value'
-import FeaturedDrinkOption from '@/src/components/website/FeaturedDrinkOption'
-import PickedDrinkRow from '@/src/components/website/PickedDrinkRow'
+import FeaturedProductOption from '@/src/components/website/FeaturedProductOption'
+import PickedProductRow from '@/src/components/website/PickedProductRow'
 import { useWebsiteAction } from '@/src/hooks/use-save-website'
-import { IDrink, IWebsiteSection } from '@/src/interfaces'
+import { IProduct, IWebsiteSection } from '@/src/interfaces'
 import { useWebsiteService } from '@/src/services/use-website-service'
 import { FEATURED_VALIDATION } from '@/src/validations/website/website'
 
-// the same as the api (MAX_FEATURED_DRINKS)
+// the same as the api (MAX_FEATURED_PRODUCTS)
 const MAX_PICKED = 10
-// the drinks the list shows: the first ones of the menu before typing, the best matches after
+// the products the list shows: the first ones of the menu before typing, the best matches after
 const LIST_LIMIT = 10
-const NO_DRINKS: IDrink[] = []
+const NO_PRODUCTS: IProduct[] = []
 
-type Picked = IWebsiteSection['drinks'][number]
+type Picked = IWebsiteSection['products'][number]
 
-// "Preporučeno iz naše ponude": the title and the button of the section and the drinks it shows, in the order the admin picks
+// "Preporučeno iz naše ponude": the title and the button of the section and the products it shows, in the order the admin picks
 const FeaturedTab = ({ section }: { section: IWebsiteSection }) => {
   const { t } = useTranslation(['website'])
   const run = useWebsiteAction()
@@ -34,10 +34,10 @@ const FeaturedTab = ({ section }: { section: IWebsiteSection }) => {
   const featured = section.content
   const values = useMemo(() => ({ title: featured.title ?? '', buttonText: featured.buttonText ?? '' }), [featured])
   const methods = useForm<FieldValues>({ resolver: FEATURED_VALIDATION as unknown as Resolver<FieldValues>, values })
-  const [picked, setPicked] = useState<Picked[]>(section.drinks)
-  // true after a try to save without a picked drink (at least one is required)
+  const [picked, setPicked] = useState<Picked[]>(section.products)
+  // true after a try to save without a picked product (at least one is required)
   const [hasPickedError, setHasPickedError] = useState(false)
-  // true after a try to save an odd number of drinks (the site shows them in pairs)
+  // true after a try to save an odd number of products (the site shows them in pairs)
   const [hasOddError, setHasOddError] = useState(false)
 
   const [search, setSearch] = useState('')
@@ -47,12 +47,12 @@ const FeaturedTab = ({ section }: { section: IWebsiteSection }) => {
   const boxRef = useRef<HTMLDivElement>(null)
   const listId = useId()
   const debouncedSearch = useDebouncedValue(search.trim())
-  // asked only while the list is open; an empty search gives the first drinks of the menu
-  const drinksQuery = useDrinksQuery({ page: 1, limit: LIST_LIMIT, search: debouncedSearch }, isOpen)
-  const options = drinksQuery.data?.items ?? NO_DRINKS
+  // asked only while the list is open; an empty search gives the first products of the menu
+  const productsQuery = useProductsQuery({ page: 1, limit: LIST_LIMIT, search: debouncedSearch }, isOpen)
+  const options = productsQuery.data?.items ?? NO_PRODUCTS
 
   // the saved list came again from the api
-  useEffect(() => setPicked(section.drinks), [section.drinks])
+  useEffect(() => setPicked(section.products), [section.products])
   useEffect(() => {
     if (picked.length) setHasPickedError(false)
     if (picked.length % 2 === 0) setHasOddError(false)
@@ -74,17 +74,17 @@ const FeaturedTab = ({ section }: { section: IWebsiteSection }) => {
 
   const isFull = picked.length >= MAX_PICKED
   const isOdd = picked.length % 2 === 1
-  const isPicked = (drinkId: number) => picked.some((p) => p.drinkId === drinkId)
+  const isPicked = (productId: number) => picked.some((p) => p.productId === productId)
 
-  const remove = useCallback((drinkId: number) => setPicked((list) => list.filter((p) => p.drinkId !== drinkId)), [])
+  const remove = useCallback((productId: number) => setPicked((list) => list.filter((p) => p.productId !== productId)), [])
 
-  // a click on a drink in the list adds it, a click on an added one removes it
+  // a click on a product in the list adds it, a click on an added one removes it
   const toggle = useCallback(
-    (drink: IDrink) => {
-      if (picked.some((p) => p.drinkId === drink.drinkId)) return remove(drink.drinkId)
+    (product: IProduct) => {
+      if (picked.some((p) => p.productId === product.productId)) return remove(product.productId)
       if (isFull) return
 
-      setPicked((list) => [...list, { drinkId: drink.drinkId, name: drink.name, imageUrl: drink.image?.url ?? null }])
+      setPicked((list) => [...list, { productId: product.productId, name: product.name, imageUrl: product.image?.url ?? null }])
     },
     [picked, isFull, remove],
   )
@@ -147,7 +147,7 @@ const FeaturedTab = ({ section }: { section: IWebsiteSection }) => {
         updateSection(section.sectionId, {
           title: data.title ?? '',
           buttonText: data.buttonText ?? '',
-          drinkIds: picked.map((p) => p.drinkId),
+          productIds: picked.map((p) => p.productId),
         }),
       )
     },
@@ -179,7 +179,7 @@ const FeaturedTab = ({ section }: { section: IWebsiteSection }) => {
               <Badge text={`${picked.length}/${MAX_PICKED}`} tone={isOdd ? 'red' : isFull ? 'solid-green' : 'green'} />
             </div>
 
-            {/* the drink picker: opens on focus with the first drinks, typing searches */}
+            {/* the product picker: opens on focus with the first products, typing searches */}
             <div ref={boxRef} className="relative">
               <div className="relative">
                 <span className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-grey">
@@ -211,22 +211,22 @@ const FeaturedTab = ({ section }: { section: IWebsiteSection }) => {
                 <div className="absolute left-0 right-0 top-full z-20 mt-1 overflow-hidden rounded-sm border-1 border-solid border-light-grey-alt bg-white shadow-lg">
                   {!debouncedSearch && options.length > 0 && (
                     <div className="border-b-1 border-solid border-light-grey-alt bg-light-grey-transparent px-3 py-2">
-                      <Paragraph text={t('website:featured.firstDrinks')} color="dark-grey" />
+                      <Paragraph text={t('website:featured.firstProducts')} color="dark-grey" />
                     </div>
                   )}
                   <ul id={listId} role="listbox" aria-multiselectable="true" className="max-h-80 overflow-y-auto">
-                    {drinksQuery.isLoading ? (
+                    {productsQuery.isLoading ? (
                       <li className="px-3 py-3">
                         <Paragraph text={t('website:featured.loading')} size="sm" color="dark-grey" />
                       </li>
                     ) : options.length ? (
-                      options.map((drink, index) => {
-                        const isAdded = isPicked(drink.drinkId)
+                      options.map((product, index) => {
+                        const isAdded = isPicked(product.productId)
 
                         return (
-                          <FeaturedDrinkOption
-                            key={drink.drinkId}
-                            drink={drink}
+                          <FeaturedProductOption
+                            key={product.productId}
+                            product={product}
                             index={index}
                             isAdded={isAdded}
                             isDisabled={!isAdded && isFull}
@@ -251,13 +251,13 @@ const FeaturedTab = ({ section }: { section: IWebsiteSection }) => {
               )}
             </div>
 
-            {/* the picked drinks, in the order the site shows them */}
+            {/* the picked products, in the order the site shows them */}
             {picked.length ? (
               <ol className="flex flex-col gap-2">
-                {picked.map((drink, index) => (
-                  <PickedDrinkRow
-                    key={drink.drinkId}
-                    drink={drink}
+                {picked.map((product, index) => (
+                  <PickedProductRow
+                    key={product.productId}
+                    product={product}
                     index={index}
                     isFirst={index === 0}
                     isLast={index === picked.length - 1}

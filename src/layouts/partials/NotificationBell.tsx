@@ -18,13 +18,13 @@ import NotificationItem from '@/src/layouts/partials/NotificationItem'
 const PAGE: Record<NotificationType, string> = {
   order_new: ROUTE_NAMES.orders,
   order_cancelled: ROUTE_NAMES.orders,
-  stock_low: ROUTE_NAMES.drinks,
-  stock_warning: ROUTE_NAMES.drinks,
-  stock_critical: ROUTE_NAMES.drinks,
+  stock_low: ROUTE_NAMES.products,
+  stock_warning: ROUTE_NAMES.products,
+  stock_critical: ROUTE_NAMES.products,
   proforma_unpaid: ROUTE_NAMES.proformas,
   purchase_parsed: ROUTE_NAMES.purchaseImport,
   purchase_failed: ROUTE_NAMES.purchaseImport,
-  purchase_applied: ROUTE_NAMES.drinks,
+  purchase_applied: ROUTE_NAMES.products,
 }
 
 /** The bell in the top bar: the number of unread notifications and the newest ones (loaded again every 30 s) */

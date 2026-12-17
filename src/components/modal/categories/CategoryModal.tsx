@@ -16,7 +16,7 @@ type CategoryModalData = { category?: ICategory } | null
 
 // add a category, or rename one
 const CategoryModal = () => {
-  const { t } = useTranslation(['drink', 'g'])
+  const { t } = useTranslation(['product', 'g'])
   const showError = useErrorToast()
   const { data } = useAppSelector(selectModal)
   const category = (data as CategoryModalData)?.category
@@ -49,9 +49,15 @@ const CategoryModal = () => {
   return (
     <FormProvider {...methods}>
       <div className="w-[480px] max-w-full">
-        <Heading text={category ? t('drink:categories.editTitle') : t('drink:categories.addTitle')} variant="2" size="base" color="grey" />
+        <Heading text={category ? t('product:categories.editTitle') : t('product:categories.addTitle')} variant="2" size="base" color="grey" />
         <form onSubmit={methods.handleSubmit(onSubmit)} className="flex flex-col gap-y-4 mt-6">
-          <InputText isRequired name="name" initValue={category?.name} label={t('drink:categories.name')} placeholder={t('drink:categories.namePlh')} />
+          <InputText
+            isRequired
+            name="name"
+            initValue={category?.name}
+            label={t('product:categories.name')}
+            placeholder={t('product:categories.namePlh')}
+          />
 
           <div className="flex justify-center">
             <MainButton text={t('g:button.submit')} variant="contained" size="medium" htmlType="submit" />

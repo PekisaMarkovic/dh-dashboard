@@ -1,10 +1,10 @@
 // new until the courier takes it (in progress), then delivered; or cancelled
 export type OrderStatus = 'new' | 'in_progress' | 'delivered' | 'cancelled'
 
-// one drink of an order, the name and the price as they were when the order came
+// one product of an order, the name and the price as they were when the order came
 export interface IOrderItem {
   orderItemId: number
-  drinkId: number | null
+  productId: number | null
   code: string | null
   name: string
   unitPrice: number

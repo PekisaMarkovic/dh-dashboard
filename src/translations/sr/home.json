@@ -33,7 +33,7 @@
     },
     "previous": "Prethodni isti period: {{amount}}"
   },
-  "topDrinks": {
+  "topProducts": {
     "title": "Najprodavanija pića",
     "subtitle": "10 pića koja su donela najviše novca u izabranom periodu (vraćeni predračuni se ne računaju).",
     "quantity": "{{count}} kom",

@@ -18,13 +18,13 @@ import { useAppDispatch, useAppSelector } from '@/src/state/redux-hooks/reduxHoo
 import { removeModal, selectModal } from '@/src/state/shared/modal'
 import { formatDate } from '@/src/utils/date'
 
-const toOption = (drink: { drinkId: number; name: string }): SelectOption => ({
-  id: String(drink.drinkId),
-  name: drink.name,
-  value: String(drink.drinkId),
+const toOption = (product: { productId: number; name: string }): SelectOption => ({
+  id: String(product.productId),
+  name: product.name,
+  value: String(product.productId),
 })
 
-// the lines the AI read: the matched drink is already chosen, the user changes what is wrong and adds the rest to the stock.
+// the lines the AI read: the matched product is already chosen, the user changes what is wrong and adds the rest to the stock.
 // A document can be opened again later to add the lines that were left out.
 const PurchaseImportModal = () => {
   const { t } = useTranslation(['purchase', 'g'])
@@ -54,13 +54,15 @@ const PurchaseImportModal = () => {
     [],
   )
 
-  // only the lines with a drink and a quantity are added
+  // only the lines with a product and a quantity are added
   const items = useMemo(
     () =>
       rows.flatMap((r) => {
         const quantity = Math.trunc(Number(r.quantity))
 
-        return !r.isAdded && !r.skip && r.drink && quantity > 0 ? [{ purchaseImportItemId: r.id, drinkId: Number(r.drink.value), quantity }] : []
+        return !r.isAdded && !r.skip && r.product && quantity > 0
+          ? [{ purchaseImportItemId: r.id, productId: Number(r.product.value), quantity }]
+          : []
       }),
     [rows],
   )
@@ -111,8 +113,8 @@ const PurchaseImportModal = () => {
     )
   }
 
-  const appliedCount = detail.items.filter((i) => i.appliedDrinkId !== null).length
-  const drinkOptions = detail.drinks.map(toOption)
+  const appliedCount = detail.items.filter((i) => i.appliedProductId !== null).length
+  const productOptions = detail.products.map(toOption)
 
   return (
     <div className="w-[760px] max-w-full">
@@ -156,14 +158,14 @@ const PurchaseImportModal = () => {
         <div className="mt-6">
           <div className={`hidden md:grid ${COLUMNS} gap-x-4 px-1 pb-2 border-b-1 border-b-light-grey-alt border-solid`}>
             <Heading text={t('purchase:modal.onDocument')} variant="2" size="sm" color="grey" weight="medium" />
-            <Heading text={t('purchase:modal.drink')} variant="2" size="sm" color="grey" weight="medium" />
+            <Heading text={t('purchase:modal.product')} variant="2" size="sm" color="grey" weight="medium" />
             <Heading text={t('purchase:modal.quantity')} variant="2" size="sm" color="grey" weight="medium" />
             <span />
           </div>
 
-          {/* the window scrolls, not the list: an open list of drinks must not be cut off by the edge of the list */}
+          {/* the window scrolls, not the list: an open list of products must not be cut off by the edge of the list */}
           {rows.map((row) => (
-            <PurchaseImportLineRow key={`${row.id}-${detail.items.length}-${row.isAdded}`} row={row} options={drinkOptions} onChange={updateRow} />
+            <PurchaseImportLineRow key={`${row.id}-${detail.items.length}-${row.isAdded}`} row={row} options={productOptions} onChange={updateRow} />
           ))}
         </div>
       )}
@@ -196,14 +198,14 @@ const PurchaseImportModal = () => {
 
 const toRows = (detail: PurchaseImportDetail): Row[] =>
   detail.items.map((item) => {
-    const isAdded = item.appliedDrinkId !== null
-    const drink = detail.drinks.find((d) => d.drinkId === (item.appliedDrinkId ?? item.suggestedDrinkId))
+    const isAdded = item.appliedProductId !== null
+    const product = detail.products.find((d) => d.productId === (item.appliedProductId ?? item.suggestedProductId))
 
     return {
       id: item.purchaseImportItemId,
       name: item.name,
       quantity: String(item.appliedQuantity ?? item.quantity),
-      drink: drink ? toOption(drink) : null,
+      product: product ? toOption(product) : null,
       skip: false,
       isAdded,
     }

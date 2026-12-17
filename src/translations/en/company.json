@@ -86,22 +86,24 @@
     "names": {
       "warehouses": "Warehouses",
       "categories": "Categories",
-      "drinks": "Drinks",
+      "products": "Articles",
       "proformas": "Proformas and customers",
       "packaging": "Packaging",
       "purchaseImport": "Purchase import",
       "website": "Website",
-      "orders": "Orders"
+      "orders": "Orders",
+      "drinks": "Drinks"
     },
     "descriptions": {
       "warehouses": "Stock per warehouse.",
       "categories": "Grouping drinks into categories.",
-      "drinks": "The list of drinks, prices, stock and warnings.",
+      "products": "The list of articles, prices, stock and warnings.",
       "proformas": "Proformas, customers and sales statistics.",
       "packaging": "Returnable packaging owed by customers.",
       "purchaseImport": "Entering a purchase from a file or a photo with AI.",
       "website": "Your website with the drinks menu.",
-      "orders": "Visitors of the site can order."
+      "orders": "Visitors of the site can order.",
+      "drinks": "The type of articles for drinks."
     },
     "allActive": "You use everything we offer.",
     "count": "{{active}} of {{total}} active",
@@ -119,10 +121,10 @@
         "A filter in the drinks menu of the site",
         "One drink in several categories"
       ],
-      "drinks": [
+      "products": [
         "Prices, codes and pictures",
-        "Warnings when stock runs low",
-        "A daily email of what is running out"
+        "Variants: size, package...",
+        "Warnings when stock runs low"
       ],
       "proformas": [
         "A PDF proforma in a few clicks",
@@ -148,6 +150,11 @@
         "Customers order on your site",
         "An email to you and the buyer",
         "Statuses from received to delivered"
+      ],
+      "drinks": [
+        "Size and package in the name",
+        "Returnable bottles",
+        "A drinks menu on the site"
       ]
     }
   }

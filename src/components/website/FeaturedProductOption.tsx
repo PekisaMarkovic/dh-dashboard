@@ -3,11 +3,11 @@ import { useTranslation } from 'react-i18next'
 import LineIcon from '@/src/components/core/icons/LineIcon'
 import { ICONS } from '@/src/components/core/icons/paths'
 import Paragraph from '@/src/components/core/typography/Paragraph'
-import DrinkImage from '@/src/components/drinks/DrinkImage'
-import { IDrink } from '@/src/interfaces'
+import ProductImage from '@/src/components/products/ProductImage'
+import { IProduct } from '@/src/interfaces'
 
 type Props = {
-  drink: IDrink
+  product: IProduct
   // the place in the list
   index: number
   // already picked: a click takes it out
@@ -16,19 +16,19 @@ type Props = {
   isDisabled: boolean
   // the arrow keys are on it
   isActive: boolean
-  onToggle: (drink: IDrink) => void
+  onToggle: (product: IProduct) => void
   onHover: (index: number) => void
 }
 
 // keeps the focus in the search so the list stays open
 const keepFocus = (event: MouseEvent) => event.preventDefault()
 
-// a drink in the list of the drink picker: its image, name and code, and whether it is added
-const FeaturedDrinkOption = ({ drink, index, isAdded, isDisabled, isActive, onToggle, onHover }: Props) => {
+// a product in the list of the product picker: its image, name and code, and whether it is added
+const FeaturedProductOption = ({ product, index, isAdded, isDisabled, isActive, onToggle, onHover }: Props) => {
   const { t } = useTranslation(['website'])
   const handleClick = useCallback(() => {
-    if (!isDisabled) onToggle(drink)
-  }, [isDisabled, onToggle, drink])
+    if (!isDisabled) onToggle(product)
+  }, [isDisabled, onToggle, product])
   const handleHover = useCallback(() => onHover(index), [onHover, index])
 
   return (
@@ -43,10 +43,10 @@ const FeaturedDrinkOption = ({ drink, index, isAdded, isDisabled, isActive, onTo
         isActive && !isDisabled ? 'bg-green-transparent' : ''
       }`}
     >
-      <DrinkImage src={drink.image?.url} alt={drink.name} />
+      <ProductImage src={product.image?.url} alt={product.name} />
       <div className="flex min-w-0 flex-1 flex-col">
-        <Paragraph text={drink.name} size="sm" color="black" weight="medium" noWrap />
-        <Paragraph text={drink.code} color="dark-grey" noWrap />
+        <Paragraph text={product.name} size="sm" color="black" weight="medium" noWrap />
+        <Paragraph text={product.code} color="dark-grey" noWrap />
       </div>
       {isAdded ? (
         <Paragraph text={t('website:featured.added')} color="green" weight="medium" leftIcon={<LineIcon d={ICONS.check} strokeWidth={2.5} />} />
@@ -57,4 +57,4 @@ const FeaturedDrinkOption = ({ drink, index, isAdded, isDisabled, isActive, onTo
   )
 }
 
-export default FeaturedDrinkOption
+export default FeaturedProductOption

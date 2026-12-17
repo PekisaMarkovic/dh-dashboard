@@ -2,15 +2,15 @@ import { useTranslation } from 'react-i18next'
 import { useErrorToast } from '@/src/hooks/use-error-toast'
 import ListPagination from '@/src/components/core/paggination/ListPagination'
 import { usePageState } from '@/src/hooks/use-page-state'
-import { useDrinksQuery } from '@/src/hooks/queries/use-drink-queries'
+import { useProductsQuery } from '@/src/hooks/queries/use-product-queries'
 import Heading from '@/src/components/core/typography/Heading'
-import WarehouseDrinkRow from '@/src/components/warehouses/WarehouseDrinkRow'
+import WarehouseProductRow from '@/src/components/warehouses/WarehouseProductRow'
 import { ConfirmModalData } from '@/src/components/modal/ConfirmModal'
 import { ModalEnums } from '@/src/enum'
 import { useRefreshData } from '@/src/hooks/queries/use-refresh-data'
-import { useDrinkService } from '@/src/services/use-drink-service'
+import { useProductService } from '@/src/services/use-product-service'
 import { useRoles } from '@/src/hooks/use-roles'
-import { CustomDropdown, IDrink } from '@/src/interfaces'
+import { CustomDropdown, IProduct } from '@/src/interfaces'
 import { useAppDispatch } from '@/src/state/redux-hooks/reduxHooks'
 import { openModal } from '@/src/state/shared/modal'
 import customToast from '@/src/components/core/toast/CustomToast'
@@ -19,34 +19,35 @@ type Props = {
   warehouseId: number
 }
 
-const NO_DRINKS: IDrink[] = []
+const NO_PRODUCTS: IProduct[] = []
 
-const DrinksTable = ({ warehouseId }: Props) => {
+const ProductsTable = ({ warehouseId }: Props) => {
   const { t } = useTranslation(['warehouse', 'g'])
   const showError = useErrorToast()
-  const { deleteDrink } = useDrinkService()
-  const { afterDrinkChange } = useRefreshData()
+  const { deleteProduct } = useProductService()
+  const { afterProductChange } = useRefreshData()
   const dispatch = useAppDispatch()
   const { isAdmin } = useRoles()
   const [page, setPage] = usePageState([warehouseId])
-  // one page of the drinks of this warehouse, every page is cached
-  const { data } = useDrinksQuery({ page, warehouseId })
-  const drinks = data?.items ?? NO_DRINKS
+  // one page of the products of this warehouse, every page is cached
+  const { data } = useProductsQuery({ page, warehouseId })
+  const products = data?.items ?? NO_PRODUCTS
 
-  const handleEdit = (drink: IDrink) => () => dispatch(openModal({ modal: ModalEnums.DRINK, data: { drink, warehouseId: drink.warehouseId } }))
+  const handleEdit = (product: IProduct) => () =>
+    dispatch(openModal({ modal: ModalEnums.PRODUCT, data: { product, warehouseId: product.warehouseId } }))
 
-  const handleDelete = (drink: IDrink) => () => {
+  const handleDelete = (product: IProduct) => () => {
     dispatch(
       openModal({
         modal: ModalEnums.CONFIRM,
         data: {
-          title: t('warehouse:deleteDrinkTitle'),
-          message: t('warehouse:deleteDrinkConfirm', { name: drink.name }),
+          title: t('warehouse:deleteProductTitle'),
+          message: t('warehouse:deleteProductConfirm', { name: product.name }),
           confirmText: t('g:button.delete'),
           onConfirm: async () => {
             try {
-              await deleteDrink(drink.drinkId)
-              await afterDrinkChange()
+              await deleteProduct(product.productId)
+              await afterProductChange()
               customToast.success(t('g:deleted'))
             } catch (error) {
               showError(error)
@@ -57,9 +58,9 @@ const DrinksTable = ({ warehouseId }: Props) => {
     )
   }
 
-  const options = (drink: IDrink): CustomDropdown[] => [
-    { content: { type: 'button', text: t('g:button.edit'), onClick: handleEdit(drink) } },
-    { content: { type: 'button', text: t('g:button.delete'), onClick: handleDelete(drink) }, textColor: 'red' },
+  const options = (product: IProduct): CustomDropdown[] => [
+    { content: { type: 'button', text: t('g:button.edit'), onClick: handleEdit(product) } },
+    { content: { type: 'button', text: t('g:button.delete'), onClick: handleDelete(product) }, textColor: 'red' },
   ]
 
   return (
@@ -75,8 +76,8 @@ const DrinksTable = ({ warehouseId }: Props) => {
         </div>
       </div>
 
-      {drinks.map((drink) => (
-        <WarehouseDrinkRow key={drink.drinkId} drink={drink} dropdownOptions={isAdmin ? options(drink) : []} />
+      {products.map((product) => (
+        <WarehouseProductRow key={product.productId} product={product} dropdownOptions={isAdmin ? options(product) : []} />
       ))}
 
       <ListPagination page={page} totalPages={data?.meta.totalPages ?? 1} onPageChange={setPage} />
@@ -84,4 +85,4 @@ const DrinksTable = ({ warehouseId }: Props) => {
   )
 }
 
-export default DrinksTable
+export default ProductsTable

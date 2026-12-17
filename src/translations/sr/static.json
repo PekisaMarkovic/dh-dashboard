@@ -5,19 +5,21 @@
       "home": "Početna",
       "warehouses": "Magacini",
       "purchaseImport": "Uvoz robe",
-      "drinks": "Pića",
+      "products": "Pića",
       "customers": "Kupci",
       "company": "Kompanija",
       "proformas": "Predračun",
       "website": "Web sajt",
       "categories": "Kategorije",
       "orders": "Porudžbine",
-      "packaging": "Ambalaža"
+      "packaging": "Ambalaža",
+      "variants": "Varijante",
+      "catalog": "Proizvodi"
     },
     "leftSidePage": {
       "title": "navigacija",
       "warehouses": "Magacini",
-      "drinks": "Pića",
+      "products": "Pića",
       "customers": "Kupci",
       "company": "Kompanija",
       "profile": "Profil",
@@ -27,7 +29,8 @@
       "categories": "Kategorije",
       "orders": "Porudžbine",
       "home": "Početna",
-      "packaging": "Ambalaža"
+      "packaging": "Ambalaža",
+      "variants": "Varijante"
     }
   },
   "welcome": "Dobrodošli, {{name}}."

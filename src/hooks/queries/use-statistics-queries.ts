@@ -28,24 +28,24 @@ export const useSalesTrendQuery = (from: string, to: string, enabled: boolean) =
   })
 }
 
-export const useTopDrinksQuery = (from: string, to: string, enabled: boolean) => {
-  const { getTopDrinks } = useStatisticsService()
+export const useTopProductsQuery = (from: string, to: string, enabled: boolean) => {
+  const { getTopProducts } = useStatisticsService()
 
   return useQuery({
-    queryKey: [...QUERY_KEYS.proformas, 'top-drinks', from, to],
-    queryFn: () => getTopDrinks(from, to),
+    queryKey: [...QUERY_KEYS.proformas, 'top-products', from, to],
+    queryFn: () => getTopProducts(from, to),
     enabled,
     staleTime: STALE_TIMES.proformas,
     placeholderData: keepPreviousData,
   })
 }
 
-// under the drinks key: a proforma, an import or a change of a drink reloads it
+// under the products key: a proforma, an import or a change of a product reloads it
 export const useLowStockQuery = () => {
   const { getLowStock } = useStatisticsService()
 
   return useQuery({
-    queryKey: [...QUERY_KEYS.drinks, 'low-stock'],
+    queryKey: [...QUERY_KEYS.products, 'low-stock'],
     queryFn: getLowStock,
     staleTime: STALE_TIMES.stock,
   })

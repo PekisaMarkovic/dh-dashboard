@@ -25,7 +25,7 @@ const SHORTCUT_STATUSES: OrderStatus[] = ['in_progress', 'delivered']
 // the same colors as the status in the table: in progress yellowish orange, delivered green
 const SHORTCUT_COLOR: Record<string, Color> = { in_progress: 'dark-orange', delivered: 'green' }
 
-// The orders from the website of the company, the newest first; a click shows the drinks and moves the order on
+// The orders from the website of the company, the newest first; a click shows the products and moves the order on
 const Orders = () => {
   const { t } = useTranslation(['order', 'g'])
   const dispatch = useAppDispatch()

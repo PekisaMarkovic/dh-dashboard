@@ -41,7 +41,7 @@
     "seoDescription": "SEO opis (najviše 160 karaktera)",
     "pageTitle": "naziv stranice (najviše 100 karaktera)",
     "slug": "ispravnu adresu (mala slova, brojevi i crtice, najviše 100 karaktera)",
-    "drinkDescription": "opis (najviše 150 karaktera)"
+    "productDescription": "opis (najviše 150 karaktera)"
   },
-  "drink": "Izaberite piće."
+  "product": "Izaberite piće."
 }

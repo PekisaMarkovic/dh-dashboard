@@ -9,9 +9,9 @@
   "modal": {
     "subtitle": "{{warehouse}} · {{user}} · {{date}}",
     "onDocument": "Na dokumentu",
-    "drink": "Piće u magacinu",
+    "product": "Piće u magacinu",
     "quantity": "Količina",
-    "pickDrink": "Izaberite piće",
+    "pickProduct": "Izaberite piće",
     "skip": "Preskoči",
     "include": "Vrati",
     "ready": "Spremno za dodavanje: {{count}}",

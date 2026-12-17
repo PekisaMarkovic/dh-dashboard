@@ -7,7 +7,7 @@ export const STALE_TIMES = {
   // company, users, invitations, customers, warehouses
   rarelyChanges: 5 * MINUTE,
   proformas: 2 * MINUTE,
-  // the drinks: every proforma changes the stock, other employees change it too
+  // the products: every proforma changes the stock, other employees change it too
   stock: 30 * SECOND,
   // the items of a proforma never change
   proformaDetail: 10 * MINUTE,

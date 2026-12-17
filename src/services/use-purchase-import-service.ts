@@ -3,9 +3,9 @@ import PurchaseImportApis from '@/src/api/purchase-import'
 import { useApi } from '@/src/hooks/use-api'
 import { PageParams, Paginated } from '@/src/interfaces'
 
-export type PurchaseLine = { purchaseImportItemId: number; name: string; quantity: number; drinkId: number | null }
-export type PurchaseDrink = { drinkId: number; name: string }
-export type PurchaseParseResult = { purchaseImportId: number; items: PurchaseLine[]; drinks: PurchaseDrink[] }
+export type PurchaseLine = { purchaseImportItemId: number; name: string; quantity: number; productId: number | null }
+export type PurchaseProduct = { productId: number; name: string }
+export type PurchaseParseResult = { purchaseImportId: number; items: PurchaseLine[]; products: PurchaseProduct[] }
 
 export type PurchaseImportStatus = 'parsing' | 'parsed' | 'failed' | 'applied'
 
@@ -28,7 +28,7 @@ export type IPurchaseImport = {
   appliedCount: number
 }
 
-// one uploaded document with its lines and the drinks of its warehouse
+// one uploaded document with its lines and the products of its warehouse
 export type PurchaseImportDetail = {
   purchaseImportId: number
   createdAt: string
@@ -45,20 +45,20 @@ export type PurchaseImportDetail = {
     purchaseImportItemId: number
     name: string
     quantity: number
-    suggestedDrinkId: number | null
-    appliedDrinkId: number | null
+    suggestedProductId: number | null
+    appliedProductId: number | null
     appliedQuantity: number | null
   }[]
-  drinks: PurchaseDrink[]
+  products: PurchaseProduct[]
 }
 
-export type ApplyLine = { purchaseImportItemId: number; drinkId: number; quantity: number }
+export type ApplyLine = { purchaseImportItemId: number; productId: number; quantity: number }
 
 export const usePurchaseImportService = () => {
   const api = useApi()
 
   return useMemo(() => {
-    // reads the drinks and quantities from an image or a PDF, the stock is not changed yet
+    // reads the products and quantities from an image or a PDF, the stock is not changed yet
     const parse = async (warehouseId: number, file: File) => {
       const body = new FormData()
       body.append('warehouseId', String(warehouseId))

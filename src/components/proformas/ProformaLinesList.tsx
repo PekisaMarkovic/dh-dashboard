@@ -1,24 +1,24 @@
 import { useTranslation } from 'react-i18next'
 import Heading from '@/src/components/core/typography/Heading'
 import ProformaLineRow from '@/src/components/proformas/ProformaLineRow'
-import { IDrink } from '@/src/interfaces'
+import { IProduct } from '@/src/interfaces'
 
 type Props = {
-  drinks: IDrink[]
-  // the quantity of every drink that is on the proforma (by drinkId)
+  products: IProduct[]
+  // the quantity of every product that is on the proforma (by productId)
   quantities: Record<number, number>
-  priceOf: (drink: IDrink) => number
-  discountOf: (drink: IDrink) => number
-  lineCentsOf: (drink: IDrink, quantity: number) => number
-  onQuantityChange: (drinkId: number, value: number) => void
-  onPriceChange: (drinkId: number, value: number) => void
-  onDiscountChange: (drinkId: number, value: number) => void
-  onRemove: (drinkId: number) => void
+  priceOf: (product: IProduct) => number
+  discountOf: (product: IProduct) => number
+  lineCentsOf: (product: IProduct, quantity: number) => number
+  onQuantityChange: (productId: number, value: number) => void
+  onPriceChange: (productId: number, value: number) => void
+  onDiscountChange: (productId: number, value: number) => void
+  onRemove: (productId: number) => void
 }
 
-// the drinks that are on the proforma, with their quantity, price and discount
+// the products that are on the proforma, with their quantity, price and discount
 const ProformaLinesList = ({
-  drinks,
+  products,
   quantities,
   priceOf,
   discountOf,
@@ -47,14 +47,14 @@ const ProformaLinesList = ({
         </div>
       </div>
 
-      {drinks.map((drink) => (
+      {products.map((product) => (
         <ProformaLineRow
-          key={drink.drinkId}
-          drink={drink}
-          quantity={quantities[drink.drinkId]}
-          price={priceOf(drink)}
-          discount={discountOf(drink)}
-          lineCents={lineCentsOf(drink, quantities[drink.drinkId])}
+          key={product.productId}
+          product={product}
+          quantity={quantities[product.productId]}
+          price={priceOf(product)}
+          discount={discountOf(product)}
+          lineCents={lineCentsOf(product, quantities[product.productId])}
           onQuantityChange={onQuantityChange}
           onPriceChange={onPriceChange}
           onDiscountChange={onDiscountChange}

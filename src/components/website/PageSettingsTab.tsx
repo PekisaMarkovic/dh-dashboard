@@ -24,7 +24,7 @@ type Props = {
 }
 
 // "Podešavanja" of a page: its name, its address, whether it is on the site, and deleting it.
-// The home page and the drinks menu keep their address, stay published and can not be deleted
+// The home page and the products menu keep their address, stay published and can not be deleted
 const PageSettingsTab = ({ page, menuCount, onDeleted }: Props) => {
   const { t } = useTranslation(['website'])
   const run = useWebsiteAction()

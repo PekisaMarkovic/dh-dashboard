@@ -9,9 +9,9 @@ import ProformaDetailModal from '@/src/components/modal/proformas/ProformaDetail
 import OrderDetailModal from '@/src/components/modal/orders/OrderDetailModal'
 import CancelOrderModal from '@/src/components/modal/orders/CancelOrderModal'
 import PurchaseImportModal from '@/src/components/modal/purchase-import/PurchaseImportModal'
-import DrinkModal from '@/src/components/modal/drinks/DrinkModal'
+import ProductModal from '@/src/components/modal/products/ProductModal'
 import CategoryModal from '@/src/components/modal/categories/CategoryModal'
-import PackagingModal from '@/src/components/modal/packaging/PackagingModal'
+import VariantModal from '@/src/components/modal/variants/VariantModal'
 import PackagingReturnModal from '@/src/components/modal/packaging/PackagingReturnModal'
 import CustomerModal from '@/src/components/modal/customers/CustomerModal'
 import CompanyModal from '@/src/components/modal/company/CompanyModal'
@@ -28,14 +28,14 @@ const MainModal = ({ variant }: Props) => {
       case ModalEnums.WAREHOUSE:
         return <WarehouseModal />
 
-      case ModalEnums.DRINK:
-        return <DrinkModal />
+      case ModalEnums.PRODUCT:
+        return <ProductModal />
 
       case ModalEnums.CATEGORY:
         return <CategoryModal />
 
-      case ModalEnums.PACKAGING:
-        return <PackagingModal />
+      case ModalEnums.VARIANT:
+        return <VariantModal />
 
       case ModalEnums.PACKAGING_RETURN:
         return <PackagingReturnModal />

@@ -11,7 +11,7 @@ import { useCompanyQuery } from '@/src/hooks/queries/use-company-queries'
 import { DATE_FORMAT, formatDate, formatToIsoDate, isValidDateText } from '@/src/utils/date'
 import ProformaMoney from '@/src/modules/home/partials/ProformaMoney'
 import SalesTrend from '@/src/modules/home/partials/SalesTrend'
-import TopDrinks from '@/src/modules/home/partials/TopDrinks'
+import TopProducts from '@/src/modules/home/partials/TopProducts'
 import TopDebtors from '@/src/modules/home/partials/TopDebtors'
 import LowStock from '@/src/modules/home/partials/LowStock'
 import { FeatureEnum } from '@/src/enum'
@@ -105,8 +105,8 @@ const Home = () => {
       )}
 
       <div className="grid grid-cols-1 gap-x-4 xl:grid-cols-2">
-        {hasProformas && <TopDrinks {...range} />}
-        {hasFeature(FeatureEnum.DRINKS) && <LowStock />}
+        {hasProformas && <TopProducts {...range} />}
+        {hasFeature(FeatureEnum.PRODUCTS) && <LowStock />}
       </div>
 
       {hasProformas && <TopDebtors {...range} />}

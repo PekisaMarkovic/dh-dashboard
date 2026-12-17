@@ -3,9 +3,10 @@ import { Route, Routes as Switch } from 'react-router-dom'
 import { ROUTE_NAMES } from '@/src/constatns/routes'
 import { FeatureEnum, RoleEnums } from '@/src/enum'
 import WarehousesPage from '@/src/pages/warehouses/WarehousesPage'
+import VariantsPage from '@/src/pages/variants/VariantsPage'
 import PackagingPage from '@/src/pages/packaging/PackagingPage'
 import PurchaseImportPage from '@/src/pages/purchase-import/PurchaseImportPage'
-import DrinksPage from '@/src/pages/drinks/DrinksPage'
+import ProductsPage from '@/src/pages/products/ProductsPage'
 import CategoriesPage from '@/src/pages/categories/CategoriesPage'
 import EditProformaPage from '@/src/pages/proformas/EditProformaPage'
 import CreateProformaPage from '@/src/pages/proformas/CreateProformaPage'
@@ -71,10 +72,10 @@ const AppRoutes = () => {
     },
 
     {
-      path: ROUTE_NAMES.drinks,
+      path: ROUTE_NAMES.products,
       element: (
-        <ProtectedRoute allowedRoles={ALL_ROLES} feature={FeatureEnum.DRINKS}>
-          <DrinksPage />
+        <ProtectedRoute allowedRoles={ALL_ROLES} feature={FeatureEnum.PRODUCTS}>
+          <ProductsPage />
         </ProtectedRoute>
       ),
     },
@@ -84,6 +85,15 @@ const AppRoutes = () => {
       element: (
         <ProtectedRoute allowedRoles={ALL_ROLES} feature={FeatureEnum.CATEGORIES}>
           <CategoriesPage />
+        </ProtectedRoute>
+      ),
+    },
+
+    {
+      path: ROUTE_NAMES.variants,
+      element: (
+        <ProtectedRoute allowedRoles={ALL_ROLES} feature={FeatureEnum.PRODUCTS}>
+          <VariantsPage />
         </ProtectedRoute>
       ),
     },

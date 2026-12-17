@@ -3,7 +3,7 @@
     "picked": "Izdvojene kategorije",
     "empty": "Dodajte bar jednu kategoriju.",
     "none": "Nemate nijednu kategoriju. Napravite je pa je dodajte ovde.",
-    "noDrinks": "Nema pića, ne prikazuje se na sajtu",
+    "noProducts": "Nema pića, ne prikazuje se na sajtu",
     "titlePlaceholder": "npr. Izaberite kategoriju",
     "up": "Pomeri gore",
     "down": "Pomeri dole",
@@ -74,7 +74,7 @@
     "pickedRequired": "Izaberite bar jedno preporučeno piće.",
     "added": "Dodato",
     "loading": "Učitavanje…",
-    "firstDrinks": "Prva pića sa karte, kucajte za pretragu",
+    "firstProducts": "Prva pića sa karte, kucajte za pretragu",
     "pickedOdd": "Broj pića mora biti paran (2, 4, 6, 8 ili 10) jer se na sajtu prikazuju u parovima: dodajte još jedno ili uklonite jedno."
   },
   "image": {
@@ -158,7 +158,7 @@
       "paragraph1": "Prvi pasus",
       "paragraph2": "Drugi pasus",
       "image": "Slika",
-      "drinks": "Bar jedno preporučeno piće",
+      "products": "Bar jedno preporučeno piće",
       "html": "Tekst"
     }
   },

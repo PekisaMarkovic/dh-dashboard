@@ -74,7 +74,7 @@ const SavedProformas = ({ customerId, status }: Props) => {
     try {
       await returnProforma(proforma.proformaId)
       customToast.success(t('proforma:returnedToast', { number: proforma.number }))
-      // the stock changed, so everything that shows drinks reloads
+      // the stock changed, so everything that shows products reloads
       await afterProformaChange()
     } catch (error) {
       showError(error)
@@ -129,7 +129,7 @@ const SavedProformas = ({ customerId, status }: Props) => {
   const options = (proforma: IProforma): CustomDropdown[] => [
     { content: { type: 'button', text: t('proforma:print'), onClick: handlePrint(proforma) } },
     { content: { type: 'button', text: t('proforma:download'), onClick: handleDownload(proforma) } },
-    // only admins, and only while the drinks are still taken off the stock
+    // only admins, and only while the products are still taken off the stock
     ...(isAdmin && proforma.status === 'active'
       ? [
           { content: { type: 'button', text: t('proforma:edit.option'), onClick: handleEdit(proforma) } } satisfies CustomDropdown,

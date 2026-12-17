@@ -2,12 +2,12 @@ import * as Yup from 'yup'
 import { yupResolver } from '@hookform/resolvers/yup'
 import { isValidPriceInput } from '@/src/utils/money'
 
-export const DRINK_VALIDATION = yupResolver(
+export const PRODUCT_VALIDATION = yupResolver(
   Yup.object({
     code: Yup.string().typeError('code').trim().required('code').max(50, 'code'),
     name: Yup.string().typeError('name').trim().required('name').max(150, 'name'),
     // optional, the same limit as the api
-    description: Yup.string().trim().max(150, 'drinkDescription'),
+    description: Yup.string().trim().max(150, 'productDescription'),
     // typed like it is shown: 2,304.500 (up to 3 decimals, commas separate thousands)
     price: Yup.string()
       .required('price')

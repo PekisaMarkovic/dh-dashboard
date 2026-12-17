@@ -5,19 +5,21 @@
       "home": "Home",
       "warehouses": "Warehouses",
       "purchaseImport": "Import goods",
-      "drinks": "Drinks",
+      "products": "Drinks",
       "customers": "Customers",
       "company": "Company",
       "proformas": "Proforma",
       "website": "Website",
       "categories": "Categories",
       "orders": "Orders",
-      "packaging": "Packaging"
+      "packaging": "Packaging",
+      "variants": "Variants",
+      "catalog": "Products"
     },
     "leftSidePage": {
       "title": "navigation",
       "warehouses": "Warehouses",
-      "drinks": "Drinks",
+      "products": "Drinks",
       "customers": "Customers",
       "company": "Company",
       "profile": "Profile",
@@ -27,7 +29,8 @@
       "categories": "Categories",
       "orders": "Orders",
       "home": "Home",
-      "packaging": "Packaging"
+      "packaging": "Packaging",
+      "variants": "Variants"
     }
   },
   "welcome": "Welcome, {{name}}."

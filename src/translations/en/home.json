@@ -33,7 +33,7 @@
     },
     "previous": "Same period before: {{amount}}"
   },
-  "topDrinks": {
+  "topProducts": {
     "title": "Best selling drinks",
     "subtitle": "The 10 drinks that brought the most money in the chosen period (returned proformas are not counted).",
     "quantity": "{{count}} pcs",

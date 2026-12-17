@@ -2,20 +2,20 @@ import { useTranslation } from 'react-i18next'
 import Heading from '@/src/components/core/typography/Heading'
 import Paragraph from '@/src/components/core/typography/Paragraph'
 import ProformaPickRow from '@/src/components/proformas/ProformaPickRow'
-import { IDrink } from '@/src/interfaces'
+import { IProduct } from '@/src/interfaces'
 
 type Props = {
-  drinks: IDrink[]
-  // the chosen quantity of every drink (by drinkId)
+  products: IProduct[]
+  // the chosen quantity of every product (by productId)
   quantities: Record<number, number>
-  priceOf: (drink: IDrink) => number
-  lineCentsOf: (drink: IDrink, quantity: number) => number
-  onQuantityChange: (drinkId: number, value: number) => void
+  priceOf: (product: IProduct) => number
+  lineCentsOf: (product: IProduct, quantity: number) => number
+  onQuantityChange: (productId: number, value: number) => void
 }
 
-// the "pick drinks" step: a table of the drinks of the warehouse with a quantity for each
-const ProformaPickList = ({ drinks, quantities, priceOf, lineCentsOf, onQuantityChange }: Props) => {
-  const { t } = useTranslation(['proforma', 'drink'])
+// the "pick products" step: a table of the products of the warehouse with a quantity for each
+const ProformaPickList = ({ products, quantities, priceOf, lineCentsOf, onQuantityChange }: Props) => {
+  const { t } = useTranslation(['proforma', 'product'])
 
   return (
     <div>
@@ -33,22 +33,22 @@ const ProformaPickList = ({ drinks, quantities, priceOf, lineCentsOf, onQuantity
         </div>
       </div>
 
-      {drinks.map((drink) => {
-        const quantity = quantities[drink.drinkId] || 0
+      {products.map((product) => {
+        const quantity = quantities[product.productId] || 0
 
         return (
           <ProformaPickRow
-            key={drink.drinkId}
-            drink={drink}
-            price={priceOf(drink)}
+            key={product.productId}
+            product={product}
+            price={priceOf(product)}
             quantity={quantity}
-            lineCents={lineCentsOf(drink, quantity)}
+            lineCents={lineCentsOf(product, quantity)}
             onQuantityChange={onQuantityChange}
           />
         )
       })}
 
-      {!drinks.length && <Paragraph text={t('drink:empty')} size="sm" color="grey" className="py-4" />}
+      {!products.length && <Paragraph text={t('product:empty')} size="sm" color="grey" className="py-4" />}
     </div>
   )
 }

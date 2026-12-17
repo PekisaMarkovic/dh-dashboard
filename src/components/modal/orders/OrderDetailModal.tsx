@@ -13,7 +13,7 @@ import { removeModal, selectModal } from '@/src/state/shared/modal'
 import { formatDate } from '@/src/utils/date'
 import { formatMoney } from '@/src/utils/money'
 
-// the buyer, the address, the day and the drinks of an order, and its status (a select that changes it)
+// the buyer, the address, the day and the products of an order, and its status (a select that changes it)
 const OrderDetailModal = () => {
   const { t } = useTranslation(['order', 'g'])
   const dispatch = useAppDispatch()
@@ -47,7 +47,9 @@ const OrderDetailModal = () => {
     [t('order:detail.phone'), order.phone],
     [t('order:detail.email'), order.email],
     [t('order:detail.createdAt'), formatDate(order.createdAt)],
-    ...(order.status === 'cancelled' ? ([[t('order:detail.cancelReason'), order.cancelReason || t('order:detail.noReason')]] as [string, string][]) : []),
+    ...(order.status === 'cancelled'
+      ? ([[t('order:detail.cancelReason'), order.cancelReason || t('order:detail.noReason')]] as [string, string][])
+      : []),
   ]
 
   return (

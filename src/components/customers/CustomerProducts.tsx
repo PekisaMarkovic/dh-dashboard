@@ -5,21 +5,21 @@ import ClampedText from '@/src/components/core/typography/ClampedText'
 import TableSkeleton from '@/src/components/skeleton/TableSkeleton'
 import DefaultTableRowContainer from '@/src/components/table/DefaultTableRowContainer'
 import TableCell from '@/src/components/table/TableCell'
-import { ICustomerDrink } from '@/src/interfaces/customer'
+import { ICustomerProduct } from '@/src/interfaces/customer'
 import { formatMoney } from '@/src/utils/money'
 
 type Props = {
-  drinks?: ICustomerDrink[]
+  products?: ICustomerProduct[]
   isPending: boolean
 }
 
-const CustomerDrinks = ({ drinks, isPending }: Props) => {
+const CustomerProducts = ({ products, isPending }: Props) => {
   const { t } = useTranslation(['customer'])
 
   if (isPending) return <TableSkeleton columns={[1, 1, 1]} rows={5} />
-  if (!drinks?.length) return <Paragraph text={t('customer:detail.noDrinks')} size="sm" />
+  if (!products?.length) return <Paragraph text={t('customer:detail.noProducts')} size="sm" />
 
-  const labels = [t('customer:detail.drink'), t('customer:detail.quantity'), t('customer:detail.amount')]
+  const labels = [t('customer:detail.product'), t('customer:detail.quantity'), t('customer:detail.amount')]
 
   return (
     <div>
@@ -31,16 +31,16 @@ const CustomerDrinks = ({ drinks, isPending }: Props) => {
         </div>
       </div>
 
-      {drinks.map((drink) => (
-        <DefaultTableRowContainer key={`${drink.drinkId}-${drink.name}`} cols={3}>
+      {products.map((product) => (
+        <DefaultTableRowContainer key={`${product.productId}-${product.name}`} cols={3}>
           <TableCell isTitle label={labels[0]} className="col-span-2 md:col-span-1">
-            <ClampedText text={drink.name} />
+            <ClampedText text={product.name} />
           </TableCell>
           <TableCell label={labels[1]}>
-            <Paragraph text={String(drink.quantity)} size="sm" color="black" />
+            <Paragraph text={String(product.quantity)} size="sm" color="black" />
           </TableCell>
           <TableCell label={labels[2]}>
-            <Paragraph text={formatMoney(drink.amount)} size="sm" color="black" noWrap />
+            <Paragraph text={formatMoney(product.amount)} size="sm" color="black" noWrap />
           </TableCell>
         </DefaultTableRowContainer>
       ))}
@@ -48,4 +48,4 @@ const CustomerDrinks = ({ drinks, isPending }: Props) => {
   )
 }
 
-export default CustomerDrinks
+export default CustomerProducts

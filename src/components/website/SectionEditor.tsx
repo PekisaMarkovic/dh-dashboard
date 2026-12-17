@@ -26,7 +26,7 @@ type TextsConfig = {
   toggle?: { name: string; label: string; fields: string[] }
 }
 
-// the texts and the picture of every kind of section, except the recommended drinks, the categories, the FAQ and the free text (they have their own forms)
+// the texts and the picture of every kind of section, except the recommended products, the categories, the FAQ and the free text (they have their own forms)
 const TEXTS: Record<Exclude<SectionType, 'featured' | 'text' | 'contact' | 'faq' | 'categories'>, TextsConfig> = {
   hero: {
     fields: [
@@ -126,7 +126,7 @@ const SectionEditor = ({ section, pages, onBack }: Props) => {
             title={t(`website:types.${section.type}`)}
             subtitle={t(`website:typeHints.${section.type}`)}
             fields={config.fields}
-            saved={{ ...section.content, drinkIds: undefined, faq: undefined, categoryIds: undefined }}
+            saved={{ ...section.content, productIds: undefined, faq: undefined, categoryIds: undefined }}
             validation={config.validation}
             toggle={config.toggle}
             onSave={handleSave}

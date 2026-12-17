@@ -72,7 +72,7 @@ const CategoriesTab = ({ section }: { section: IWebsiteSection }) => {
                   key={category.categoryId}
                   categoryId={category.categoryId}
                   name={category.name}
-                  isEmpty={!category.drinksCount}
+                  isEmpty={!category.productsCount}
                   index={index}
                   isFirst={index === 0}
                   isLast={index === picked.length - 1}

@@ -9,16 +9,19 @@ interface IMenuLink {
   adminOnly?: boolean
   // shown only when the company has it
   feature?: FeatureEnum
+  // under "Proizvodi", which opens and closes; the grouped links stand next to each other
+  isInProducts?: boolean
 }
 
-// the home page first, then the most used: proforma, drinks, customers, then the warehouses that are set up once
+// the home page first, then the most used: proforma, products, customers, then the warehouses that are set up once
 export const LEFT_SIDE_MENU_LINKS: IMenuLink[] = [
   { text: 'home', icon: 'Home', link: ROUTE_NAMES.home },
   { text: 'proformas', icon: 'Proforma', link: ROUTE_NAMES.proformas, feature: FeatureEnum.PROFORMAS },
   { text: 'orders', icon: 'Order', link: ROUTE_NAMES.orders, feature: FeatureEnum.ORDERS },
-  { text: 'drinks', icon: 'Drink', link: ROUTE_NAMES.drinks, feature: FeatureEnum.DRINKS },
-  { text: 'packaging', icon: 'Packaging', link: ROUTE_NAMES.packaging, feature: FeatureEnum.PACKAGING },
-  { text: 'categories', icon: 'Category', link: ROUTE_NAMES.categories, feature: FeatureEnum.CATEGORIES },
+  { text: 'products', icon: 'Product', link: ROUTE_NAMES.products, feature: FeatureEnum.PRODUCTS, isInProducts: true },
+  { text: 'variants', icon: 'Variant', link: ROUTE_NAMES.variants, feature: FeatureEnum.PRODUCTS, isInProducts: true },
+  { text: 'packaging', icon: 'Packaging', link: ROUTE_NAMES.packaging, feature: FeatureEnum.PACKAGING, isInProducts: true },
+  { text: 'categories', icon: 'Category', link: ROUTE_NAMES.categories, feature: FeatureEnum.CATEGORIES, isInProducts: true },
   { text: 'purchaseImport', icon: 'Import', link: ROUTE_NAMES.purchaseImport, adminOnly: true, feature: FeatureEnum.PURCHASE_IMPORT },
   { text: 'customers', icon: 'Customer', link: ROUTE_NAMES.customers, feature: FeatureEnum.PROFORMAS },
   { text: 'warehouses', icon: 'Warehouse', link: ROUTE_NAMES.warehouses, feature: FeatureEnum.WAREHOUSES },

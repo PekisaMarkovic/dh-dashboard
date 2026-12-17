@@ -15,7 +15,7 @@ const ON = 'border-green bg-green-transparent font-medium text-green'
 const OFF = 'border-light-grey-alt bg-light-grey-transparent text-dark-grey hover:border-green hover:text-green'
 
 /**
- * A small label with slightly rounded corners, e.g. a category of a drink: a long name does not stretch into an oval.
+ * A small label with slightly rounded corners, e.g. a category of a product: a long name does not stretch into an oval.
  * With onClick it can be turned on and off (a check when it is on), without it is only shown (then it is a Badge, like every status).
  */
 const Tag = ({ text, isOn = true, onClick }: Props) =>

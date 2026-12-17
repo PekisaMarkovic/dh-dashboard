@@ -1,27 +1,27 @@
 import { useCallback } from 'react'
 import { useTranslation } from 'react-i18next'
-import DrinkImage from '@/src/components/drinks/DrinkImage'
+import ProductImage from '@/src/components/products/ProductImage'
 import Paragraph from '@/src/components/core/typography/Paragraph'
 import ClampedText from '@/src/components/core/typography/ClampedText'
 import QuantityInput from '@/src/components/core/input/QuantityInput'
 import TableCell from '@/src/components/table/TableCell'
-import { IDrink } from '@/src/interfaces'
+import { IProduct } from '@/src/interfaces'
 import { formatCents, formatPrice } from '@/src/utils/money'
 import { getStockLevel, STOCK_ROW_CLASS, STOCK_TEXT_CLASS } from '@/src/utils/stock'
 
 type Props = {
-  drink: IDrink
+  product: IProduct
   price: number
   quantity: number
   lineCents: number
-  onQuantityChange: (drinkId: number, value: number) => void
+  onQuantityChange: (productId: number, value: number) => void
 }
 
-// a drink in the "pick drinks" step: how many of it should go on the proforma
-const ProformaPickRow = ({ drink, price, quantity, lineCents, onQuantityChange }: Props) => {
+// a product in the "pick products" step: how many of it should go on the proforma
+const ProformaPickRow = ({ product, price, quantity, lineCents, onQuantityChange }: Props) => {
   const { t } = useTranslation(['proforma'])
-  const level = getStockLevel(drink)
-  const handleQuantityChange = useCallback((value: number) => onQuantityChange(drink.drinkId, value), [onQuantityChange, drink.drinkId])
+  const level = getStockLevel(product)
+  const handleQuantityChange = useCallback((value: number) => onQuantityChange(product.productId, value), [onQuantityChange, product.productId])
 
   return (
     <div
@@ -29,20 +29,20 @@ const ProformaPickRow = ({ drink, price, quantity, lineCents, onQuantityChange }
     >
       <TableCell isDense className="col-span-2 md:col-span-1">
         <div className="flex items-center gap-x-3">
-          <DrinkImage src={drink.image?.url} alt={drink.image?.altText || drink.name} />
-          <ClampedText text={drink.name} />
+          <ProductImage src={product.image?.url} alt={product.image?.altText || product.name} />
+          <ClampedText text={product.name} />
         </div>
       </TableCell>
       <TableCell isDense label={t('proforma:table.inStock')}>
-        <p className={`font-poppins text-sm ${level === 'ok' && drink.quantity === 0 ? 'text-red' : STOCK_TEXT_CLASS[level]}`}>
-          {drink.quantity === 0 ? t('proforma:outOfStock') : drink.quantity}
+        <p className={`font-poppins text-sm ${level === 'ok' && product.quantity === 0 ? 'text-red' : STOCK_TEXT_CLASS[level]}`}>
+          {product.quantity === 0 ? t('proforma:outOfStock') : product.quantity}
         </p>
       </TableCell>
       <TableCell isDense label={t('proforma:table.unitPrice')}>
         <Paragraph text={formatPrice(price)} size="sm" color="black" />
       </TableCell>
       <TableCell isDense label={t('proforma:table.quantity')}>
-        <QuantityInput ariaLabel={drink.name} value={quantity} onChange={handleQuantityChange} />
+        <QuantityInput ariaLabel={product.name} value={quantity} onChange={handleQuantityChange} />
       </TableCell>
       <TableCell isDense label={t('proforma:table.lineTotal')} className="md:flex md:justify-end">
         <Paragraph text={quantity ? formatCents(lineCents) : '-'} size="sm" color="black" />

@@ -1,6 +1,6 @@
 {
   "hiddenOnWeb": "Hidden on web",
-  "addDrink": "Add drink",
+  "addProduct": "Add drink",
   "empty": "No drinks found.",
   "noWarehouses": "Create a warehouse first.",
   "allWarehouses": "All warehouses",
@@ -37,7 +37,7 @@
     "empty": "No categories found.",
     "table": {
       "name": "Name",
-      "drinks": "Drinks"
+      "products": "Drinks"
     },
     "addTitle": "Add category",
     "editTitle": "Edit category",
@@ -51,7 +51,6 @@
     "owedTitle": "Who owes what",
     "typesTitle": "Drinks with returnable packaging",
     "add": "Add packaging",
-    "addTitle": "Add packaging",
     "customer": "Customer",
     "owed": "To bring back",
     "nothingOwed": "Nobody owes any packaging.",
@@ -60,12 +59,37 @@
     "returned": "Pieces brought back",
     "deleteTitle": "Remove packaging",
     "deleteConfirm": "Remove the packaging of “{{name}}”? The drink stays, and what customers already owe is still tracked.",
-    "drink": "Drink",
-    "drinkPlh": "Pick a drink",
+    "product": "Drink",
     "code": "Code",
     "tabs": "Packaging",
+    "noResults": "Nothing owed for this filter.",
     "allCustomers": "All customers",
-    "allDrinks": "All drinks",
-    "noResults": "Nothing owed for this filter."
+    "allProducts": "All drinks",
+    "variantsTitle": "Package types",
+    "variant": "Package",
+    "returnable": "Returnable",
+    "yes": "Yes"
+  },
+  "types": "Types of articles",
+  "variant": {
+    "name": "Name",
+    "nameRequired": "Enter a name.",
+    "isReturnable": "Returnable package",
+    "productsPlh": "Pick drinks",
+    "package": {
+      "addTitle": "Add package",
+      "editTitle": "Edit package",
+      "namePlh": "e.g. CRATE",
+      "products": "Drinks in this package"
+    },
+    "column": "Variant",
+    "count": "Drinks",
+    "empty": "There are no variants yet.",
+    "variant": {
+      "addTitle": "Add variant",
+      "editTitle": "Edit variant",
+      "namePlh": "e.g. 0.33L",
+      "products": "Drinks with this variant"
+    }
   }
 }

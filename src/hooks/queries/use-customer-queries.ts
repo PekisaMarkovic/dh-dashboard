@@ -37,12 +37,12 @@ export const useCustomerQuery = (customerId: number) => {
   })
 }
 
-export const useCustomerDrinksQuery = (customerId: number, status: ProformaStatus) => {
-  const { getCustomerDrinks } = useCustomerService()
+export const useCustomerProductsQuery = (customerId: number, status: ProformaStatus) => {
+  const { getCustomerProducts } = useCustomerService()
 
   return useQuery({
-    queryKey: [...QUERY_KEYS.customers, 'drinks', customerId, status],
-    queryFn: () => getCustomerDrinks(customerId, status),
+    queryKey: [...QUERY_KEYS.customers, 'products', customerId, status],
+    queryFn: () => getCustomerProducts(customerId, status),
     staleTime: STALE_TIMES.proformas,
   })
 }

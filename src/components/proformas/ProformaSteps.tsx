@@ -1,7 +1,7 @@
 import ProformaStep from '@/src/components/proformas/ProformaStep'
 
 type Props = {
-  // 1 = pick the drinks, 2 = review
+  // 1 = pick the products, 2 = review
   step: 1 | 2
 }
 
@@ -15,7 +15,14 @@ const ProformaSteps = ({ step }: Props) => {
   return (
     <ol className="flex items-center gap-x-3 w-full">
       {STEPS.map(({ number, label }, index) => (
-        <ProformaStep key={number} number={number} label={label} isDone={number < step} isCurrent={number === step} hasNext={index < STEPS.length - 1} />
+        <ProformaStep
+          key={number}
+          number={number}
+          label={label}
+          isDone={number < step}
+          isCurrent={number === step}
+          hasNext={index < STEPS.length - 1}
+        />
       ))}
     </ol>
   )

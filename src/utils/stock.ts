@@ -1,11 +1,11 @@
-import { IDrink } from '@/src/interfaces'
+import { IProduct } from '@/src/interfaces'
 
 export type StockLevel = 'ok' | 'warning' | 'critical'
 
-type StockInfo = Pick<IDrink, 'quantity' | 'warningQuantity' | 'criticalQuantity'>
+type StockInfo = Pick<IProduct, 'quantity' | 'warningQuantity' | 'criticalQuantity'>
 
 /**
- * How low the stock of a drink is. A level of 0 means that level is off.
+ * How low the stock of a product is. A level of 0 means that level is off.
  * - critical: fell below the "has to be bought again" quantity (red)
  * - warning: fell below the warning quantity (orange)
  */

@@ -16,7 +16,7 @@ const toNumber = (value: number | string | null | undefined) => {
 export const formatMoney = (value: number | string | null | undefined) => moneyFormat.format(toNumber(value))
 
 /**
- * Formats the price of a drink: thousands separators and always three decimals,
+ * Formats the price of a product: thousands separators and always three decimals,
  * e.g. 2304.5 -> "2,304.500". Use it for every price per unit that is shown.
  */
 export const formatPrice = (value: number | string | null | undefined) => priceFormat.format(toNumber(value))

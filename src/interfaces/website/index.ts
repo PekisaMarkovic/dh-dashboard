@@ -31,13 +31,13 @@ export interface ISectionContent {
   buttonText?: string
   // a hero shows its button unless this is false
   showButton?: boolean
-  // the picked recommended drinks, in this order (only the recommended drinks)
-  drinkIds?: number[]
+  // the picked recommended products, in this order (only the recommended products)
+  productIds?: number[]
   // the HTML of a text section (from the rich text editor)
   html?: string
 }
 
-// a part of a page (hero, recommended drinks, story, info); the same section can be on more pages
+// a part of a page (hero, recommended products, story, info); the same section can be on more pages
 export interface IWebsiteSection {
   sectionId: number
   type: SectionType
@@ -45,8 +45,8 @@ export interface IWebsiteSection {
   name: string
   content: ISectionContent
   image: IWebsiteImage | null
-  // the names and images of the picked recommended drinks, in the picked order
-  drinks: { drinkId: number; name: string; imageUrl: string | null }[]
+  // the names and images of the picked recommended products, in the picked order
+  products: { productId: number; name: string; imageUrl: string | null }[]
 }
 
 // a page of the site: its address ('' is the home page), its SEO and its sections in order
@@ -65,7 +65,7 @@ export interface IWebsitePage {
 
 export type WebsiteStatus = 'draft' | 'published'
 
-// what is still missing before the site can be published: general.<field>, page.<pageId>.<seoTitle|seoDescription|seoImage>, section.<sectionId>.<field|image|drinks|faq|categories>
+// what is still missing before the site can be published: general.<field>, page.<pageId>.<seoTitle|seoDescription|seoImage>, section.<sectionId>.<field|image|products|faq|categories>
 export interface IWebsiteCompleteness {
   isComplete: boolean
   missing: string[]

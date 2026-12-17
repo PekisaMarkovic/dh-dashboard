@@ -1,10 +1,11 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { FieldValues, FormProvider, Resolver, SubmitHandler, useForm } from 'react-hook-form'
+import { FieldValues, FormProvider, Resolver, SubmitHandler, useForm, useWatch } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 import Checkbox from '@/src/components/core/checkbox/Checkbox'
 import SingleSelect from '@/src/components/core/select/SingleSelect'
 import Tag from '@/src/components/core/indicators/Tag'
-import DrinkImage from '@/src/components/drinks/DrinkImage'
+import VariantPicker from '@/src/components/products/VariantPicker'
+import ProductImage from '@/src/components/products/ProductImage'
 import MainButton from '@/src/components/core/buttons/MainButton'
 import InputText from '@/src/components/core/input/InputText'
 import InputTextarea from '@/src/components/core/input/InputTextarea'
@@ -13,12 +14,12 @@ import Heading from '@/src/components/core/typography/Heading'
 import { useWarehousesQuery } from '@/src/hooks/queries/use-warehouse-queries'
 import { useCategoriesQuery } from '@/src/hooks/queries/use-category-queries'
 import { useRefreshData } from '@/src/hooks/queries/use-refresh-data'
-import { useDrinkService } from '@/src/services/use-drink-service'
-import { ICategory, IDrink, IWarehouse, SelectOption } from '@/src/interfaces'
+import { useProductService } from '@/src/services/use-product-service'
+import { ICategory, IProduct, IVariant, IWarehouse, SelectOption } from '@/src/interfaces'
 import { useAppDispatch, useAppSelector } from '@/src/state/redux-hooks/reduxHooks'
 import { removeModal, selectModal } from '@/src/state/shared/modal'
 import { formatPrice, parsePriceInput } from '@/src/utils/money'
-import { DRINK_VALIDATION } from '@/src/validations/inventory/drink'
+import { PRODUCT_VALIDATION } from '@/src/validations/inventory/product'
 import ErrorMessage from '@/src/components/core/typography/ErrorMessage'
 import FieldTitle from '@/src/components/core/typography/FieldTitle'
 import Paragraph from '@/src/components/core/typography/Paragraph'
@@ -32,7 +33,7 @@ const IMAGE_RECOMMENDED_SIZE = '1200 x 1200'
 const IMAGE_MAX_MB = 5
 const IMAGE_ACCEPT = 'image/jpeg,image/png,image/webp'
 
-// the same as the api (DRINK_DESCRIPTION_MAX): a short text for the detail of the drink on the site
+// the same as the api (PRODUCT_DESCRIPTION_MAX): a short text for the detail of the product on the site
 const DESCRIPTION_MAX = 150
 
 const toOption = (w: IWarehouse): SelectOption => ({ id: String(w.warehouseId), name: w.name, value: String(w.warehouseId) })
@@ -45,40 +46,41 @@ const CategoryTag = ({ category, isOn, onToggle }: CategoryTagProps) => {
   return <Tag text={category.name} isOn={isOn} onClick={handleClick} />
 }
 
-type DrinkModalData = { warehouseId?: number; drink?: IDrink } | null
+type ProductModalData = { warehouseId?: number; product?: IProduct; productTypeId?: number } | null
 
-const DrinkModal = () => {
+const ProductModal = () => {
   const { t } = useTranslation(['warehouse', 'g'])
   const showError = useErrorToast()
   const { data } = useAppSelector(selectModal)
-  const { warehouseId: presetWarehouseId, drink } = (data as DrinkModalData) || {}
-  // the warehouse can be picked only when adding a drink and none was preselected
-  const needsWarehouse = !drink && !presetWarehouseId
-  const { createDrink, updateDrink, uploadDrinkImage, deleteDrinkImage } = useDrinkService()
+  const { warehouseId: presetWarehouseId, product, productTypeId } = (data as ProductModalData) || {}
+  // the warehouse can be picked only when adding a product and none was preselected
+  const needsWarehouse = !product && !presetWarehouseId
+  const { createProduct, updateProduct, uploadProductImage, deleteProductImage } = useProductService()
   const dispatch = useAppDispatch()
-  const { afterDrinkChange } = useRefreshData()
+  const { afterProductChange } = useRefreshData()
   const imageInput = useRef<HTMLInputElement>(null)
-  // a picked file is sent after the drink is saved; removeImage deletes the image the drink already has
+  // a picked file is sent after the product is saved; removeImage deletes the image the product already has
   const [imageFile, setImageFile] = useState<File | null>(null)
   const [removeImage, setRemoveImage] = useState(false)
   const [imageError, setImageError] = useState('')
   const [preview, setPreview] = useState('')
-  // the categories of the drink, a click on a chip puts it in or takes it out
-  const [categoryIds, setCategoryIds] = useState<number[]>(() => drink?.categories?.map((c) => c.categoryId) ?? [])
+  // the categories of the product, a click on a chip puts it in or takes it out
+  const [categoryIds, setCategoryIds] = useState<number[]>(() => product?.categories?.map((c) => c.categoryId) ?? [])
   const categories = useCategoriesQuery().data ?? NO_CATEGORIES
-  const shownImage = preview || (removeImage ? '' : drink?.image?.url || '')
+  const [variants, setVariants] = useState<IVariant[]>(() => product?.variants ?? [])
+  const shownImage = preview || (removeImage ? '' : product?.image?.url || '')
   const methods = useForm<FieldValues>({
-    resolver: DRINK_VALIDATION as unknown as Resolver<FieldValues>,
+    resolver: PRODUCT_VALIDATION as unknown as Resolver<FieldValues>,
     defaultValues: {
-      code: drink?.code || '',
-      name: drink?.name || '',
-      description: drink?.description || '',
-      price: drink ? formatPrice(drink.price) : '',
-      quantity: drink ? String(drink.quantity) : '',
-      warningQuantity: String(drink?.warningQuantity ?? 0),
-      criticalQuantity: String(drink?.criticalQuantity ?? 0),
+      code: product?.code || '',
+      name: product?.baseName ?? product?.name ?? '',
+      description: product?.description || '',
+      price: product ? formatPrice(product.price) : '',
+      quantity: product ? String(product.quantity) : '',
+      warningQuantity: String(product?.warningQuantity ?? 0),
+      criticalQuantity: String(product?.criticalQuantity ?? 0),
       warehouse: undefined,
-      isHiddenOnWeb: { checked: drink?.isHiddenOnWeb ?? false },
+      isHiddenOnWeb: { checked: product?.isHiddenOnWeb ?? false },
     },
   })
 
@@ -104,6 +106,27 @@ const DrinkModal = () => {
     return () => URL.revokeObjectURL(url)
   }, [imageFile])
 
+  const typedName = useWatch({ control: methods.control, name: 'name' })?.trim() ?? ''
+  const isNameKept =
+    !!product &&
+    typedName === (product.baseName ?? product.name) &&
+    variants.length === (product.variants?.length ?? 0) &&
+    variants.every((v) => product.variants?.some((o) => o.variantId === v.variantId))
+  // the same as composeName of the api
+  const fullName = isNameKept
+    ? product.name
+    : [
+        typedName,
+        ...[...variants]
+          .sort(
+            (a, b) =>
+              (a.variantType?.position ?? 0) - (b.variantType?.position ?? 0) ||
+              (parseFloat(a.value) || Infinity) - (parseFloat(b.value) || Infinity) ||
+              a.value.localeCompare(b.value),
+          )
+          .map((v) => v.value),
+      ].join(' ')
+
   const handleImage = (event: React.ChangeEvent<HTMLInputElement>) => {
     const file = event.target.files?.[0]
     event.target.value = ''
@@ -113,13 +136,13 @@ const DrinkModal = () => {
     }
 
     if (!IMAGE_ACCEPT.split(',').includes(file.type)) {
-      setImageError(t('warehouse:drinkModal.imageNotImage'))
+      setImageError(t('warehouse:productModal.imageNotImage'))
 
       return
     }
 
     if (file.size > IMAGE_MAX_MB * 1024 * 1024) {
-      setImageError(t('warehouse:drinkModal.imageTooBig', { maxMb: IMAGE_MAX_MB }))
+      setImageError(t('warehouse:productModal.imageTooBig', { maxMb: IMAGE_MAX_MB }))
 
       return
     }
@@ -152,22 +175,23 @@ const DrinkModal = () => {
       warningQuantity: Number(values.warningQuantity),
       criticalQuantity: Number(values.criticalQuantity),
       categoryIds,
+      variantIds: variants.map((v) => v.variantId),
       isHiddenOnWeb: !!values.isHiddenOnWeb?.checked,
     }
 
     try {
-      const saved = drink
-        ? await updateDrink(drink.drinkId, body)
-        : await createDrink({ ...body, warehouseId: Number(values.warehouse?.value || presetWarehouseId) })
-      const drinkId: number = saved?.drinkId ?? drink?.drinkId
+      const saved = product
+        ? await updateProduct(product.productId, body)
+        : await createProduct({ ...body, productTypeId, warehouseId: Number(values.warehouse?.value || presetWarehouseId) })
+      const productId: number = saved?.productId ?? product?.productId
 
       if (imageFile) {
-        await uploadDrinkImage(drinkId, imageFile)
-      } else if (removeImage && drink?.image) {
-        await deleteDrinkImage(drinkId)
+        await uploadProductImage(productId, imageFile)
+      } else if (removeImage && product?.image) {
+        await deleteProductImage(productId)
       }
 
-      afterDrinkChange()
+      afterProductChange()
       customToast.success(t('g:saved'))
       dispatch(removeModal())
     } catch (error) {
@@ -178,14 +202,14 @@ const DrinkModal = () => {
   return (
     <FormProvider {...methods}>
       <div className="w-[480px] max-w-full">
-        <Heading text={drink ? t('warehouse:drinkModal.editTitle') : t('warehouse:drinkModal.addTitle')} variant="2" size="base" color="grey" />
+        <Heading text={product ? t('warehouse:productModal.editTitle') : t('warehouse:productModal.addTitle')} variant="2" size="base" color="grey" />
         <form onSubmit={methods.handleSubmit(onSubmit)} className="flex flex-col gap-y-4 mt-6">
           {needsWarehouse && (
             <SingleSelect
               isRequired
               name="warehouse"
-              label={t('warehouse:drinkModal.warehouse')}
-              placeholder={t('warehouse:drinkModal.warehousePlh')}
+              label={t('warehouse:productModal.warehouse')}
+              placeholder={t('warehouse:productModal.warehousePlh')}
               options={warehouses.map(toOption)}
             />
           )}
@@ -193,24 +217,33 @@ const DrinkModal = () => {
           <InputText
             isRequired
             name="code"
-            initValue={drink?.code}
-            label={t('warehouse:drinkModal.code')}
-            placeholder={t('warehouse:drinkModal.codePlh')}
+            initValue={product?.code}
+            label={t('warehouse:productModal.code')}
+            placeholder={t('warehouse:productModal.codePlh')}
           />
 
           <InputText
             isRequired
             name="name"
-            initValue={drink?.name}
-            label={t('warehouse:drinkModal.name')}
-            placeholder={t('warehouse:drinkModal.namePlh')}
+            initValue={product?.baseName ?? product?.name}
+            label={t('warehouse:productModal.name')}
+            placeholder={t('warehouse:productModal.namePlh')}
           />
+
+          <VariantPicker selected={variants} onChange={setVariants} />
+          {variants
+            .filter((v) => v.isReturnable)
+            .map((v) => (
+              <Paragraph key={v.variantId} text={t('warehouse:productModal.returnable', { value: v.value })} size="sm" color="dark-grey" />
+            ))}
+          {/* a name written by hand stays until the name or the variants change */}
+          <Paragraph text={t('warehouse:productModal.fullName', { name: fullName })} size="sm" color="dark-grey" />
 
           <InputTextarea
             name="description"
-            initValue={drink?.description ?? ''}
-            label={t('warehouse:drinkModal.description')}
-            placeholder={t('warehouse:drinkModal.descriptionPlh')}
+            initValue={product?.description ?? ''}
+            label={t('warehouse:productModal.description')}
+            placeholder={t('warehouse:productModal.descriptionPlh')}
             rows={3}
             maxChar={DESCRIPTION_MAX}
           />
@@ -220,40 +253,40 @@ const DrinkModal = () => {
             <InputText
               isRequired
               name="price"
-              initValue={drink ? formatPrice(drink.price) : undefined}
-              label={t('warehouse:drinkModal.price')}
-              placeholder={t('warehouse:drinkModal.pricePlh')}
+              initValue={product ? formatPrice(product.price) : undefined}
+              label={t('warehouse:productModal.price')}
+              placeholder={t('warehouse:productModal.pricePlh')}
             />
 
             <InputText
               isRequired
               name="quantity"
-              initValue={drink ? String(drink.quantity) : undefined}
-              label={t('warehouse:drinkModal.quantity')}
-              placeholder={t('warehouse:drinkModal.quantityPlh')}
+              initValue={product ? String(product.quantity) : undefined}
+              label={t('warehouse:productModal.quantity')}
+              placeholder={t('warehouse:productModal.quantityPlh')}
             />
 
             <InputText
               isRequired
               name="warningQuantity"
-              initValue={String(drink?.warningQuantity ?? 0)}
-              label={t('warehouse:drinkModal.warningQuantity')}
-              placeholder={t('warehouse:drinkModal.warningQuantityPlh')}
+              initValue={String(product?.warningQuantity ?? 0)}
+              label={t('warehouse:productModal.warningQuantity')}
+              placeholder={t('warehouse:productModal.warningQuantityPlh')}
             />
 
             <InputText
               isRequired
               name="criticalQuantity"
-              initValue={String(drink?.criticalQuantity ?? 0)}
-              label={t('warehouse:drinkModal.criticalQuantity')}
-              placeholder={t('warehouse:drinkModal.criticalQuantityPlh')}
+              initValue={String(product?.criticalQuantity ?? 0)}
+              label={t('warehouse:productModal.criticalQuantity')}
+              placeholder={t('warehouse:productModal.criticalQuantityPlh')}
             />
           </div>
 
-          <Checkbox name="isHiddenOnWeb" initValue={drink?.isHiddenOnWeb} label={t('warehouse:drinkModal.isHiddenOnWeb')} />
+          <Checkbox name="isHiddenOnWeb" initValue={product?.isHiddenOnWeb} label={t('warehouse:productModal.isHiddenOnWeb')} />
 
           <div className="flex flex-col gap-y-2">
-            <FieldTitle text={t('warehouse:drinkModal.categories')} />
+            <FieldTitle text={t('warehouse:productModal.categories')} />
             {categories.length ? (
               <div className="flex flex-wrap gap-1.5">
                 {categories.map((category) => (
@@ -266,18 +299,18 @@ const DrinkModal = () => {
                 ))}
               </div>
             ) : (
-              <Paragraph text={t('warehouse:drinkModal.noCategories')} color="dark-grey" />
+              <Paragraph text={t('warehouse:productModal.noCategories')} color="dark-grey" />
             )}
           </div>
 
           <div className="flex flex-col gap-y-2">
-            <FieldTitle text={t('warehouse:drinkModal.image')} />
+            <FieldTitle text={t('warehouse:productModal.image')} />
             <div className="flex items-start gap-x-4">
-              <DrinkImage size="lg" src={shownImage} alt={(!preview && drink?.image?.altText) || drink?.name || ''} />
+              <ProductImage size="lg" src={shownImage} alt={(!preview && product?.image?.altText) || product?.name || ''} />
               <div className="flex flex-col gap-y-2">
                 <div className="flex gap-x-2">
                   <MainButton
-                    text={shownImage ? t('warehouse:drinkModal.imageChange') : t('warehouse:drinkModal.imageChoose')}
+                    text={shownImage ? t('warehouse:productModal.imageChange') : t('warehouse:productModal.imageChoose')}
                     variant="outlined"
                     size="small"
                     htmlType="button"
@@ -285,7 +318,7 @@ const DrinkModal = () => {
                   />
                   {shownImage && (
                     <MainButton
-                      text={t('warehouse:drinkModal.imageRemove')}
+                      text={t('warehouse:productModal.imageRemove')}
                       variant="outlined"
                       size="small"
                       htmlType="button"
@@ -293,7 +326,7 @@ const DrinkModal = () => {
                     />
                   )}
                 </div>
-                <Paragraph text={t('warehouse:drinkModal.imageHint', { size: IMAGE_RECOMMENDED_SIZE, maxMb: IMAGE_MAX_MB })} color="dark-grey" />
+                <Paragraph text={t('warehouse:productModal.imageHint', { size: IMAGE_RECOMMENDED_SIZE, maxMb: IMAGE_MAX_MB })} color="dark-grey" />
                 {imageError && <ErrorMessage message={imageError} />}
               </div>
             </div>
@@ -309,4 +342,4 @@ const DrinkModal = () => {
   )
 }
 
-export default DrinkModal
+export default ProductModal

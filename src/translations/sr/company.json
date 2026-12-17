@@ -86,22 +86,24 @@
     "names": {
       "warehouses": "Magacini",
       "categories": "Kategorije",
-      "drinks": "Pića",
+      "products": "Artikli",
       "proformas": "Predračuni i kupci",
       "packaging": "Ambalaža",
       "purchaseImport": "Uvoz nabavke",
       "website": "Web sajt",
-      "orders": "Porudžbine"
+      "orders": "Porudžbine",
+      "drinks": "Pića"
     },
     "descriptions": {
       "warehouses": "Zalihe po magacinima.",
       "categories": "Grupisanje pića po kategorijama.",
-      "drinks": "Lista pića, cene, zalihe i upozorenja.",
+      "products": "Lista artikala, cene, zalihe i upozorenja.",
       "proformas": "Predračuni, kupci i statistika prodaje.",
       "packaging": "Praćenje povratne ambalaže po kupcima.",
       "purchaseImport": "Unos nabavke iz fajla ili slike uz pomoć AI.",
       "website": "Vaš sajt sa kartom pića.",
-      "orders": "Posetioci sajta mogu da naruče."
+      "orders": "Posetioci sajta mogu da naruče.",
+      "drinks": "Poseban tip artikala za pića."
     },
     "allActive": "Koristite sve što nudimo.",
     "count": "Aktivno {{active}} od {{total}}",
@@ -119,10 +121,10 @@
         "Filter na karti pića na sajtu",
         "Jedno piće u više kategorija"
       ],
-      "drinks": [
+      "products": [
         "Cene, šifre i slike artikala",
-        "Upozorenja kad zaliha padne",
-        "Dnevni mejl sa onim što ponestaje"
+        "Varijante: litraža, pakovanje...",
+        "Upozorenja kad zaliha padne"
       ],
       "proformas": [
         "Predračun u PDF-u za par klikova",
@@ -148,6 +150,11 @@
         "Kupci naručuju preko sajta",
         "Mejl vama i kupcu za svaku porudžbinu",
         "Statusi od prijema do isporuke"
+      ],
+      "drinks": [
+        "Litraža i pakovanje u nazivu",
+        "Praćenje povratnih boca",
+        "Karta pića na sajtu"
       ]
     }
   }

@@ -1,6 +1,6 @@
 {
   "hiddenOnWeb": "Sakriveno na sajtu",
-  "addDrink": "Dodaj piće",
+  "addProduct": "Dodaj piće",
   "empty": "Nema pronađenih pića.",
   "noWarehouses": "Prvo napravite magacin.",
   "allWarehouses": "Svi magacini",
@@ -37,7 +37,7 @@
     "empty": "Nema pronađenih kategorija.",
     "table": {
       "name": "Naziv",
-      "drinks": "Broj pića"
+      "products": "Broj pića"
     },
     "addTitle": "Dodaj kategoriju",
     "editTitle": "Izmeni kategoriju",
@@ -52,7 +52,6 @@
     "owedTitle": "Ko šta duguje",
     "typesTitle": "Pića sa povratnom ambalažom",
     "add": "Dodaj ambalažu",
-    "addTitle": "Dodaj ambalažu",
     "customer": "Kupac",
     "owed": "Za vratiti",
     "nothingOwed": "Niko ne duguje ambalažu.",
@@ -61,12 +60,37 @@
     "returned": "Vraćeno komada",
     "deleteTitle": "Uklanjanje ambalaže",
     "deleteConfirm": "Ukloniti ambalažu za „{{name}}“? Piće ostaje, a ono što kupci već duguju se i dalje vodi.",
-    "drink": "Piće",
-    "drinkPlh": "Izaberite piće",
+    "product": "Piće",
     "code": "Šifra",
     "tabs": "Ambalaža",
+    "noResults": "Nema dugovanja za izabrani filter.",
     "allCustomers": "Svi kupci",
-    "allDrinks": "Sva pića",
-    "noResults": "Nema dugovanja za izabrani filter."
+    "allProducts": "Sva pića",
+    "variantsTitle": "Ambalaže",
+    "variant": "Ambalaža",
+    "returnable": "Povratna",
+    "yes": "Da"
+  },
+  "types": "Tipovi artikala",
+  "variant": {
+    "name": "Naziv",
+    "nameRequired": "Upišite naziv.",
+    "isReturnable": "Povratna ambalaža",
+    "productsPlh": "Izaberite pića",
+    "package": {
+      "addTitle": "Dodaj ambalažu",
+      "editTitle": "Izmeni ambalažu",
+      "namePlh": "npr. GAJBA",
+      "products": "Pića u ovoj ambalaži"
+    },
+    "column": "Varijanta",
+    "count": "Broj pića",
+    "empty": "Još nema nijedne varijante.",
+    "variant": {
+      "addTitle": "Dodaj varijantu",
+      "editTitle": "Izmeni varijantu",
+      "namePlh": "npr. 0.33L",
+      "products": "Pića sa ovom varijantom"
+    }
   }
 }

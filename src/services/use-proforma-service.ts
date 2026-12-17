@@ -5,11 +5,11 @@ import { IProforma, PageParams, Paginated } from '@/src/interfaces'
 import { ProformaStatus } from '@/src/interfaces/proforma'
 
 type ProformaItemBody = {
-  drinkId: number
+  productId: number
   quantity: number
-  // the price for this proforma only, the price of the drink is used when it is missing
+  // the price for this proforma only, the price of the product is used when it is missing
   unitPrice?: number
-  // 0 - 100, lowers the price of this drink
+  // 0 - 100, lowers the price of this product
   discountPercent?: number
 }
 
@@ -61,12 +61,12 @@ export const useProformaService = () => {
       return data
     }
 
-    // puts the drinks of the proforma back on the stock
+    // puts the products of the proforma back on the stock
     const returnProforma = async (proformaId: number) => {
       await api.post(ProformaApis.returnProforma(proformaId))
     }
 
-    // the buyer paid, the drinks stay off the stock
+    // the buyer paid, the products stay off the stock
     const payProforma = async (proformaId: number) => {
       await api.post(ProformaApis.payProforma(proformaId))
     }

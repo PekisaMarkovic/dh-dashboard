@@ -3,7 +3,7 @@ import PackagingApis from '@/src/api/packaging'
 import { useApi } from '@/src/hooks/use-api'
 import { IPackaging, IPackagingBalance, IPackagingFilters, PageParams, Paginated } from '@/src/interfaces'
 
-export type BalanceParams = PageParams & { customerName?: string; drinkId?: string; customerId?: number }
+export type BalanceParams = PageParams & { customerName?: string; productId?: string; customerId?: number }
 
 export const usePackagingService = () => {
   const api = useApi()
@@ -28,25 +28,14 @@ export const usePackagingService = () => {
       return data
     }
 
-    // the drinks that can still be added
-    const getOptions = async () => {
-      const { data } = await api.get<IPackaging[]>(PackagingApis.getOptions())
-
-      return data
+    const deletePackaging = async (productId: number) => {
+      await api.delete(PackagingApis.deletePackaging(productId))
     }
 
-    const createPackaging = async (drinkId: number) => {
-      await api.post(PackagingApis.createPackaging(), { drinkId })
-    }
-
-    const deletePackaging = async (drinkId: number) => {
-      await api.delete(PackagingApis.deletePackaging(drinkId))
-    }
-
-    const createReturn = async (body: { customerId: number | null; proformaId: number | null; drinkId: number; quantity: number }) => {
+    const createReturn = async (body: { customerId: number | null; proformaId: number | null; productId: number; quantity: number }) => {
       await api.post(PackagingApis.createReturn(), body)
     }
 
-    return { getPackaging, getBalances, getBalanceFilters, getOptions, createPackaging, deletePackaging, createReturn }
+    return { getPackaging, getBalances, getBalanceFilters, deletePackaging, createReturn }
   }, [api])
 }

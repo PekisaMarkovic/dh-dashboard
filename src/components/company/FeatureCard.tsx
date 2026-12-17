@@ -13,7 +13,8 @@ import { IFeatureCatalogItem } from '@/src/interfaces'
 const FEATURE_ICONS: Record<FeatureEnum, NavigationIconType> = {
   [FeatureEnum.WAREHOUSES]: 'Warehouse',
   [FeatureEnum.CATEGORIES]: 'Category',
-  [FeatureEnum.DRINKS]: 'Drink',
+  [FeatureEnum.PRODUCTS]: 'Product',
+  [FeatureEnum.DRINKS]: 'Product',
   [FeatureEnum.PROFORMAS]: 'Proforma',
   [FeatureEnum.PACKAGING]: 'Packaging',
   [FeatureEnum.PURCHASE_IMPORT]: 'Import',

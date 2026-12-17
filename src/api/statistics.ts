@@ -2,9 +2,9 @@ const base = 'statistics'
 
 const getProformaStats = () => `${base}/proformas`
 const getSalesTrend = () => `${base}/sales-trend`
-const getTopDrinks = () => `${base}/top-drinks`
+const getTopProducts = () => `${base}/top-products`
 const getLowStock = () => `${base}/low-stock`
 
-const StatisticsApis = { getProformaStats, getSalesTrend, getTopDrinks, getLowStock }
+const StatisticsApis = { getProformaStats, getSalesTrend, getTopProducts, getLowStock }
 
 export default StatisticsApis

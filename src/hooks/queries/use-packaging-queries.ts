@@ -28,9 +28,3 @@ export const usePackagingFiltersQuery = () => {
 
   return useQuery({ queryKey: [...QUERY_KEYS.packagingBalances, 'filters'], queryFn: getBalanceFilters })
 }
-
-export const usePackagingOptionsQuery = () => {
-  const { getOptions } = usePackagingService()
-
-  return useQuery({ queryKey: QUERY_KEYS.packagingOptions, queryFn: getOptions })
-}

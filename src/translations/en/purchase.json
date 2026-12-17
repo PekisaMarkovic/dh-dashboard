@@ -9,9 +9,9 @@
   "modal": {
     "subtitle": "{{warehouse}} · {{user}} · {{date}}",
     "onDocument": "On the document",
-    "drink": "Drink in the warehouse",
+    "product": "Drink in the warehouse",
     "quantity": "Quantity",
-    "pickDrink": "Select a drink",
+    "pickProduct": "Select a drink",
     "skip": "Skip",
     "include": "Restore",
     "ready": "Ready to add: {{count}}",

@@ -11,7 +11,7 @@ export type Row = {
   id: number
   name: string
   quantity: string
-  drink: SelectOption | null
+  product: SelectOption | null
   skip: boolean
   // the line was already added to the stock, it can not be changed any more
   isAdded: boolean
@@ -24,15 +24,15 @@ const INPUT_CLASS = 'w-full py-3 px-3 rounded-xs-plus border-1 border-solid bord
 
 type Props = {
   row: Row
-  // the drinks of the warehouse to pick from
+  // the products of the warehouse to pick from
   options: SelectOption[]
   onChange: (id: number, change: Partial<Row>) => void
 }
 
-// one line of the document: the name on the document, the picked drink, the quantity and skip / include; an added line is only shown
+// one line of the document: the name on the document, the picked product, the quantity and skip / include; an added line is only shown
 const PurchaseImportLineRow = ({ row, options, onChange }: Props) => {
   const { t } = useTranslation(['purchase'])
-  const handleDrink = useCallback((drink: SelectOption | null) => onChange(row.id, { drink }), [onChange, row.id])
+  const handleProduct = useCallback((product: SelectOption | null) => onChange(row.id, { product }), [onChange, row.id])
   const handleQuantity = useCallback((event: ChangeEvent<HTMLInputElement>) => onChange(row.id, { quantity: event.target.value }), [onChange, row.id])
   const handleToggleSkip = useCallback(() => onChange(row.id, { skip: !row.skip }), [onChange, row.id, row.skip])
 
@@ -49,7 +49,7 @@ const PurchaseImportLineRow = ({ row, options, onChange }: Props) => {
       {row.isAdded ? (
         <>
           <div className="col-span-2 md:col-span-1 min-w-0 break-words">
-            <Paragraph text={row.drink?.name ?? ''} size="sm" color="green" />
+            <Paragraph text={row.product?.name ?? ''} size="sm" color="green" />
           </div>
           <div className="col-span-2 md:col-span-1">
             <Paragraph text={row.quantity} size="sm" color="green" />
@@ -62,12 +62,12 @@ const PurchaseImportLineRow = ({ row, options, onChange }: Props) => {
             <SingleSelectFormless
               isLabelHidden
               disabled={row.skip}
-              name={`drink-${row.id}`}
-              label={t('purchase:modal.drink')}
-              placeholder={t('purchase:modal.pickDrink')}
+              name={`product-${row.id}`}
+              label={t('purchase:modal.product')}
+              placeholder={t('purchase:modal.pickProduct')}
               options={options}
-              selected={row.drink}
-              setSelected={handleDrink}
+              selected={row.product}
+              setSelected={handleProduct}
             />
           </div>
 

@@ -20,9 +20,9 @@ import customToast from '@/src/components/core/toast/CustomToast'
 
 const NO_CATEGORIES: ICategory[] = []
 
-// The categories of drinks of the company. A drink is put in categories in its own form
+// The categories of products of the company. A product is put in categories in its own form
 const Categories = () => {
-  const { t } = useTranslation(['drink', 'g'])
+  const { t } = useTranslation(['product', 'g'])
   const showError = useErrorToast()
   const { deleteCategory } = useCategoryService()
   const { afterCategoryChange } = useRefreshData()
@@ -43,8 +43,8 @@ const Categories = () => {
       openModal({
         modal: ModalEnums.CONFIRM,
         data: {
-          title: t('drink:categories.deleteTitle'),
-          message: t('drink:categories.deleteConfirm', { name: category.name, count: category.drinksCount ?? 0 }),
+          title: t('product:categories.deleteTitle'),
+          message: t('product:categories.deleteConfirm', { name: category.name, count: category.productsCount ?? 0 }),
           confirmText: t('g:button.delete'),
           onConfirm: async () => {
             try {
@@ -70,13 +70,13 @@ const Categories = () => {
       <div className="flex flex-wrap items-center gap-4 mb-4">
         <FormProvider {...filterForm}>
           <div className="w-full sm:w-72">
-            <InputText name="search" label={t('g:search')} placeholder={t('drink:categories.search')} />
+            <InputText name="search" label={t('g:search')} placeholder={t('product:categories.search')} />
           </div>
         </FormProvider>
 
         {isAdmin && (
           <div className="ml-auto">
-            <MainButton text={t('drink:categories.add')} variant="contained" size="medium" onClick={handleAdd} />
+            <MainButton text={t('product:categories.add')} variant="contained" size="medium" onClick={handleAdd} />
           </div>
         )}
       </div>
@@ -89,9 +89,9 @@ const Categories = () => {
             <div className="hidden md:block border-b-1 border-b-light-grey-alt border-solid pl-4 pr-10 pb-3 pt-2">
               <div className="grid grid-cols-3">
                 <div className="col-span-2">
-                  <Heading text={t('drink:categories.table.name')} variant="2" size="sm" color="grey" weight="medium" />
+                  <Heading text={t('product:categories.table.name')} variant="2" size="sm" color="grey" weight="medium" />
                 </div>
-                <Heading text={t('drink:categories.table.drinks')} variant="2" size="sm" color="grey" weight="medium" />
+                <Heading text={t('product:categories.table.products')} variant="2" size="sm" color="grey" weight="medium" />
               </div>
             </div>
 
@@ -100,7 +100,7 @@ const Categories = () => {
             ))}
           </div>
         ) : (
-          <Paragraph text={t('drink:categories.empty')} size="sm" />
+          <Paragraph text={t('product:categories.empty')} size="sm" />
         )}
       </div>
     </div>

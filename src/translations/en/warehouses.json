@@ -1,8 +1,8 @@
 {
   "empty": "No warehouses yet.",
   "addWarehouse": "Add warehouse",
-  "addDrink": "Add drink",
-  "noDrinks": "No drinks in this warehouse.",
+  "addProduct": "Add drink",
+  "noProducts": "No drinks in this warehouse.",
   "table": {
     "code": "Code",
     "name": "Name",
@@ -19,7 +19,7 @@
     "namePlh": "Enter a warehouse name.."
   },
   "hiddenOnWeb": "Hidden on web",
-  "drinkModal": {
+  "productModal": {
     "isHiddenOnWeb": "Is hidden on web",
     "addTitle": "Add drink",
     "editTitle": "Edit drink",
@@ -47,12 +47,15 @@
     "categories": "Categories",
     "noCategories": "No categories yet. Add them on the “Categories” page.",
     "description": "Description (for the site)",
-    "descriptionPlh": "A short description of the drink that customers see on the site, up to 150 characters."
+    "descriptionPlh": "A short description of the drink that customers see on the site, up to 150 characters.",
+    "addVariant": "Add",
+    "fullName": "The name will be: {{name}}",
+    "returnable": "{{value}} is returnable: it will be tracked under Packaging."
   },
   "deleteWarehouseTitle": "Delete warehouse",
   "deleteWarehouseConfirm": "Are you sure you want to delete the warehouse \"{{name}}\"? This can not be undone.",
-  "deleteDrinkTitle": "Delete drink",
-  "deleteDrinkConfirm": "Are you sure you want to delete \"{{name}}\"?",
+  "deleteProductTitle": "Delete drink",
+  "deleteProductConfirm": "Are you sure you want to delete \"{{name}}\"?",
   "notEmptyTitle": "Warehouse is not empty",
   "notEmptyMessage_one": "This warehouse still has {{count}} drink. Delete it first, then you can delete the warehouse.",
   "notEmptyMessage_other": "This warehouse still has {{count}} drinks. Delete all of them first, then you can delete the warehouse."

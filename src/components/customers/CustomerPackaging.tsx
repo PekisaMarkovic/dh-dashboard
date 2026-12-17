@@ -14,7 +14,7 @@ import { openModal } from '@/src/state/shared/modal'
 
 // the packaging one customer has to bring back
 const CustomerPackaging = ({ customerId }: { customerId: number }) => {
-  const { t } = useTranslation(['customer', 'drink', 'g'])
+  const { t } = useTranslation(['customer', 'product', 'g'])
   const dispatch = useAppDispatch()
   const { isAdmin } = useRoles()
   const [page, setPage] = usePageState([customerId])
@@ -24,7 +24,7 @@ const CustomerPackaging = ({ customerId }: { customerId: number }) => {
 
   if (isPending) return <TableSkeleton columns={[1, 1, 1]} rows={5} />
 
-  const labels = [t('drink:packaging.drink'), t('drink:packaging.owed')]
+  const labels = [t('product:packaging.product'), t('product:packaging.owed')]
   const totalPages = data?.meta.totalPages ?? 1
 
   return (
@@ -41,9 +41,9 @@ const CustomerPackaging = ({ customerId }: { customerId: number }) => {
 
           {data.items.map((balance) => (
             <PackagingRow
-              key={balance.drinkId}
+              key={balance.productId}
               cells={[
-                { label: labels[0], text: balance.drinkName },
+                { label: labels[0], text: balance.productName },
                 { label: labels[1], text: String(balance.quantity) },
               ]}
               dropdownOptions={

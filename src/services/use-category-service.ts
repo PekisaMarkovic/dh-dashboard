@@ -7,7 +7,7 @@ export const useCategoryService = () => {
   const api = useApi()
 
   return useMemo(() => {
-    // all the categories of the company, sorted by name, with the number of their drinks
+    // all the categories of the company, sorted by name, with the number of their products
     const getCategories = async () => {
       const { data } = await api.get<ICategory[]>(CategoryApis.getCategories())
 
@@ -26,7 +26,7 @@ export const useCategoryService = () => {
       return data
     }
 
-    // the drinks stay, they are only no longer in the category
+    // the products stay, they are only no longer in the category
     const deleteCategory = async (categoryId: number) => {
       await api.delete(CategoryApis.deleteCategory(categoryId))
     }

@@ -67,6 +67,6 @@
     "stock_critical": "{{name}} mora da se nabavi: ostalo {{quantity}}",
     "purchase_parsed": "AI je pročitao „{{title}}”: {{lines}} stavki, proverite ih i dodajte na stanje",
     "purchase_failed": "AI nije uspeo da pročita „{{title}}”, pokušajte ponovo ili sa jasnijom slikom",
-    "purchase_applied": "Dodato na stanje iz „{{title}}”: {{units}} kom. od {{drinks}} pića ({{items}})"
+    "purchase_applied": "Dodato na stanje iz „{{title}}”: {{units}} kom. od {{products}} pića ({{items}})"
   }
 }

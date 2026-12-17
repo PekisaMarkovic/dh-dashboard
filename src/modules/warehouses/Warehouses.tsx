@@ -16,8 +16,8 @@ const Warehouses = () => {
   const { t } = useTranslation(['warehouse', 'g'])
   const dispatch = useAppDispatch()
   const { isAdmin } = useRoles()
-  // the warehouses come with the number of their drinks and the value of the stock;
-  // the drinks themselves are loaded a page at a time inside each card
+  // the warehouses come with the number of their products and the value of the stock;
+  // the products themselves are loaded a page at a time inside each card
   const warehousesQuery = useWarehousesQuery()
   const warehouses = warehousesQuery.data ?? NO_WAREHOUSES
   const isLoad = !warehousesQuery.isPending

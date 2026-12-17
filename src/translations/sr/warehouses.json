@@ -1,8 +1,8 @@
 {
   "empty": "Još nema magacina.",
   "addWarehouse": "Dodaj magacin",
-  "addDrink": "Dodaj piće",
-  "noDrinks": "U ovom magacinu nema pića.",
+  "addProduct": "Dodaj piće",
+  "noProducts": "U ovom magacinu nema pića.",
   "table": {
     "code": "Šifra",
     "name": "Naziv",
@@ -19,7 +19,7 @@
     "namePlh": "Unesite naziv magacina.."
   },
   "hiddenOnWeb": "Sakriveno na sajtu",
-  "drinkModal": {
+  "productModal": {
     "isHiddenOnWeb": "Sakriveno na sajtu",
     "addTitle": "Dodaj piće",
     "editTitle": "Izmeni piće",
@@ -47,12 +47,15 @@
     "categories": "Kategorije",
     "noCategories": "Još nema kategorija. Dodajte ih na stranici „Kategorije“.",
     "description": "Opis (za sajt)",
-    "descriptionPlh": "Kratak opis pića koji kupci vide na sajtu, do 150 karaktera."
+    "descriptionPlh": "Kratak opis pića koji kupci vide na sajtu, do 150 karaktera.",
+    "addVariant": "Dodaj",
+    "fullName": "Naziv će biti: {{name}}",
+    "returnable": "{{value}} je povratna ambalaža: flaše će se pratiti pod Ambalaža."
   },
   "deleteWarehouseTitle": "Brisanje magacina",
   "deleteWarehouseConfirm": "Da li ste sigurni da želite da obrišete magacin \"{{name}}\"? Ova radnja se ne može poništiti.",
-  "deleteDrinkTitle": "Brisanje pića",
-  "deleteDrinkConfirm": "Da li ste sigurni da želite da obrišete \"{{name}}\"?",
+  "deleteProductTitle": "Brisanje pića",
+  "deleteProductConfirm": "Da li ste sigurni da želite da obrišete \"{{name}}\"?",
   "notEmptyTitle": "Magacin nije prazan",
   "notEmptyMessage_one": "U ovom magacinu je još {{count}} piće. Prvo ga obrišite, pa onda možete obrisati magacin.",
   "notEmptyMessage_other": "U ovom magacinu ima još {{count}} pića. Prvo obrišite sva pića, pa onda možete obrisati magacin.",

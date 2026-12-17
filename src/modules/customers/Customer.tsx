@@ -4,30 +4,30 @@ import { useTranslation } from 'react-i18next'
 import SingleSelect from '@/src/components/core/select/SingleSelect'
 import TabBar from '@/src/components/core/navigation/TabBar'
 import Paragraph from '@/src/components/core/typography/Paragraph'
-import CustomerDrinks from '@/src/components/customers/CustomerDrinks'
+import CustomerProducts from '@/src/components/customers/CustomerProducts'
 import CustomerPackaging from '@/src/components/customers/CustomerPackaging'
 import { FeatureEnum } from '@/src/enum'
 import { useFeatures } from '@/src/hooks/use-features'
-import { useCustomerDrinksQuery } from '@/src/hooks/queries/use-customer-queries'
+import { useCustomerProductsQuery } from '@/src/hooks/queries/use-customer-queries'
 import { ProformaStatus } from '@/src/interfaces/proforma'
 import SavedProformas from '@/src/modules/proformas/SavedProformas'
 import { formatCents } from '@/src/utils/money'
 
 const STATUSES: ProformaStatus[] = ['active', 'paid', 'returned']
 
-// The proformas of one customer and the drinks on them, the issued (unpaid) ones first: that is what is owed
+// The proformas of one customer and the products on them, the issued (unpaid) ones first: that is what is owed
 const Customer = ({ customerId }: { customerId: number }) => {
   const { t } = useTranslation(['customer', 'proforma'])
   const { hasFeature } = useFeatures()
-  const [tab, setTab] = useState<'proformas' | 'drinks' | 'packaging'>('proformas')
+  const [tab, setTab] = useState<'proformas' | 'products' | 'packaging'>('proformas')
   const toOption = (s: ProformaStatus) => ({ id: s, name: t(`proforma:status.${s}`), value: s })
   const filterForm = useForm({ defaultValues: { status: toOption('active') } })
   const selected = useWatch({ control: filterForm.control, name: 'status' })
   // picking the selected option again clears the select, that is the issued ones again
   const status: ProformaStatus = selected?.value || 'active'
-  const drinks = useCustomerDrinksQuery(customerId, status)
+  const products = useCustomerProductsQuery(customerId, status)
   // the lines of the proformas add up to their totals, in cents so that the sum is exact
-  const totalCents = drinks.data?.reduce((sum, drink) => sum + Math.round(drink.amount * 100), 0)
+  const totalCents = products.data?.reduce((sum, product) => sum + Math.round(product.amount * 100), 0)
 
   return (
     <div className="pb-8 flex flex-col gap-y-4">
@@ -37,7 +37,7 @@ const Customer = ({ customerId }: { customerId: number }) => {
         onChange={setTab}
         tabs={[
           { id: 'proformas', label: t('customer:detail.proformas') },
-          { id: 'drinks', label: t('customer:detail.drinks') },
+          { id: 'products', label: t('customer:detail.products') },
           ...(hasFeature(FeatureEnum.PACKAGING) ? [{ id: 'packaging' as const, label: t('customer:detail.packaging') }] : []),
         ]}
       />
@@ -58,7 +58,7 @@ const Customer = ({ customerId }: { customerId: number }) => {
 
       <div className="bg-white rounded-sm border-1 border-light-grey-alt border-solid p-3 md:p-6">
         {tab === 'proformas' && <SavedProformas customerId={customerId} status={status} />}
-        {tab === 'drinks' && <CustomerDrinks drinks={drinks.data} isPending={drinks.isPending} />}
+        {tab === 'products' && <CustomerProducts products={products.data} isPending={products.isPending} />}
         {tab === 'packaging' && <CustomerPackaging customerId={customerId} />}
       </div>
 

@@ -134,7 +134,11 @@ const SavedProformas = ({ customerId, status }: Props) => {
           { content: { type: 'button', text: t('proforma:download'), onClick: handleDownload(proforma) } } satisfies CustomDropdown,
         ]
       : []),
-    // only admins, and only while the products are still taken off the stock
+    // only admins; a returned proforma can be changed and issued again
+    ...(isAdmin && proforma.status === 'returned'
+      ? [{ content: { type: 'button', text: t('proforma:edit.option'), onClick: handleEdit(proforma) } } satisfies CustomDropdown]
+      : []),
+    // pay and return only while the products are still taken off the stock
     ...(isAdmin && proforma.status === 'active'
       ? [
           { content: { type: 'button', text: t('proforma:edit.option'), onClick: handleEdit(proforma) } } satisfies CustomDropdown,

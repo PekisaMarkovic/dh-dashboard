@@ -71,8 +71,8 @@ const Customers = () => {
   }
 
   const options = (customer: ICustomer): CustomDropdown[] => [
-    { content: { type: 'button', text: t('g:button.edit'), onClick: handleEdit(customer) } },
-    { content: { type: 'button', text: t('g:button.delete'), onClick: handleDelete(customer) }, textColor: 'red' },
+    { content: { type: 'button', icon: 'edit', text: t('g:button.edit'), onClick: handleEdit(customer) } },
+    { content: { type: 'button', icon: 'trash', text: t('g:button.delete'), onClick: handleDelete(customer) }, textColor: 'red' },
   ]
 
   return (

@@ -80,7 +80,7 @@ const Company = () => {
   const invitationOptions = (invitation: IInvitation): CustomDropdown[] =>
     invitation.status === 'accepted'
       ? []
-      : [{ content: { type: 'button', text: t('company:invitations.resend'), onClick: handleResend(invitation) } }]
+      : [{ content: { type: 'button', icon: 'mail', text: t('company:invitations.resend'), onClick: handleResend(invitation) } }]
 
   return (
     <div className="pb-8 flex flex-col">

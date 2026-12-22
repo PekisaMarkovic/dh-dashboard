@@ -8,12 +8,14 @@ type Props = {
   grossCents: number
   /** the VAT inside it, in cents */
   vatCents: number
+  /** what was paid so far, in cents; left out = not shown */
+  paidCents?: number
 }
 
 /**
  * The three amounts of a proforma in one row: without VAT, the VAT and what is to be paid (the prices include VAT).
  */
-const ProformaTotals = ({ grossCents, vatCents }: Props) => {
+const ProformaTotals = ({ grossCents, vatCents, paidCents }: Props) => {
   const { t } = useTranslation('proforma')
 
   return (
@@ -30,6 +32,12 @@ const ProformaTotals = ({ grossCents, vatCents }: Props) => {
         <Heading text={t('totals.gross')} variant="3" size="base" color="grey" />
         <Heading text={formatCents(grossCents)} variant="3" size="xl" color="black" />
       </div>
+      {paidCents !== undefined && (
+        <div className="flex items-baseline gap-x-2">
+          <Heading text={t('totals.paid')} variant="3" size="base" color="grey" />
+          <Heading text={formatCents(paidCents)} variant="3" size="xl" color="green" />
+        </div>
+      )}
     </div>
   )
 }

@@ -17,6 +17,7 @@ export const QUERY_KEYS = {
   customers: ['customers'] as const,
   proformas: ['proformas'] as const,
   proforma: ['proforma'] as const,
+  proformaPayments: ['proforma-payments'] as const,
   orders: ['orders'] as const,
   order: ['order'] as const,
   purchaseImports: ['purchase-imports'] as const,

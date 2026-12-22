@@ -24,7 +24,15 @@ export const useRefreshData = () => {
       afterProductChange: () => reload(QUERY_KEYS.products, QUERY_KEYS.categories, QUERY_KEYS.packaging),
       afterCategoryChange: () => reload(QUERY_KEYS.categories, QUERY_KEYS.products),
       afterWarehouseChange: () => reload(QUERY_KEYS.warehouses, QUERY_KEYS.products),
-      afterProformaChange: () => reload(QUERY_KEYS.proformas, QUERY_KEYS.proforma, QUERY_KEYS.products, QUERY_KEYS.packaging, QUERY_KEYS.customers),
+      afterProformaChange: () =>
+        reload(
+          QUERY_KEYS.proformas,
+          QUERY_KEYS.proforma,
+          QUERY_KEYS.proformaPayments,
+          QUERY_KEYS.products,
+          QUERY_KEYS.packaging,
+          QUERY_KEYS.customers,
+        ),
       // a product got or lost its packaging, or packaging was brought back
       afterPackagingChange: () => reload(QUERY_KEYS.packaging),
       // a document was read (a new line of the history) or added to the stock (the products changed too)

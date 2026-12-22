@@ -10,10 +10,10 @@ import { formatMoney } from '@/src/utils/money'
 import Badge, { BadgeTone } from '@/src/components/core/indicators/Badge'
 import { ProformaStatus } from '@/src/interfaces/proforma'
 
-const STATUS_TONES: Record<ProformaStatus, BadgeTone> = { active: 'green', returned: 'orange', paid: 'blue' }
+const STATUS_TONES: Record<ProformaStatus, BadgeTone> = { active: 'orange', returned: 'red', paid: 'green' }
 
 // the buyer takes all the free width, the other columns are narrow and on the right (the header uses the same)
-export const PROFORMA_COLUMNS = 'md:grid-cols-[minmax(0,1fr)_8rem_10rem_11rem_6rem]'
+export const PROFORMA_COLUMNS = 'md:grid-cols-[minmax(0,1fr)_8rem_10rem_13rem_6rem]'
 
 type Props = {
   proforma: IProforma
@@ -36,8 +36,13 @@ const ProformaRow = ({ proforma, dropdownOptions, onOpen }: Props) => {
       <TableCell label={t('proforma:saved.createdBy')}>
         <Paragraph text={proforma.createdByName || ''} size="sm" color="black" />
       </TableCell>
-      <TableCell label={t('proforma:saved.total')}>
-        <Paragraph text={formatMoney(proforma.totalWithVat)} size="sm" color="black" />
+      <TableCell label={t('proforma:saved.paid')}>
+        {/* a proforma marked as paid in one go has no parts */}
+        <Paragraph
+          text={`${formatMoney(proforma.status === 'paid' ? proforma.totalWithVat : proforma.paidAmount)} / ${formatMoney(proforma.totalWithVat)}`}
+          size="sm"
+          color="black"
+        />
       </TableCell>
       <TableCell label={t('proforma:saved.status')} className="md:flex md:justify-end md:items-start">
         <Badge text={t(`proforma:status.${proforma.status}`)} tone={STATUS_TONES[proforma.status]} />

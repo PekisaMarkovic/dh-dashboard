@@ -61,8 +61,8 @@ const Categories = () => {
   }
 
   const options = (category: ICategory): CustomDropdown[] => [
-    { content: { type: 'button', text: t('g:button.edit'), onClick: handleEdit(category) } },
-    { content: { type: 'button', text: t('g:button.delete'), onClick: handleDelete(category) }, textColor: 'red' },
+    { content: { type: 'button', icon: 'edit', text: t('g:button.edit'), onClick: handleEdit(category) } },
+    { content: { type: 'button', icon: 'trash', text: t('g:button.delete'), onClick: handleDelete(category) }, textColor: 'red' },
   ]
 
   return (

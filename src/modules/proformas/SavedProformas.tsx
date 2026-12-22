@@ -41,7 +41,8 @@ const SavedProformas = ({ customerId, status }: Props) => {
   const { returnProforma, payProforma } = useProformaService()
   const downloadProforma = useProformaDownload()
   const printProforma = useProformaPrint()
-  const hasPdf = useFeatures().hasFeature(FeatureEnum.PROFORMA_PDF)
+  const { hasFeature } = useFeatures()
+  const hasPdf = hasFeature(FeatureEnum.PROFORMA_PDF)
   const dispatch = useAppDispatch()
   const navigate = useNavigate()
   const { isAdmin } = useRoles()
@@ -121,6 +122,9 @@ const SavedProformas = ({ customerId, status }: Props) => {
       }),
     )
 
+  const handlePartialPay = (proforma: IProforma) => () =>
+    dispatch(openModal({ modal: ModalEnums.PROFORMA_PAYMENT, data: { proformaId: proforma.proformaId } }))
+
   const handleCreate = () => navigate(ROUTE_NAMES.createProforma)
 
   const handleOpen = useCallback((proformaId: number) => dispatch(openModal({ modal: ModalEnums.PROFORMA_DETAIL, data: { proformaId } })), [dispatch])
@@ -130,22 +134,29 @@ const SavedProformas = ({ customerId, status }: Props) => {
   const options = (proforma: IProforma): CustomDropdown[] => [
     ...(hasPdf
       ? [
-          { content: { type: 'button', text: t('proforma:print'), onClick: handlePrint(proforma) } } satisfies CustomDropdown,
-          { content: { type: 'button', text: t('proforma:download'), onClick: handleDownload(proforma) } } satisfies CustomDropdown,
+          { content: { type: 'button', icon: 'print', text: t('proforma:print'), onClick: handlePrint(proforma) } } satisfies CustomDropdown,
+          { content: { type: 'button', icon: 'download', text: t('proforma:download'), onClick: handleDownload(proforma) } } satisfies CustomDropdown,
         ]
       : []),
     // only admins; a returned proforma can be changed and issued again
     ...(isAdmin && proforma.status === 'returned'
-      ? [{ content: { type: 'button', text: t('proforma:edit.option'), onClick: handleEdit(proforma) } } satisfies CustomDropdown]
+      ? [{ content: { type: 'button', icon: 'edit', text: t('proforma:edit.option'), onClick: handleEdit(proforma) } } satisfies CustomDropdown]
       : []),
     // pay and return only while the products are still taken off the stock
     ...(isAdmin && proforma.status === 'active'
       ? [
-          { content: { type: 'button', text: t('proforma:edit.option'), onClick: handleEdit(proforma) } } satisfies CustomDropdown,
-          { content: { type: 'button', text: t('proforma:pay.option'), onClick: handlePay(proforma) }, textColor: 'blue' } satisfies CustomDropdown,
+          { content: { type: 'button', icon: 'edit', text: t('proforma:edit.option'), onClick: handleEdit(proforma) } } satisfies CustomDropdown,
           {
-            content: { type: 'button', text: t('proforma:return.option'), onClick: handleReturn(proforma) },
-            textColor: 'dark-orange',
+            content: { type: 'button', icon: 'banknote', text: t('proforma:payments.option'), onClick: handlePartialPay(proforma) },
+            textColor: 'blue',
+          } satisfies CustomDropdown,
+          {
+            content: { type: 'button', icon: 'check', text: t('proforma:pay.option'), onClick: handlePay(proforma) },
+            textColor: 'green',
+          } satisfies CustomDropdown,
+          {
+            content: { type: 'button', icon: 'undo', text: t('proforma:return.option'), onClick: handleReturn(proforma) },
+            textColor: 'red',
           } satisfies CustomDropdown,
         ]
       : []),
@@ -162,7 +173,7 @@ const SavedProformas = ({ customerId, status }: Props) => {
               <Heading text={t('proforma:saved.customer')} variant="2" size="sm" color="grey" weight="medium" />
               <Heading text={t('proforma:saved.date')} variant="2" size="sm" color="grey" weight="medium" />
               <Heading text={t('proforma:saved.createdBy')} variant="2" size="sm" color="grey" weight="medium" />
-              <Heading text={t('proforma:saved.total')} variant="2" size="sm" color="grey" weight="medium" />
+              <Heading text={t('proforma:saved.paid')} variant="2" size="sm" color="grey" weight="medium" />
               <Heading text={t('proforma:saved.status')} variant="2" size="sm" color="grey" weight="medium" className="justify-end" />
             </div>
           </div>

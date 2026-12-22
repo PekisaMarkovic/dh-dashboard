@@ -1,7 +1,7 @@
 import { useMemo } from 'react'
 import ProformaApis from '@/src/api/proformas'
 import { useApi } from '@/src/hooks/use-api'
-import { IProforma, PageParams, Paginated } from '@/src/interfaces'
+import { IProforma, IProformaPayments, PageParams, Paginated } from '@/src/interfaces'
 import { ProformaStatus } from '@/src/interfaces/proforma'
 
 type ProformaItemBody = {
@@ -71,12 +71,41 @@ export const useProformaService = () => {
       await api.post(ProformaApis.payProforma(proformaId))
     }
 
+    const getProformaPayments = async (proformaId: number) => {
+      const { data } = await api.get<IProformaPayments>(ProformaApis.proformaPayments(proformaId))
+
+      return data
+    }
+
+    // paidOn is YYYY-MM-DD; the last part marks the proforma as paid
+    const createProformaPayment = async (proformaId: number, body: { amount: number; paidOn: string }) => {
+      const { data } = await api.post<IProformaPayments>(ProformaApis.proformaPayments(proformaId), body)
+
+      return data
+    }
+
+    // a mistake is deleted and added again; a paid proforma that is no longer paid in full is active again
+    const deleteProformaPayment = async (proformaId: number, paymentId: number) => {
+      await api.delete(ProformaApis.proformaPayment(proformaId, paymentId))
+    }
+
     const getProformaPdf = async (proformaId: number) => {
       const { data } = await api.get<Blob>(ProformaApis.getProformaPdf(proformaId), { responseType: 'blob' })
 
       return data
     }
 
-    return { getProformas, getProforma, createProforma, updateProforma, returnProforma, payProforma, getProformaPdf }
+    return {
+      getProformas,
+      getProforma,
+      createProforma,
+      updateProforma,
+      returnProforma,
+      payProforma,
+      getProformaPayments,
+      createProformaPayment,
+      deleteProformaPayment,
+      getProformaPdf,
+    }
   }, [api])
 }

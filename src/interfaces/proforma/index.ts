@@ -64,6 +64,22 @@ export interface IProforma {
   status: ProformaStatus
   returnedAt?: string | null
   paidAt?: string | null
+  // what the buyer brought so far (partial payments, with VAT)
+  paidAmount?: number
   createdByName?: string
   items?: IProformaItem[]
+}
+
+// the partial payments of a proforma, the amounts include VAT
+export interface IProformaPayment {
+  proformaPaymentId: number
+  amount: number
+  // YYYY-MM-DD
+  paidOn: string
+}
+
+export interface IProformaPayments {
+  total: number
+  paidAmount: number
+  payments: IProformaPayment[]
 }

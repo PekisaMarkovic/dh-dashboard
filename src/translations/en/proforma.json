@@ -34,9 +34,15 @@
     "total": "To pay (incl. VAT)",
     "search": "Customer, number or warehouse..",
     "empty": "No proformas yet.",
-    "status": "Status"
+    "status": "Status",
+    "paid": "Paid / to pay"
   },
   "detail": {
+    "tabs": {
+      "label": "Parts of the proforma",
+      "items": "Items",
+      "payments": "Payments"
+    },
     "title": "Proforma {{number}}",
     "warehouse": "Warehouse",
     "date": "Date",
@@ -68,6 +74,19 @@
     "message": "Mark proforma {{number}} as paid? The drinks stay off the stock, and the proforma can no longer be changed or returned to stock.",
     "confirm": "Mark as paid"
   },
+  "payments": {
+    "option": "Partial payment",
+    "title": "Payment of proforma {{number}}",
+    "date": "Date of payment",
+    "amount": "Amount brought",
+    "remaining": "Left to pay: {{amount}}",
+    "add": "Add payment",
+    "added": "The payment was noted.",
+    "deleted": "The payment was deleted.",
+    "paidInFull": "The proforma is paid in full.",
+    "list": "Payments ({{paid}} / {{total}})",
+    "empty": "No payments yet."
+  },
   "returnedToast": "Proforma {{number}} was returned to stock.",
   "return": {
     "option": "Return to stock",
@@ -78,6 +97,7 @@
   "print": "Print",
   "popupBlocked": "The proforma was created, but the browser blocked the new tab. Allow pop-ups for this site, or print it from the list.",
   "totals": {
+    "paid": "Paid",
     "net": "Total excl. VAT",
     "vat": "VAT {{rate}}%",
     "gross": "To pay"

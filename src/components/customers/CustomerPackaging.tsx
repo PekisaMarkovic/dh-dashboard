@@ -47,7 +47,9 @@ const CustomerPackaging = ({ customerId }: { customerId: number }) => {
                 { label: labels[1], text: String(balance.quantity) },
               ]}
               dropdownOptions={
-                isAdmin && balance.quantity > 0 ? [{ content: { type: 'button', text: t('g:button.edit'), onClick: handleReturn(balance) } }] : []
+                isAdmin && balance.quantity > 0
+                  ? [{ content: { type: 'button', icon: 'edit', text: t('g:button.edit'), onClick: handleReturn(balance) } }]
+                  : []
               }
             />
           ))}

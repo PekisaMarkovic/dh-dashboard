@@ -68,6 +68,8 @@
     "dateOfBirthCannotBeInFuture": "date that isn't in future",
     "dateOfDeathCannotBeInFuture": "date that isn't in future",
     "quantity": "quantity, must be a whole number",
+    "amount": "an amount (more than 0 and at most what is left to pay)",
+    "paidOn": "the date of the payment",
     "warehouseId": "warehouse",
     "language": "language",
     "warningQuantity": "a warning quantity (whole number, not less than 0)",

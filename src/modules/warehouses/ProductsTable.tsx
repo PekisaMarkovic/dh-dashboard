@@ -59,8 +59,8 @@ const ProductsTable = ({ warehouseId }: Props) => {
   }
 
   const options = (product: IProduct): CustomDropdown[] => [
-    { content: { type: 'button', text: t('g:button.edit'), onClick: handleEdit(product) } },
-    { content: { type: 'button', text: t('g:button.delete'), onClick: handleDelete(product) }, textColor: 'red' },
+    { content: { type: 'button', icon: 'edit', text: t('g:button.edit'), onClick: handleEdit(product) } },
+    { content: { type: 'button', icon: 'trash', text: t('g:button.delete'), onClick: handleDelete(product) }, textColor: 'red' },
   ]
 
   return (

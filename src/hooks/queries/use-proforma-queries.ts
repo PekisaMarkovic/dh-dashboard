@@ -24,3 +24,13 @@ export const useProformaQuery = (proformaId?: number) => {
     staleTime: STALE_TIMES.proformaDetail,
   })
 }
+
+export const useProformaPaymentsQuery = (proformaId?: number) => {
+  const { getProformaPayments } = useProformaService()
+
+  return useQuery({
+    queryKey: [...QUERY_KEYS.proformaPayments, proformaId],
+    queryFn: () => getProformaPayments(proformaId as number),
+    enabled: !!proformaId,
+  })
+}

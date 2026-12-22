@@ -12,6 +12,8 @@
     "name": "naziv",
     "price": "cenu (broj sa najviše 3 decimale, npr. 2,304.500)",
     "quantity": "količinu (ceo broj)",
+    "amount": "iznos (veći od 0 i najviše koliko je ostalo za plaćanje)",
+    "paidOn": "datum uplate",
     "phoneNumber": "broj telefona",
     "dateOfBirth": "datum rođenja",
     "warehouseId": "magacin",

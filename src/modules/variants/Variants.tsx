@@ -24,7 +24,7 @@ const Variants = () => {
   const handleOpen = (variant?: IVariant) => () => dispatch(openModal({ modal: ModalEnums.VARIANT, data: { variant, typeCode: 'variant' } }))
 
   const options = (variant: IVariant): CustomDropdown[] =>
-    isAdmin ? [{ content: { type: 'button', text: t('g:button.edit'), onClick: handleOpen(variant) } }] : []
+    isAdmin ? [{ content: { type: 'button', icon: 'edit', text: t('g:button.edit'), onClick: handleOpen(variant) } }] : []
 
   const labels = [t('product:variant.column'), t('product:variant.count')]
 

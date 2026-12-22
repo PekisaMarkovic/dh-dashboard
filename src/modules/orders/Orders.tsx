@@ -57,16 +57,21 @@ const Orders = () => {
 
   // open; the shortcuts to the statuses the order is not in yet; cancel while it is not cancelled or delivered
   const options = (order: IOrder): CustomDropdown[] => [
-    { content: { type: 'button', text: t('order:open'), onClick: handleOpen(order) } },
+    { content: { type: 'button', icon: 'eye', text: t('order:open'), onClick: handleOpen(order) } },
     ...SHORTCUT_STATUSES.filter((next) => next !== order.status).map(
       (next) =>
         ({
-          content: { type: 'button', text: t(`order:status.${next}`), onClick: handleStatus(order, next) },
+          content: { type: 'button', icon: 'arrowRight', text: t(`order:status.${next}`), onClick: handleStatus(order, next) },
           textColor: SHORTCUT_COLOR[next],
         }) satisfies CustomDropdown,
     ),
     ...(order.status === 'new' || order.status === 'in_progress'
-      ? [{ content: { type: 'button', text: t('order:action.cancelled'), onClick: handleCancel(order) }, textColor: 'red' } satisfies CustomDropdown]
+      ? [
+          {
+            content: { type: 'button', icon: 'close', text: t('order:action.cancelled'), onClick: handleCancel(order) },
+            textColor: 'red',
+          } satisfies CustomDropdown,
+        ]
       : []),
   ]
 

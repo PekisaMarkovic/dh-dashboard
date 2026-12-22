@@ -84,10 +84,10 @@ const Packaging = () => {
   }
 
   const returnOptions = (balance: IPackagingBalance): CustomDropdown[] =>
-    isAdmin && balance.quantity > 0 ? [{ content: { type: 'button', text: t('g:button.edit'), onClick: handleReturn(balance) } }] : []
+    isAdmin && balance.quantity > 0 ? [{ content: { type: 'button', icon: 'edit', text: t('g:button.edit'), onClick: handleReturn(balance) } }] : []
 
   const typeOptions = (item: IPackaging): CustomDropdown[] =>
-    isAdmin ? [{ content: { type: 'button', text: t('g:button.delete'), onClick: handleDelete(item) }, textColor: 'red' }] : []
+    isAdmin ? [{ content: { type: 'button', icon: 'trash', text: t('g:button.delete'), onClick: handleDelete(item) }, textColor: 'red' }] : []
 
   const variantOptions = (variant: IVariant): CustomDropdown[] =>
     isAdmin
@@ -95,6 +95,7 @@ const Packaging = () => {
           {
             content: {
               type: 'button',
+              icon: 'edit',
               text: t('g:button.edit'),
               onClick: () => dispatch(openModal({ modal: ModalEnums.VARIANT, data: { variant, typeCode: 'package' } })),
             },

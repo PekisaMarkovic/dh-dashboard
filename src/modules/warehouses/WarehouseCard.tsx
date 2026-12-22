@@ -77,8 +77,8 @@ const WarehouseCard = ({ warehouse }: Props) => {
   const handleAddProduct = () => dispatch(openModal({ modal: ModalEnums.PRODUCT, data: { warehouseId: warehouse.warehouseId } }))
 
   const options: CustomDropdown[] = [
-    { content: { type: 'button', text: t('g:button.edit'), onClick: handleEdit } },
-    { content: { type: 'button', text: t('g:button.delete'), onClick: handleDelete }, textColor: 'red' },
+    { content: { type: 'button', icon: 'edit', text: t('g:button.edit'), onClick: handleEdit } },
+    { content: { type: 'button', icon: 'trash', text: t('g:button.delete'), onClick: handleDelete }, textColor: 'red' },
   ]
 
   return (

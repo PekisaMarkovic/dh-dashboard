@@ -94,12 +94,15 @@ const PurchaseImportHistory = () => {
       {
         content: {
           type: 'button',
+          icon: 'eye',
           text: hasRest ? t('purchase:history.addRest') : t('purchase:history.review'),
           onClick: handleOpen(item.purchaseImportId),
         },
       },
-      ...(item.status === 'failed' ? [{ content: { type: 'button' as const, text: t('purchase:modal.retry'), onClick: handleRetry(item) } }] : []),
-      { content: { type: 'button', text: t('g:button.delete'), onClick: handleDelete(item) }, textColor: 'red' },
+      ...(item.status === 'failed'
+        ? [{ content: { type: 'button' as const, icon: 'refresh' as const, text: t('purchase:modal.retry'), onClick: handleRetry(item) } }]
+        : []),
+      { content: { type: 'button', icon: 'trash', text: t('g:button.delete'), onClick: handleDelete(item) }, textColor: 'red' },
     ]
   }
 

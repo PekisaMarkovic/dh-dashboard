@@ -34,9 +34,15 @@
     "total": "Za plaćanje (sa PDV)",
     "search": "Kupac, broj ili magacin..",
     "empty": "Još nema predračuna.",
-    "status": "Status"
+    "status": "Status",
+    "paid": "Plaćeno / za plaćanje"
   },
   "detail": {
+    "tabs": {
+      "label": "Delovi predračuna",
+      "items": "Stavke",
+      "payments": "Uplate"
+    },
     "title": "Predračun {{number}}",
     "warehouse": "Magacin",
     "date": "Datum",
@@ -68,6 +74,19 @@
     "message": "Označiti predračun {{number}} kao plaćen? Pića ostaju skinuta sa stanja, a predračun se više ne može menjati ni vratiti na stanje.",
     "confirm": "Označi kao plaćeno"
   },
+  "payments": {
+    "option": "Delimično plaćanje",
+    "title": "Plaćanje predračuna {{number}}",
+    "date": "Datum uplate",
+    "amount": "Uneto novca",
+    "remaining": "Preostalo za plaćanje: {{amount}}",
+    "add": "Dodaj uplatu",
+    "added": "Uplata je zabeležena.",
+    "deleted": "Uplata je obrisana.",
+    "paidInFull": "Predračun je plaćen u celosti.",
+    "list": "Uplate ({{paid}} / {{total}})",
+    "empty": "Još nema uplata."
+  },
   "returnedToast": "Predračun {{number}} je vraćen na stanje.",
   "return": {
     "option": "Vrati na stanje",
@@ -78,6 +97,7 @@
   "print": "Štampaj",
   "popupBlocked": "Predračun je napravljen, ali je pregledač blokirao novi tab. Dozvolite iskačuće prozore za ovaj sajt ili ga štampajte iz liste.",
   "totals": {
+    "paid": "Plaćeno",
     "net": "Ukupno bez PDV",
     "vat": "PDV {{rate}}%",
     "gross": "Za plaćanje"

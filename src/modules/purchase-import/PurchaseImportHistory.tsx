@@ -29,7 +29,7 @@ const PurchaseImportHistory = () => {
   const { t } = useTranslation(['purchase', 'g'])
   const dispatch = useAppDispatch()
   const showError = useErrorToast()
-  const { deleteImport } = usePurchaseImportService()
+  const { deleteImport, retry } = usePurchaseImportService()
   const { afterPurchaseImport } = useRefreshData()
   const filterForm = useForm()
   const warehouses = useWarehousesQuery()
@@ -51,6 +51,17 @@ const PurchaseImportHistory = () => {
   }
 
   const handleOpen = (purchaseImportId: number) => () => dispatch(openModal({ modal: ModalEnums.PURCHASE_IMPORT, data: { purchaseImportId } }))
+
+  // the kept document of a failed import is read again; the list shows the result (also when it fails again)
+  const handleRetry = (item: IPurchaseImport) => async () => {
+    try {
+      await retry(item.purchaseImportId)
+    } catch (error) {
+      showError(error)
+    } finally {
+      await afterPurchaseImport()
+    }
+  }
 
   const handleDelete = (item: IPurchaseImport) => () => {
     dispatch(
@@ -87,6 +98,7 @@ const PurchaseImportHistory = () => {
           onClick: handleOpen(item.purchaseImportId),
         },
       },
+      ...(item.status === 'failed' ? [{ content: { type: 'button' as const, text: t('purchase:modal.retry'), onClick: handleRetry(item) } }] : []),
       { content: { type: 'button', text: t('g:button.delete'), onClick: handleDelete(item) }, textColor: 'red' },
     ]
   }

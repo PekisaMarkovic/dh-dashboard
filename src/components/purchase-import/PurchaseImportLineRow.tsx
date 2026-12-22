@@ -2,6 +2,7 @@ import { ChangeEvent, useCallback } from 'react'
 import { useTranslation } from 'react-i18next'
 import MainButton from '@/src/components/core/buttons/MainButton'
 import SingleSelectFormless from '@/src/components/core/select/SingleSelectFormless'
+import Badge from '@/src/components/core/indicators/Badge'
 import Paragraph from '@/src/components/core/typography/Paragraph'
 import ClampedText from '@/src/components/core/typography/ClampedText'
 import { SelectOption } from '@/src/interfaces'
@@ -10,6 +11,10 @@ import { SelectOption } from '@/src/interfaces'
 export type Row = {
   id: number
   name: string
+  // what the AI read of the line: the product without the size and the package, the size, the package
+  baseName: string
+  size: string
+  package: string
   quantity: string
   product: SelectOption | null
   skip: boolean
@@ -44,6 +49,13 @@ const PurchaseImportLineRow = ({ row, options, onChange }: Props) => {
     >
       <div className={`col-span-2 md:col-span-1 min-w-0 break-words ${row.skip ? 'opacity-50' : ''}`}>
         <ClampedText text={row.name} />
+        {/* what the AI read, so the picked product can be checked against it */}
+        <div className="mt-1 flex flex-wrap gap-1">
+          {row.baseName && row.baseName !== row.name && <Badge text={row.baseName} tone="grey" />}
+          {row.size && <Badge text={row.size} tone="blue" />}
+          {row.package && <Badge text={row.package} tone="orange" />}
+        </div>
+        {!row.isAdded && !row.skip && !row.product && <Paragraph text={t('purchase:modal.noMatch')} size="xs" color="red" className="mt-1" />}
       </div>
 
       {row.isAdded ? (

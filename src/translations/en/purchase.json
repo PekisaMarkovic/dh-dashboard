@@ -10,6 +10,7 @@
     "product": "Drink in the warehouse",
     "quantity": "Quantity",
     "pickProduct": "Select a drink",
+    "noMatch": "No drink with this size and package, pick one by hand.",
     "skip": "Skip",
     "include": "Restore",
     "ready": "Ready to add: {{count}}",

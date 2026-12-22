@@ -204,6 +204,9 @@ const toRows = (detail: PurchaseImportDetail): Row[] =>
     return {
       id: item.purchaseImportItemId,
       name: item.name,
+      baseName: item.baseName,
+      size: item.size,
+      package: item.package,
       quantity: String(item.appliedQuantity ?? item.quantity),
       product: product ? toOption(product) : null,
       skip: false,

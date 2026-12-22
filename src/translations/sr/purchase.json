@@ -10,6 +10,7 @@
     "product": "Piće u magacinu",
     "quantity": "Količina",
     "pickProduct": "Izaberite piće",
+    "noMatch": "Nema pića sa ovom veličinom i pakovanjem, izaberite ručno.",
     "skip": "Preskoči",
     "include": "Vrati",
     "ready": "Spremno za dodavanje: {{count}}",

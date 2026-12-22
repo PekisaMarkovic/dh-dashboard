@@ -44,6 +44,10 @@ export type PurchaseImportDetail = {
   items: {
     purchaseImportItemId: number
     name: string
+    // what the AI read of the line, to check the match
+    baseName: string
+    size: string
+    package: string
     quantity: number
     suggestedProductId: number | null
     appliedProductId: number | null

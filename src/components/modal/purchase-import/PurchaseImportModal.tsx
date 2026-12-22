@@ -131,7 +131,7 @@ const PurchaseImportModal = () => {
         <PurchaseImportStatusPill status={detail.status} linesCount={detail.items.length} appliedCount={appliedCount} />
       </div>
 
-      {detail.status === 'failed' && <Paragraph text={detail.errorMessage || t('purchase:modal.failed')} size="sm" color="red" className="mt-6" />}
+      {detail.status === 'failed' && <Paragraph text={detail.errorMessage || t('purchase:modal.failed')} size="sm" color="red" className="mt-6 min-w-0 break-words" />}
 
       {detail.status === 'failed' && detail.fileUrl && (
         <div className="mt-3 flex flex-col gap-3">

@@ -51,6 +51,13 @@ export const useProductService = () => {
       return data
     }
 
+    // the first free article code of the company of the warehouse
+    const getNextCode = async (warehouseId: number) => {
+      const { data } = await api.get<{ code: string }>(ProductApis.nextCode(), { params: { warehouseId } })
+
+      return data.code
+    }
+
     const createProduct = async (body: CreateProductBody) => {
       const { data } = await api.post<IProduct>(ProductApis.createProduct(), body)
 
@@ -89,6 +96,6 @@ export const useProductService = () => {
       return data
     }
 
-    return { getProducts, createProduct, updateProduct, uploadProductImage, deleteProductImage, deleteProduct, sendStockDigest }
+    return { getProducts, getNextCode, createProduct, updateProduct, uploadProductImage, deleteProductImage, deleteProduct, sendStockDigest }
   }, [api])
 }

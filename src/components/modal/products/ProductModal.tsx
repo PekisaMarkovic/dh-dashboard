@@ -55,7 +55,7 @@ const ProductModal = () => {
   const { warehouseId: presetWarehouseId, product, productTypeId } = (data as ProductModalData) || {}
   // the warehouse can be picked only when adding a product and none was preselected
   const needsWarehouse = !product && !presetWarehouseId
-  const { createProduct, updateProduct, uploadProductImage, deleteProductImage } = useProductService()
+  const { getNextCode, createProduct, updateProduct, uploadProductImage, deleteProductImage } = useProductService()
   const dispatch = useAppDispatch()
   const { afterProductChange } = useRefreshData()
   const imageInput = useRef<HTMLInputElement>(null)
@@ -87,11 +87,30 @@ const ProductModal = () => {
   // the warehouses come from the cache, the default one is picked at the start
   const warehouses = useWarehousesQuery().data ?? NO_WAREHOUSES
 
+  // declared before the effect that picks the default warehouse: useWatch has to subscribe first or it misses that value
+  const pickedWarehouseId = Number(useWatch({ control: methods.control, name: 'warehouse' })?.value || presetWarehouseId)
+
   useEffect(() => {
     if (needsWarehouse && warehouses.length && !methods.getValues('warehouse')?.value) {
       methods.setValue('warehouse', toOption(warehouses.find((w) => w.isDefault) ?? warehouses[0]))
     }
   }, [warehouses, needsWarehouse])
+
+  // a new product starts with the first free article code, until the user types their own
+
+  useEffect(() => {
+    if (product || !pickedWarehouseId) {
+      return
+    }
+
+    getNextCode(pickedWarehouseId)
+      .then((code) => {
+        if (!methods.formState.dirtyFields.code) {
+          methods.setValue('code', code)
+        }
+      })
+      .catch(showError)
+  }, [pickedWarehouseId])
 
   useEffect(() => {
     if (!imageFile) {

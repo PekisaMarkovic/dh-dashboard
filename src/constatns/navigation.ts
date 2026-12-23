@@ -2,7 +2,7 @@ import { NavigationIconType } from '@/src/icons/navigation'
 import { ROUTE_NAMES } from '@/src/constatns/routes'
 import { FeatureEnum } from '@/src/enum'
 
-interface IMenuLink {
+export interface IMenuLink {
   text: string
   icon: NavigationIconType
   link: string
@@ -28,5 +28,22 @@ export const LEFT_SIDE_MENU_LINKS: IMenuLink[] = [
   { text: 'company', icon: 'Company', link: ROUTE_NAMES.company, adminOnly: true },
   { text: 'website', icon: 'Website', link: ROUTE_NAMES.website, adminOnly: true, feature: FeatureEnum.WEBSITE },
 ]
+
+// a link, or the links that open and close together
+export type MenuItem = IMenuLink | IMenuLink[]
+
+// the grouped links (they stand next to each other) become one item; a group of one would only be one click more
+export const groupMenuLinks = (links: IMenuLink[]) =>
+  links
+    .reduce<MenuItem[]>((items, link) => {
+      if (!link.isInProducts) return [...items, link]
+
+      const last = items[items.length - 1]
+      if (Array.isArray(last)) last.push(link)
+      else items.push([link])
+
+      return items
+    }, [])
+    .map((item) => (Array.isArray(item) && item.length === 1 ? item[0] : item))
 
 export const TOP_MENU_LINKS_FOR_TRANSLATIONS = [...LEFT_SIDE_MENU_LINKS.map((e) => e.link), ROUTE_NAMES.profile]

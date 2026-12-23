@@ -3,6 +3,16 @@ export default {
   content: ['./index.html', './src/**/*.{js,ts,jsx,tsx}'],
   theme: {
     extend: {
+      // a dropdown grows out of the corner where its button is
+      keyframes: {
+        'dropdown-in': {
+          from: { opacity: '0', transform: 'scale(0.6, 0.4) translateY(-6px)' },
+          to: { opacity: '1', transform: 'scale(1) translateY(0)' },
+        },
+      },
+      animation: {
+        'dropdown-in': 'dropdown-in 180ms cubic-bezier(0.16, 1, 0.3, 1)',
+      },
       height: {
         100: '420px',
       },

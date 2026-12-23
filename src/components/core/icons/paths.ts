@@ -20,4 +20,8 @@ export const ICONS = {
   mail: 'M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zM22 7l-10 6L2 7',
   arrowRight: 'M5 12h14M12 5l7 7-7 7',
   search: 'M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM20 20l-3.5-3.5',
+  minus: 'M5 12h14',
+  left: 'm15 18-6-6 6-6',
+  right: 'm9 18 6-6-6-6',
+  fit: 'M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7',
 } as const

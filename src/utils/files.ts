@@ -52,44 +52,6 @@ export const printBlob = (blob: Blob) =>
     document.body.appendChild(frame)
   })
 
-export type PdfTab = {
-  /** shows the PDF in the tab and opens the print dialog for it */
-  show: (blob: Blob, title: string) => void
-  /** closes the tab, e.g. when the PDF could not be made */
-  close: () => void
-}
-
-/**
- * Opens a new, empty tab to show a PDF in later.
- * It has to be called right in the click, before any waiting, otherwise the browser blocks the tab as a pop-up.
- * Returns null when the browser did block it.
- */
-export const openPdfTab = (): PdfTab | null => {
-  const tab = window.open('', '_blank')
-
-  if (!tab) return null
-
-  tab.document.title = '...'
-
-  return {
-    show: (blob, title) => {
-      const url = window.URL.createObjectURL(blob)
-      const frame = tab.document.createElement('iframe')
-
-      tab.document.title = title
-      tab.document.body.style.margin = '0'
-      frame.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;border:0'
-      frame.onload = () => {
-        frame.contentWindow?.focus()
-        frame.contentWindow?.print()
-      }
-      frame.src = url
-      tab.document.body.appendChild(frame)
-    },
-    close: () => tab.close(),
-  }
-}
-
 /**
  * A size in bytes as people read it: 840 B, 35.2 KB, 1.4 MB
  */

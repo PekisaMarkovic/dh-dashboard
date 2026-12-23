@@ -23,6 +23,7 @@
     "i18next": "^23.15.1",
     "jwt-decode": "^4.0.0",
     "lodash.get": "^4.4.2",
+    "pdfjs-dist": "^6.5.438",
     "postcss": "^8.4.41",
     "react": "^18.3.1",
     "react-day-picker": "^10.0.3",

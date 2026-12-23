@@ -72,6 +72,9 @@ const SavedProformas = ({ customerId, status }: Props) => {
     }
   }
 
+  const handlePreview = (proforma: IProforma) => () =>
+    dispatch(openModal({ modal: ModalEnums.PROFORMA_PDF, data: { proformaId: proforma.proformaId, number: proforma.number } }))
+
   const returnToStock = async (proforma: IProforma) => {
     try {
       await returnProforma(proforma.proformaId)
@@ -134,6 +137,7 @@ const SavedProformas = ({ customerId, status }: Props) => {
   const options = (proforma: IProforma): CustomDropdown[] => [
     ...(hasPdf
       ? [
+          { content: { type: 'button', icon: 'eye', text: t('proforma:preview'), onClick: handlePreview(proforma) } } satisfies CustomDropdown,
           { content: { type: 'button', icon: 'print', text: t('proforma:print'), onClick: handlePrint(proforma) } } satisfies CustomDropdown,
           { content: { type: 'button', icon: 'download', text: t('proforma:download'), onClick: handleDownload(proforma) } } satisfies CustomDropdown,
         ]

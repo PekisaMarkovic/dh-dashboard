@@ -68,5 +68,15 @@
     "purchase_parsed": "AI je pročitao „{{title}}”: {{lines}} stavki, proverite ih i dodajte na stanje",
     "purchase_failed": "AI nije uspeo da pročita „{{title}}”, pokušajte ponovo ili sa jasnijom slikom",
     "purchase_applied": "Dodato na stanje iz „{{title}}”: {{units}} kom. od {{products}} pića ({{items}})"
+  },
+  "pdf": {
+    "download": "Preuzmi",
+    "previousPage": "Prethodna strana",
+    "nextPage": "Sledeća strana",
+    "zoomIn": "Uvećaj",
+    "zoomOut": "Umanji",
+    "fitWidth": "Prilagodi širini",
+    "previewFailed": "Pregled nije uspeo. Preuzmite fajl da ga otvorite.",
+    "print": "Štampaj"
   }
 }

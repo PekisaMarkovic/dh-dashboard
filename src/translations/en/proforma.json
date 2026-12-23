@@ -95,11 +95,11 @@
     "confirm": "Return to stock"
   },
   "print": "Print",
-  "popupBlocked": "The proforma was created, but the browser blocked the new tab. Allow pop-ups for this site, or print it from the list.",
   "totals": {
     "paid": "Paid",
     "net": "Total excl. VAT",
     "vat": "VAT {{rate}}%",
     "gross": "To pay"
-  }
+  },
+  "preview": "Preview"
 }

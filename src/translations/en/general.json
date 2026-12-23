@@ -68,5 +68,15 @@
     "purchase_parsed": "The AI read \"{{title}}\": {{lines}} lines, check them and add them to the stock",
     "purchase_failed": "The AI could not read \"{{title}}\", try again or with a clearer picture",
     "purchase_applied": "Added to the stock from \"{{title}}\": {{units}} pcs of {{products}} drinks ({{items}})"
+  },
+  "pdf": {
+    "download": "Download",
+    "previousPage": "Previous page",
+    "nextPage": "Next page",
+    "zoomIn": "Zoom in",
+    "zoomOut": "Zoom out",
+    "fitWidth": "Fit width",
+    "previewFailed": "The preview failed. Download the file to open it.",
+    "print": "Print"
   }
 }

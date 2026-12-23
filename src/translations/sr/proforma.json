@@ -95,11 +95,11 @@
     "confirm": "Vrati na stanje"
   },
   "print": "Štampaj",
-  "popupBlocked": "Predračun je napravljen, ali je pregledač blokirao novi tab. Dozvolite iskačuće prozore za ovaj sajt ili ga štampajte iz liste.",
   "totals": {
     "paid": "Plaćeno",
     "net": "Ukupno bez PDV",
     "vat": "PDV {{rate}}%",
     "gross": "Za plaćanje"
-  }
+  },
+  "preview": "Pregled"
 }

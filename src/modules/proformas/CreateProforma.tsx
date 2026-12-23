@@ -30,7 +30,6 @@ import { useRoles } from '@/src/hooks/use-roles'
 import { ICustomerOption, IProduct, IWarehouse, SelectOption } from '@/src/interfaces'
 import { useAppDispatch } from '@/src/state/redux-hooks/reduxHooks'
 import { openModal } from '@/src/state/shared/modal'
-import { openPdfTab } from '@/src/utils/files'
 import { useFeatures } from '@/src/hooks/use-features'
 import ProformaTotals from '@/src/components/proformas/ProformaTotals'
 import ProformaSteps from '@/src/components/proformas/ProformaSteps'
@@ -68,7 +67,7 @@ const CreateProforma = ({ proformaId }: Props) => {
   const { t } = useTranslation(['proforma', 'g'])
   const showError = useErrorToast()
   const hasPdf = useFeatures().hasFeature(FeatureEnum.PROFORMA_PDF)
-  const { createProforma, updateProforma, getProformaPdf } = useProformaService()
+  const { createProforma, updateProforma } = useProformaService()
   const dispatch = useAppDispatch()
   const navigate = useNavigate()
   const { isAdmin } = useRoles()
@@ -235,9 +234,6 @@ const CreateProforma = ({ proformaId }: Props) => {
       return
     }
 
-    // the tab for the PDF has to be opened right in the click, before waiting for the api
-    const pdfTab = hasPdf ? openPdfTab() : null
-
     setIsSaving(true)
 
     try {
@@ -259,23 +255,9 @@ const CreateProforma = ({ proformaId }: Props) => {
       void afterProformaChange()
       navigate(ROUTE_NAMES.proformas)
 
-      // the proforma is made, so it opens in a new tab together with the print dialog.
-      // If that fails, it can be printed or downloaded later from the list
-      if (!hasPdf) return
-
-      if (!pdfTab) {
-        customToast.error(t('proforma:popupBlocked'))
-        return
-      }
-
-      try {
-        pdfTab.show(await getProformaPdf(proforma.proformaId), proforma.number)
-      } catch (error) {
-        pdfTab.close()
-        showError(error)
-      }
+      // the PDF opens right away in a window, to read it, print it or download it
+      if (hasPdf) dispatch(openModal({ modal: ModalEnums.PROFORMA_PDF, data: { proformaId: proforma.proformaId, number: proforma.number } }))
     } catch (error) {
-      pdfTab?.close()
       showError(error)
       setIsSaving(false)
     }
@@ -286,9 +268,6 @@ const CreateProforma = ({ proformaId }: Props) => {
       customToast.error(t('proforma:addAtLeastOne'))
       return
     }
-
-    // the tab for the PDF has to be opened right in the click, before waiting for the api
-    const pdfTab = hasPdf ? openPdfTab() : null
 
     setIsSaving(true)
 
@@ -309,22 +288,9 @@ const CreateProforma = ({ proformaId }: Props) => {
       void afterProformaChange()
       navigate(ROUTE_NAMES.proformas)
 
-      // the changed proforma opens again in a new tab together with the print dialog
-      if (!hasPdf) return
-
-      if (!pdfTab) {
-        customToast.error(t('proforma:popupBlocked'))
-        return
-      }
-
-      try {
-        pdfTab.show(await getProformaPdf(saved.proformaId), saved.number)
-      } catch (error) {
-        pdfTab.close()
-        showError(error)
-      }
+      // the PDF opens right away in a window, to read it, print it or download it
+      if (hasPdf) dispatch(openModal({ modal: ModalEnums.PROFORMA_PDF, data: { proformaId: saved.proformaId, number: saved.number } }))
     } catch (error) {
-      pdfTab?.close()
       showError(error)
       setIsSaving(false)
     }
